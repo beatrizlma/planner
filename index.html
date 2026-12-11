@@ -325,6 +325,31 @@ dialog#askdlg{width:min(420px,92vw)}
 .hk{display:inline-block;width:12px;height:12px;border-radius:4px;margin:0 4px 0 10px;vertical-align:-2px}.hk.ok{background:var(--rose)}.hk.mid{background:var(--blue)}.hk.bad{border:1.5px dashed var(--rose)}
 
 #cloud-login{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:#f6f9fa}.cloud-card{background:#fff;border:1px solid #eee;border-radius:24px;max-width:420px;width:100%;padding:28px;box-shadow:0 15px 50px #2d120d18}.cloud-card p{margin:12px 0}.cloud-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}#cloud-status{position:fixed;right:12px;top:8px;background:#2D120D;color:#fff;border-radius:30px;padding:5px 12px;font-size:11px;z-index:7;cursor:pointer;opacity:.87}@media(max-width:860px){#cloud-status{top:auto;bottom:95px;right:12px}}
+
+/* Documentos */
+.dsearch{flex:1;min-width:220px;max-width:460px}.dsearch input{width:100%;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:#fff}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.doc.card{display:flex;flex-direction:column;gap:4px;padding:14px}.doc small{color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}.dname{overflow-wrap:anywhere}
+.dthumb{height:110px;border-radius:14px;background:var(--soft);display:grid;place-items:center;overflow:hidden;margin-bottom:6px}.dthumb img{width:100%;height:100%;object-fit:cover}
+.dbadge{display:inline-grid;place-items:center;min-width:42px;height:30px;padding:0 8px;border-radius:9px;background:var(--rose);color:var(--chiffon);font-size:11.5px;font-weight:800;letter-spacing:.04em;flex:none}
+.dbadge[data-t=Word]{background:var(--bean)}.dbadge[data-t=Excel]{background:var(--blue);color:var(--bean)}.dbadge[data-t=PowerPoint]{background:var(--chiffon);color:var(--rose);box-shadow:inset 0 0 0 1px var(--rose)}
+.dbadge[data-t=Imagem],.dbadge[data-t=Texto],.dbadge[data-t=ZIP],.dbadge[data-t=Outro]{background:#fff;color:var(--bean);box-shadow:inset 0 0 0 1px var(--bean)}
+.dthumb .dbadge{min-width:64px;height:44px;font-size:15px;border-radius:12px}
+.dstar{position:absolute;top:10px;right:10px;z-index:2;border:0;background:rgba(255,255,255,.9);width:32px;height:32px;border-radius:50%;cursor:pointer;color:var(--rose);font-size:18px;line-height:1}.dstar.on{background:var(--rose);color:var(--chiffon)}
+.dlist{display:grid;gap:10px}.row-l{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 14px;flex-wrap:wrap}.row-l .dthumb{width:56px;height:44px;margin:0;flex:none}.row-l .dstar{position:static;flex:none}.row-l .grow small{white-space:normal}
+.dfolders{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:16px}
+.dfolder{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:var(--blue);border-radius:18px;padding:12px;cursor:pointer}.dfolder small{display:block;color:var(--muted)}
+#tabs a,#tabs button{min-width:0}#tabs span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Espiritualidade */
+.espareas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.espareas button{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:18px;padding:14px;cursor:pointer}.espareas button small{display:block;color:var(--muted);font-size:12.5px}.espareas button.on{background:var(--bean);color:var(--chiffon);border-color:var(--bean)}.espareas button.on small{color:var(--chiffon);opacity:.8}
+.ldot{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-2px;box-shadow:inset 0 0 0 1.5px rgba(45,18,13,.55)}
+.esp-hero p{margin:4px 0}.esp-hero .tag{background:var(--chiffon);color:var(--bean)}
+.dreams{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}.dream{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}.dream-img,.dream-txt{height:150px;background:var(--blue);display:grid;place-items:center;overflow:hidden}.dream-img img{width:100%;height:100%;object-fit:cover}.dream-txt{color:var(--rose)}.dream-txt svg{width:44px;height:44px}.dream-b{padding:12px 14px}.dream-b small{display:block;color:var(--muted);margin-top:2px;white-space:normal}
+.advgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}.advd{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:58px;border:1px solid var(--line);background:#fff;border-radius:14px;cursor:pointer}.advd small{font-size:11px;color:var(--muted)}.advd i{position:absolute;top:2px;right:5px;font-style:normal;font-size:11px}.advd.ok{background:var(--bean);color:var(--chiffon)}.advd.ok small{color:var(--chiffon)}.advd.lock{opacity:.5}.advd.hoje{box-shadow:inset 0 0 0 2.5px var(--rose)}.advd.sel{background:var(--rose);color:var(--chiffon);opacity:1}.advd.sel small{color:var(--chiffon)}
+.espcal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.espcal .ch2{text-align:center;font-weight:600;font-size:12px;color:var(--muted)}.cc{min-height:60px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:4px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;cursor:pointer;text-align:left;overflow:hidden}.cc.empty{border:0;background:transparent;cursor:default}.cc small{font-size:10.5px;line-height:1.1;color:var(--muted)}.cc.hi{background:var(--blue)}.cc.hoje{box-shadow:inset 0 0 0 2px var(--rose)}
+details.orac{border-top:1px solid var(--line);padding:10px 0}details.orac summary{cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:640px){.espareas{grid-template-columns:1fr}.cc{min-height:46px}.cc small{display:none}.advgrid{grid-template-columns:repeat(auto-fill,minmax(50px,1fr))}}
 </style>
 </head>
 <body>
@@ -1083,7 +1108,8 @@ const Work = {
     ${this.box('Propostas', this.list(this.L('wprops').filter(x => x.cliente === id).map(x => this.li(esc(x.servico), esc(x.status), brl(x.valor))), 'Sem propostas.'), '', 'doc')}
     ${this.box('Reuniões', this.list(this.L('wmeets').filter(x => x.cliente === id).sort((a, b) => b.data.localeCompare(a.data)).map(x => this.li(esc(x.assunto), esc(x.local || ''), dm(x.data))), 'Sem reuniões.'), 'c-yel', 'cal')}
     ${this.box('Contratos', this.list(this.L('wcontracts').filter(x => x.cliente === id).map(x => this.li(esc(this.jn(x.projeto)), esc(x.status), brl(x.valor || 0))), 'Sem contratos.'), '', 'doc')}
-    ${this.box('Pagamentos', this.list(pays.map(x => this.li(esc(x.desc), esc(this.jn(x.projeto)), brl(x.valor) + ' · ' + esc(x.status))), 'Sem pagamentos.'), 'c-rose', 'wallet')}</div>`;
+    ${this.box('Pagamentos', this.list(pays.map(x => this.li(esc(x.desc), esc(this.jn(x.projeto)), brl(x.valor) + ' · ' + esc(x.status))), 'Sem pagamentos.'), 'c-rose', 'wallet')}
+    ${Docs.box('cliente', id, 'Contratos e documentos')}</div>`;
   },
   projetosView() {
     const a = this.L('wjobs'), pays = this.L('wpays');
@@ -1100,7 +1126,8 @@ const Work = {
     return `<div class="toolbar">${this.bt('back', '← Projetos')}<span>${this.bt('plan:' + id, 'Plano de pagamento')} ${this.bt('edit:projetos:' + id, 'Editar')}</span></div><div class="grid">
     ${this.box(esc(j.nome), ul([`<li><span>Cliente</span><span class="meta">${esc(this.cn(j.cliente))}</span></li>`, `<li><span>Serviço</span><span class="meta">${esc(j.servico)}</span></li>`, `<li><span>Início · Entrega</span><span class="meta">${j.inicio ? dm(j.inicio) : '—'} · ${j.prazo ? dm(j.prazo) : '—'}</span></li>`, `<li><span>Status</span><span class="meta">${esc(j.status)}</span></li>`, j.desc ? `<li><span>${esc(j.desc)}</span></li>` : '']), 'c-blue', 'case')}
     ${this.box('Valores', `<div class="money"><div><b>${brl(j.valor || 0)}</b><span>Contratado</span></div><div><b>${brl(rec)}</b><span>Recebido</span></div><div><b>${brl(pays.length ? this.sum(pays, x => this.left(x)) : (j.valor || 0))}</b><span>Falta receber</span></div></div>`, 'c-yel', 'wallet')}
-    ${this.box('Etapas e entregas', `<div class="toolbar"><span></span><span>${et.length ? '' : this.bt('sdef:' + id, 'Usar etapas sugeridas')} <button class="btn sm" data-w="sform:${id}">+ Etapa</button></span></div>` + this.list(et.map(e => this.li(esc(e.nome) + ' ' + this.tag(e.status), esc(e.obs || '') + (e.taskId ? ' · tarefa criada' : ''), e.prazo ? dm(e.prazo) : '', (e.taskId ? '' : this.bt(`stask:${id}:${e.id}`, 'Gerar tarefa')) + this.bt(`sform:${id}:${e.id}`, 'Editar') + this.bt(`sdel:${id}:${e.id}`, 'Excluir'))), 'Nenhuma etapa. Adicione as suas ou use as sugeridas.'), 'span2', 'check')}</div>`;
+    ${this.box('Etapas e entregas', `<div class="toolbar"><span></span><span>${et.length ? '' : this.bt('sdef:' + id, 'Usar etapas sugeridas')} <button class="btn sm" data-w="sform:${id}">+ Etapa</button></span></div>` + this.list(et.map(e => this.li(esc(e.nome) + ' ' + this.tag(e.status), esc(e.obs || '') + (e.taskId ? ' · tarefa criada' : ''), e.prazo ? dm(e.prazo) : '', (e.taskId ? '' : this.bt(`stask:${id}:${e.id}`, 'Gerar tarefa')) + this.bt(`sform:${id}:${e.id}`, 'Editar') + this.bt(`sdel:${id}:${e.id}`, 'Excluir'))), 'Nenhuma etapa. Adicione as suas ou use as sugeridas.'), 'span2', 'check')}
+    ${Docs.box('projeto', id, 'Documentos do projeto')}</div>`;
   },
   propostasView() {
     return this.head('propostas', 'Nova proposta') + this.list(this.L('wprops').sort((a, b) => (b.envio || '').localeCompare(a.envio || '')).map(x => this.li(esc(x.servico) + ' ' + this.tag(x.status), esc(this.cn(x.cliente)) + (x.envio ? ' · enviada ' + dm(x.envio) : '') + (x.validade ? ' · válida até ' + dm(x.validade) : '') + (x.pgto ? ' · ' + esc(x.pgto) : ''), brl(x.valor),
@@ -1349,6 +1376,7 @@ const Study = {
     ${W.box('Trabalhos', W.list(by('sacts').map(a => W.li(esc(a.nome), esc(a.tipo + ' · ' + a.status), a.prazo ? dm(a.prazo) : '')), 'Sem trabalhos.'), '', 'folder')}
     ${W.box('Materiais', W.list(by('smats').map(m => W.li(esc(m.titulo), esc(m.tipo), '')), 'Sem materiais.'), '', 'doc')}
     ${W.box('Leituras', W.list(by('sread').map(r => W.li(esc(r.titulo), esc(r.status), r.total ? Math.round(r.atual * 100 / r.total) + '%' : '')), 'Sem leituras.'), '', 'doc')}
+    ${Docs.box('disciplina', id, 'Documentos da disciplina')}
     ${W.box('Estudos', W.list(by('ssess').sort((a, b) => b.data.localeCompare(a.data)).map(x => W.li(esc(x.conteudo) + (x.feito ? ' ' + W.tag('Feito') : ''), dm(x.data), x.dur ? x.dur + ' min' : '')), 'Sem sessões de estudo.'), '', 'loop')}</div>`;
   },
   atividadesView() {
@@ -2338,6 +2366,862 @@ document.addEventListener('change', e => { if (e.target.id === 'bkfile') { const
 
 </script>
 <script>
+/* DOCUMENTOS — biblioteca digital. Coleções: docs, docfolders, doccats. Os arquivos ficam em Files (IndexedDB; nuvem se logado). */
+const Docs = {
+  S: { cat: '', folder: '', q: '', tipo: '', data: '', mode: 'grid', fav: false },
+  CATS: ['Modelos do escritório', 'Clientes e contratos', 'Projetos de interiores', 'Marcenaria e detalhamentos', 'Arquitetura e faculdade', 'Documentos pessoais', 'Certificados e cursos', 'Viagens', 'Comprovantes', 'Outros'],
+  MAX: 50 * 1048576,
+  EXT: { pdf: 'PDF', doc: 'Word', docx: 'Word', xls: 'Excel', xlsx: 'Excel', ppt: 'PowerPoint', pptx: 'PowerPoint', jpg: 'Imagem', jpeg: 'Imagem', png: 'Imagem', txt: 'Texto', zip: 'ZIP', csv: 'Excel', odt: 'Word', ods: 'Excel', odp: 'PowerPoint', gif: 'Imagem', webp: 'Imagem' },
+  TIPOS: ['PDF', 'Word', 'Excel', 'PowerPoint', 'Imagem', 'Texto', 'ZIP'],
+  _u: {},
+  L() { return Store.list('docs'); }, F() { return Store.list('docfolders'); },
+  cats() { return [...this.CATS, ...Store.list('doccats').map(c => c.nome)]; },
+  find(id) { return this.L().find(d => d.id === id); },
+  ext(n) { return (String(n).split('.').pop() || '').toLowerCase(); },
+  tipo(d) { return this.EXT[this.ext(d.fname)] || 'Outro'; },
+  kb(n) { return n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(1) + ' MB'; },
+  norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); },
+  id(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); },
+  dlg() { let d = document.getElementById('docdlg'); if (!d) { d = document.createElement('dialog'); d.id = 'docdlg'; document.body.appendChild(d); } return d; },
+  show(html, wide) { const d = this.dlg(); d.style.width = wide ? 'min(900px,94vw)' : ''; d.innerHTML = html; if (!d.open) d.showModal(); return d; },
+  close() { const d = this.dlg(); if (d.open) d.close(); },
+  /* ---------- pastas ---------- */
+  fpath(id) { const out = []; let f = this.F().find(x => x.id === id); while (f) { out.unshift(f); f = this.F().find(x => x.id === f.parent); } return out; },
+  fopts(cat, sel) { const fs = this.F().filter(f => f.cat === cat); const walk = (p, n) => fs.filter(f => (f.parent || '') === p).flatMap(f => [`<option value="${f.id}" ${f.id === sel ? 'selected' : ''}>${'— '.repeat(n)}${esc(f.nome)}</option>`, ...walk(f.id, n + 1)]); return `<option value="">(sem pasta)</option>` + walk('', 0).join(''); },
+  catopts(sel) { return this.cats().map(c => `<option ${c === sel ? 'selected' : ''}>${esc(c)}</option>`).join(''); },
+  /* ---------- ícones e visual ---------- */
+  badge(d) { const t = this.tipo(d), e = this.ext(d.fname).toUpperCase().slice(0, 4); return `<span class="dbadge" data-t="${t}">${e}</span>`; },
+  thumb(d) { return `<div class="dthumb" data-fid="${d.fileId}" data-img="${this.tipo(d) === 'Imagem' ? 1 : 0}">${this.badge(d)}</div>`; },
+  async hydrate() {
+    for (const el of document.querySelectorAll('.dthumb[data-img="1"]:not([data-ok])')) {
+      el.dataset.ok = '1'; const id = el.dataset.fid;
+      if (!this._u[id]) { const b = await Files.get(id).catch(() => null); if (b) this._u[id] = URL.createObjectURL(b); }
+      if (this._u[id]) el.innerHTML = `<img src="${this._u[id]}" alt="">`;
+    }
+  },
+  /* ---------- filtros ---------- */
+  match(d) {
+    const S = this.S, q = this.norm(S.q);
+    if (S.cat && d.cat !== S.cat) return false;
+    if (S.fav && !d.fav) return false;
+    if (S.tipo && this.tipo(d) !== S.tipo) return false;
+    if (S.data) { const lim = new Date(); lim.setDate(lim.getDate() - Number(S.data)); const p = n => String(n).padStart(2, '0'); if ((d.date || '') < `${lim.getFullYear()}-${p(lim.getMonth() + 1)}-${p(lim.getDate())}`) return false; }
+    if (q && !this.norm([d.name, d.fname, d.cat, d.desc, d.notes, ...(d.tags || [])].join(' ')).includes(q)) return false;
+    return true;
+  },
+  filtering() { const S = this.S; return !!(S.q || S.tipo || S.data || S.fav); },
+  /* ---------- cartões ---------- */
+  item(d) {
+    const g = this.S.mode === 'grid', pasta = this.fpath(d.folder).map(f => f.nome).join(' / ');
+    const tags = (d.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('');
+    const acts = `<button class="btn sm ghost" data-d="open:${d.id}">Abrir</button><button class="btn sm ghost" data-d="dl:${d.id}">Baixar</button><button class="btn sm ghost" data-d="edit:${d.id}">Editar</button>`;
+    const star = `<button class="dstar ${d.fav ? 'on' : ''}" data-d="fav:${d.id}" aria-label="Favoritar" title="Favoritar">${d.fav ? '★' : '☆'}</button>`;
+    const sub = `${esc(d.fname)} · ${this.kb(d.size)}`;
+    if (g) return `<article class="doc card">${star}${this.thumb(d)}<b class="dname">${esc(d.name)}</b><small>${sub}</small><small>${esc(d.cat)}${pasta ? ' › ' + esc(pasta) : ''}</small><div class="tags" style="margin:6px 0 0">${tags}</div><div class="acts" style="margin:10px 0 0">${acts}<button class="btn sm ghost" data-d="more:${d.id}">⋯</button></div></article>`;
+    return `<article class="doc row-l">${this.thumb(d)}<div class="grow"><b class="dname">${esc(d.name)}</b><small>${sub} · ${esc(d.cat)}${pasta ? ' › ' + esc(pasta) : ''} · ${dm(d.date)}</small><div class="tags" style="margin:4px 0 0">${tags}</div></div>${star}<div class="acts" style="margin:0">${acts}<button class="btn sm ghost" data-d="more:${d.id}">⋯</button></div></article>`;
+  },
+  mini(d) { return `<li class="clk" data-d="open:${d.id}">${this.badge(d)}<div class="grow"><b>${esc(d.name)}</b><small>${esc(d.cat)}</small></div><span class="meta">${this.kb(d.size)}</span></li>`; },
+  secao(titulo, arr, cls, icon, cat) { return card(titulo, arr.length ? ul(arr.slice(0, 5).map(d => this.mini(d))) : empty('Nenhum documento aqui ainda.'), cls, icon, cat ? `<button class="btn sm ghost" style="margin-left:auto" data-d="cat:${encodeURIComponent(cat)}">Ver tudo</button>` : ''); },
+  /* ---------- página ---------- */
+  page(p) {
+    const S = this.S, all = this.L(), cats = this.cats(), cnt = c => all.filter(d => d.cat === c).length;
+    const chips = `<div class="chips"><button class="${!S.cat ? 'on' : ''}" data-d="cat:">Todas <small>${all.length}</small></button>${cats.map(c => `<button class="${S.cat === c ? 'on' : ''}" data-d="cat:${encodeURIComponent(c)}">${esc(c)} <small>${cnt(c)}</small></button>`).join('')}<button data-d="newcat">+ Nova categoria</button></div>`;
+    const bar = `<div class="toolbar"><div class="dsearch"><input id="dq" type="search" placeholder="Pesquisar por nome, categoria ou tag" value="${esc(S.q)}" autocomplete="off"></div><span style="display:flex;gap:8px;flex-wrap:wrap"><div class="seg"><button class="${S.mode === 'grid' ? 'on' : ''}" data-d="mode:grid">Grade</button><button class="${S.mode === 'list' ? 'on' : ''}" data-d="mode:list">Lista</button></div><button class="btn ghost" data-d="newfolder">+ Pasta</button><button class="btn" data-d="add">+ Adicionar documento</button></span></div>
+    <div class="filters"><select id="dtipo" aria-label="Tipo de arquivo"><option value="">Todos os tipos</option>${this.TIPOS.map(t => `<option ${S.tipo === t ? 'selected' : ''}>${t}</option>`).join('')}</select><select id="ddata" aria-label="Data"><option value="">Qualquer data</option>${[[7, 'Últimos 7 dias'], [30, 'Últimos 30 dias'], [365, 'Último ano']].map(x => `<option value="${x[0]}" ${String(S.data) === String(x[0]) ? 'selected' : ''}>${x[1]}</option>`).join('')}</select><label class="f" style="margin:0;display:flex;align-items:center;gap:8px"><input type="checkbox" id="dfav" ${S.fav ? 'checked' : ''} style="width:auto;margin:0"> Só favoritos</label></div>`;
+    const head = `<header class="page-head"><i class="ci lg">${ico(p[2])}</i><h1>${p[1]}</h1><p>Sua biblioteca digital: guarde, organize, visualize, baixe e reutilize seus arquivos.</p></header>`;
+    let body;
+    if (!S.cat && !this.filtering()) body = this.painel(all);
+    else body = this.biblioteca(all);
+    return `${head}<input type="file" id="dfile" hidden multiple>${bar}${chips}${body}`;
+  },
+  painel(all) {
+    const by = c => all.filter(d => d.cat === c), rec = [...all].sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id));
+    const fav = all.filter(d => d.fav);
+    const folders = this.F().filter(f => !f.parent);
+    const fl = folders.length ? ul(folders.map(f => `<li class="clk" data-d="gofolder:${f.id}"><i class="ci">${ico('folder')}</i><div class="grow"><b>${esc(f.nome)}</b><small>${esc(f.cat)}</small></div><span class="meta">${all.filter(d => d.folder === f.id).length} arq.</span></li>`)) : empty('Crie pastas com o botão “+ Pasta”.');
+    const ac = all.filter(d => ['Arquitetura e faculdade', 'Certificados e cursos'].includes(d.cat)), pro = all.filter(d => ['Clientes e contratos', 'Projetos de interiores', 'Marcenaria e detalhamentos'].includes(d.cat));
+    return `<div class="grid">${this.secao('Adicionados recentemente', rec, 'c-blue', 'doc')}${this.secao('Favoritos', fav, 'c-yel', 'check')}${this.secao('Modelos do escritório', by('Modelos do escritório'), 'c-rose', 'case', 'Modelos do escritório')}${this.secao('Documentos pessoais', by('Documentos pessoais'), '', 'doc', 'Documentos pessoais')}${this.secao('Documentos acadêmicos', ac, '', 'cap', 'Arquitetura e faculdade')}${this.secao('Contratos e documentos profissionais', pro, '', 'case', 'Clientes e contratos')}${this.secao('Documentos de viagens', by('Viagens'), '', 'plane', 'Viagens')}${card('Minhas pastas', fl, '', 'folder')}</div>`;
+  },
+  biblioteca(all) {
+    const S = this.S, fs = this.F().filter(f => f.cat === S.cat && (f.parent || '') === (S.folder || ''));
+    const path = S.cat && !this.filtering() ? this.fpath(S.folder) : [];
+    const crumbs = S.cat ? `<p class="meta" style="margin:0 0 12px;white-space:normal"><a href="#documentos" data-d="gofolder:">${esc(S.cat)}</a>${path.map(f => ` › <a href="#documentos" data-d="gofolder:${f.id}">${esc(f.nome)}</a>`).join('')}${S.folder ? ` · <a href="#documentos" data-d="editfolder:${S.folder}">renomear/excluir pasta</a>` : ''}</p>` : '';
+    const showF = S.cat && !this.filtering();
+    const docs = this.L().filter(d => this.match(d) && (!showF || (d.folder || '') === (S.folder || ''))).sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id));
+    const fh = showF && fs.length ? `<div class="dfolders">${fs.map(f => `<button class="dfolder" data-d="gofolder:${f.id}"><i class="ci">${ico('folder')}</i><span><b>${esc(f.nome)}</b><small>${this.L().filter(d => d.folder === f.id).length} arquivo(s)</small></span></button>`).join('')}</div>` : '';
+    const list = docs.length ? `<div class="${S.mode === 'grid' ? 'dgrid' : 'dlist'}">${docs.map(d => this.item(d)).join('')}</div>` : empty(this.filtering() ? 'Nada encontrado com esses filtros.' : 'Nenhum documento nesta pasta. Use “+ Adicionar documento”.');
+    return crumbs + fh + list;
+  },
+  /* ---------- adicionar ---------- */
+  add(pre) {
+    const S = this.S, cat = (pre && pre.cat) || S.cat || this.CATS[0];
+    this._pre = pre || {};
+    this.show(`<h2>Adicionar documento</h2><label class="f">Arquivo(s) do computador<input type="file" id="dnew" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.txt,.zip,.csv,.odt,.ods,.odp,.gif,.webp"></label><p class="meta" style="white-space:normal;margin:6px 0 0">PDF, Word, Excel, PowerPoint, JPG, PNG, TXT e ZIP · até 50 MB cada. O arquivo original é guardado de verdade.</p>
+    <label class="f">Nome (vários arquivos: usa o nome de cada um)<input id="dn"></label><label class="f">Categoria<select id="dc">${this.catopts(cat)}</select></label><label class="f">Pasta<select id="df">${this.fopts(cat, (pre && pre.folder) || S.folder)}</select></label>
+    <label class="f">Descrição<input id="dd"></label><label class="f">Tags (separadas por vírgula)<input id="dt"></label><label class="f">Observações / finalidade<textarea id="do" rows="2"></textarea></label>
+    <div class="row"><button class="btn ghost" data-d="close">Cancelar</button><button class="btn" id="dsave" data-d="savenew">Salvar</button></div>`);
+  },
+  async savenew() {
+    const d = this.dlg(), files = [...d.querySelector('#dnew').files], v = s => d.querySelector(s).value.trim();
+    if (!files.length) { notify('Escolha ao menos um arquivo.'); return; }
+    const btn = d.querySelector('#dsave'); btn.disabled = true; btn.textContent = 'Salvando…';
+    const tags = v('#dt').split(',').map(t => t.trim()).filter(Boolean), ok = [], bad = [];
+    for (const f of files) {
+      const ex = this.ext(f.name);
+      if (!this.EXT[ex]) { bad.push(`${f.name}: formato .${ex} não suportado.`); continue; }
+      if (f.size > this.MAX) { bad.push(`${f.name}: maior que 50 MB (${this.kb(f.size)}) — não foi salvo.`); continue; }
+      if (!f.size) { bad.push(`${f.name}: arquivo vazio.`); continue; }
+      try {
+        const fid = this.id('d');
+        await Files.put(fid, f); const back = await Files.get(fid);
+        if (!back || back.size !== f.size) { await Files.del(fid).catch(() => {}); throw new Error('o navegador não confirmou o armazenamento (espaço insuficiente ou modo privado)'); }
+        const rec = Store.add('docs', { fileId: fid, fname: f.name, mime: f.type, size: f.size, name: (files.length === 1 && v('#dn')) || f.name.replace(/\.[^.]+$/, ''), desc: v('#dd'), cat: v('#dc'), folder: v('#df'), tags, notes: d.querySelector('#do').value.trim(), fav: false, date: Store.today(), links: [...((this._pre && this._pre.links) || [])] });
+        ok.push(rec);
+      } catch (e) { bad.push(`${f.name}: não foi salvo — ${e.message || e}`); }
+    }
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+    this.close(); this._pre = {};
+    if (bad.length) notify('Atenção:\n' + bad.join('\n')); if (ok.length) notify(ok.length + ' documento(s) salvo(s) e confirmado(s) no armazenamento.');
+    render();
+  },
+  /* ---------- abrir, baixar, visualizar ---------- */
+  async blob(id) { const d = this.find(id), b = d && await Files.get(d.fileId).catch(() => null); if (!b) notify('O arquivo não foi encontrado neste navegador (os dados do site podem ter sido limpos). Adicione-o novamente.'); return b; },
+  async dl(id) { const b = await this.blob(id); if (!b) return; const d = this.find(id), u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = d.fname; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); },
+  async open(id) {
+    const d = this.find(id); if (!d) return; const b = await this.blob(id); if (!b) return;
+    const t = this.tipo(d), u = URL.createObjectURL(b.type ? b : new Blob([b], { type: d.mime || '' }));
+    let view;
+    if (t === 'Imagem') view = `<img src="${u}" alt="" style="max-width:100%;max-height:62vh;display:block;margin:auto;border-radius:12px">`;
+    else if (t === 'PDF') view = `<iframe src="${u}" title="Prévia" style="width:100%;height:62vh;border:1px solid var(--line);border-radius:12px"></iframe>`;
+    else if (t === 'Texto') view = `<pre style="max-height:62vh;overflow:auto;white-space:pre-wrap;background:var(--bg);padding:14px;border-radius:12px;font-size:13px">${esc(await b.text())}</pre>`;
+    else view = `<p class="empty">O navegador não exibe prévia de arquivos ${esc(t)}. Use “Baixar” para abrir o original no programa certo.</p>`;
+    this.show(`<h2>${esc(d.name)}</h2><p class="meta" style="white-space:normal;margin:4px 0 14px">${esc(d.fname)} · ${this.kb(d.size)} · ${esc(d.cat)}</p>${view}${d.notes ? `<p style="margin:14px 0 0;font-size:14px"><b>Observações:</b> ${esc(d.notes)}</p>` : ''}<div class="row"><button class="btn ghost" data-d="close">Fechar</button><button class="btn" data-d="dl:${id}">Baixar original</button></div>`, true);
+  },
+  /* ---------- editar, mover, duplicar, excluir ---------- */
+  edit(id) {
+    const d = this.find(id); if (!d) return;
+    const lk = (d.links || []).map(l => `<span class="tag">${esc(this.linkName(l))}</span>`).join('') || '<span class="meta">Sem vínculos</span>';
+    this.show(`<h2>Editar documento</h2><p class="meta" style="white-space:normal">${esc(d.fname)} · ${this.kb(d.size)} · incluído em ${dm(d.date)}/${(d.date || '').slice(0, 4)}</p>
+    <label class="f">Nome<input id="en" value="${esc(d.name)}"></label><label class="f">Categoria<select id="ec" data-d="eccat">${this.catopts(d.cat)}</select></label><label class="f">Pasta<select id="ef">${this.fopts(d.cat, d.folder)}</select></label>
+    <label class="f">Descrição<input id="ed" value="${esc(d.desc || '')}"></label><label class="f">Tags (vírgula)<input id="et" value="${esc((d.tags || []).join(', '))}"></label><label class="f">Observações / finalidade<textarea id="eo" rows="3">${esc(d.notes || '')}</textarea></label>
+    <label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="efv" ${d.fav ? 'checked' : ''} style="width:auto;margin:0"> Favorito</label>
+    <div style="margin-top:12px"><b style="font-size:13.5px">Vínculos</b><div class="tags" style="margin:6px 0 0">${lk}</div><button class="btn sm ghost" style="margin-top:8px" data-d="links:${id}">Gerenciar vínculos</button></div>
+    <div class="row" style="flex-wrap:wrap"><button class="btn ghost" data-d="del:${id}">Excluir</button><button class="btn ghost" data-d="dup:${id}">Duplicar</button><button class="btn ghost" data-d="close">Cancelar</button><button class="btn" data-d="saveedit:${id}">Salvar</button></div>`);
+  },
+  saveedit(id) {
+    const d = this.dlg(), v = s => d.querySelector(s).value.trim(); if (!v('#en')) { notify('Informe um nome.'); return; }
+    Store.update('docs', id, { name: v('#en'), cat: v('#ec'), folder: v('#ef'), desc: v('#ed'), tags: v('#et').split(',').map(t => t.trim()).filter(Boolean), notes: d.querySelector('#eo').value.trim(), fav: d.querySelector('#efv').checked });
+    this.close(); render();
+  },
+  more(id) {
+    const d = this.find(id);
+    this.show(`<h2>${esc(d.name)}</h2><div style="display:grid;gap:8px;margin-top:14px"><button class="btn ghost" data-d="move:${id}">Mover para outra pasta</button><button class="btn ghost" data-d="dup:${id}">Duplicar (cópia independente)</button><button class="btn ghost" data-d="links:${id}">Vincular a cliente, projeto, viagem…</button><button class="btn ghost" data-d="del:${id}">Excluir</button></div><div class="row"><button class="btn ghost" data-d="close">Fechar</button></div>`);
+  },
+  move(id) {
+    const d = this.find(id);
+    this.show(`<h2>Mover documento</h2><label class="f">Categoria<select id="mc" data-d="mccat">${this.catopts(d.cat)}</select></label><label class="f">Pasta<select id="mf">${this.fopts(d.cat, d.folder)}</select></label><div class="row"><button class="btn ghost" data-d="close">Cancelar</button><button class="btn" data-d="domove:${id}">Mover</button></div>`);
+  },
+  domove(id) { const d = this.dlg(); Store.update('docs', id, { cat: d.querySelector('#mc').value, folder: d.querySelector('#mf').value }); this.close(); render(); notify('Documento movido.'); },
+  async dup(id) {
+    const d = this.find(id), b = await this.blob(id); if (!b) return;
+    try {
+      const fid = this.id('d'); await Files.put(fid, b); const back = await Files.get(fid); if (!back || back.size !== b.size) throw new Error('o navegador não confirmou o armazenamento');
+      const { id: _i, ...rest } = d; Store.add('docs', { ...rest, fileId: fid, name: 'Cópia de ' + d.name, fav: false, date: Store.today(), links: [] });
+      this.close(); render(); notify('Cópia criada. O original não foi alterado; a cópia tem arquivo próprio e pode ser editada ou movida.');
+    } catch (e) { notify('Não foi possível duplicar: ' + (e.message || e)); }
+  },
+  del(id) {
+    const d = this.find(id); this.close();
+    ask(`Excluir “${d.name}”? O arquivo guardado também será apagado.`, async () => { const outros = this.L().some(x => x.id !== id && x.fileId === d.fileId); if (!outros) await Files.del(d.fileId).catch(() => {}); delete this._u[d.fileId]; Store.set('docs', this.L().filter(x => x.id !== id)); render(); });
+  },
+  /* ---------- pastas e categorias ---------- */
+  newfolder() {
+    const S = this.S, cat = S.cat || this.CATS[0];
+    this.show(`<h2>Nova pasta</h2><label class="f">Nome<input id="fn"></label><label class="f">Categoria<select id="fc" data-d="fccat">${this.catopts(cat)}</select></label><label class="f">Dentro de<select id="fp">${this.fopts(cat, S.folder).replace('(sem pasta)', '(raiz da categoria — nova pasta)')}</select></label><div class="row"><button class="btn ghost" data-d="close">Cancelar</button><button class="btn" data-d="savefolder">Criar</button></div>`);
+  },
+  savefolder() { const d = this.dlg(), n = d.querySelector('#fn').value.trim(); if (!n) { notify('Informe o nome da pasta.'); return; } Store.add('docfolders', { nome: n, cat: d.querySelector('#fc').value, parent: d.querySelector('#fp').value }); this.close(); render(); },
+  editfolder(id) {
+    const f = this.F().find(x => x.id === id);
+    this.show(`<h2>Pasta</h2><label class="f">Nome<input id="fn" value="${esc(f.nome)}"></label><div class="row"><button class="btn ghost" data-d="delfolder:${id}">Excluir pasta</button><button class="btn ghost" data-d="close">Cancelar</button><button class="btn" data-d="renfolder:${id}">Salvar</button></div>`);
+  },
+  renfolder(id) { const n = this.dlg().querySelector('#fn').value.trim(); if (!n) return; Store.set('docfolders', this.F().map(f => f.id === id ? { ...f, nome: n } : f)); this.close(); render(); },
+  delfolder(id) {
+    const f = this.F().find(x => x.id === id); this.close();
+    ask(`Excluir a pasta “${f.nome}”? Os documentos e subpastas dentro dela NÃO são apagados: passam para a pasta acima.`, () => { Store.set('docfolders', this.F().filter(x => x.id !== id).map(x => x.parent === id ? { ...x, parent: f.parent || '' } : x)); Store.set('docs', this.L().map(d => d.folder === id ? { ...d, folder: f.parent || '' } : d)); this.S.folder = f.parent || ''; render(); }, 'Excluir pasta');
+  },
+  newcat() { this.show(`<h2>Nova categoria</h2><label class="f">Nome<input id="cn"></label><div class="row"><button class="btn ghost" data-d="close">Cancelar</button><button class="btn" data-d="savecat">Criar</button></div>`); },
+  savecat() { const n = this.dlg().querySelector('#cn').value.trim(); if (!n) return; if (this.cats().some(c => this.norm(c) === this.norm(n))) { notify('Essa categoria já existe.'); return; } Store.add('doccats', { nome: n }); this.S.cat = n; this.S.folder = ''; this.close(); render(); },
+  /* ---------- vínculos com outras seções ---------- */
+  KIND: { cliente: 'Cliente', projeto: 'Projeto', disciplina: 'Disciplina', trabalho: 'Trabalho acadêmico', viagem: 'Viagem' },
+  linkName(l) { const n = { cliente: () => (Work.find('wclients', l.id) || {}).nome, projeto: () => (Work.find('wjobs', l.id) || {}).nome, disciplina: () => (Work.find('sdisc', l.id) || {}).nome, trabalho: () => (Work.find('sacts', l.id) || {}).nome, viagem: () => l.id }[l.k]; return this.KIND[l.k] + ': ' + ((n && n()) || '(removido)'); },
+  lopts(k) { const o = { cliente: () => Work.L('wclients').map(c => [c.id, c.nome]), projeto: () => Work.L('wjobs').map(j => [j.id, j.nome]), disciplina: () => Work.L('sdisc').map(c => [c.id, c.nome]), trabalho: () => Work.L('sacts').map(c => [c.id, c.nome]), viagem: () => [] }[k](); return o.map(x => `<option value="${x[0]}">${esc(x[1])}</option>`).join(''); },
+  links(id) {
+    const d = this.find(id), cur = (d.links || []).map((l, i) => `<li><span class="grow">${esc(this.linkName(l))}</span><button class="btn sm ghost" data-d="unlink:${id}:${i}">Remover</button></li>`).join('');
+    this.show(`<h2>Vínculos</h2><p class="meta" style="white-space:normal">O mesmo arquivo pode aparecer em várias áreas, sem cópias.</p>${cur ? ul([cur]).replace('<ul class="list"><li', '<ul class="list"><li') : ''}
+    <label class="f">Vincular a<select id="lk" data-d="lkkind">${Object.entries(this.KIND).map(x => `<option value="${x[0]}">${x[1]}</option>`).join('')}</select></label><label class="f" id="lkw"><span id="lkl">Cliente</span><select id="lv">${this.lopts('cliente')}</select></label><label class="f" id="lkt" hidden>Nome da viagem<input id="lt" placeholder="Ex.: Lisboa 2027"></label>
+    <div class="row"><button class="btn ghost" data-d="edit:${id}">Voltar</button><button class="btn" data-d="addlink:${id}">Vincular</button></div>`);
+  },
+  addlink(id) {
+    const d = this.dlg(), k = d.querySelector('#lk').value, v = k === 'viagem' ? d.querySelector('#lt').value.trim() : d.querySelector('#lv').value;
+    if (!v) { notify(k === 'viagem' ? 'Informe o nome da viagem.' : 'Nada para vincular: cadastre primeiro na seção correspondente.'); return; }
+    const doc = this.find(id); if ((doc.links || []).some(l => l.k === k && l.id === v)) { notify('Já vinculado.'); return; }
+    Store.update('docs', id, { links: [...(doc.links || []), { k, id: v }] }); this.links(id); render_keep();
+  },
+  /* cartão "Documentos" dentro de Clientes, Projetos, Disciplinas e Viagens */
+  box(k, id, titulo) {
+    const arr = this.L().filter(d => (d.links || []).some(l => l.k === k && l.id === id));
+    return card(titulo || 'Documentos', arr.length ? ul(arr.map(d => `<li>${this.badge(d)}<div class="grow"><b>${esc(d.name)}</b><small>${esc(d.fname)} · ${this.kb(d.size)}</small></div><button class="btn sm ghost" data-d="open:${d.id}">Abrir</button><button class="btn sm ghost" data-d="dl:${d.id}">Baixar</button><button class="btn sm ghost" data-d="unl:${d.id}:${k}:${encodeURIComponent(id)}">Desvincular</button></li>`)) : empty('Nenhum documento vinculado.'), '', 'doc', `<span style="margin-left:auto;display:flex;gap:6px"><button class="btn sm ghost" data-d="attach:${k}:${encodeURIComponent(id)}">Vincular existente</button><button class="btn sm" data-d="addfor:${k}:${encodeURIComponent(id)}">+ Anexar</button></span>`);
+  },
+  tripBox() {
+    const trips = [...new Set(this.L().flatMap(d => (d.links || []).filter(l => l.k === 'viagem').map(l => l.id)))];
+    const own = trips.map(t => this.box('viagem', t, 'Documentos · ' + esc(t))).join('');
+    return `<div class="grid" style="margin-top:18px">${own}${card('Comprovantes de viagem', empty('Anexe reservas e comprovantes a uma viagem pelo nome.'), '', 'plane', `<button class="btn sm" style="margin-left:auto" data-d="addfor:viagem:">+ Anexar a uma viagem</button>`)}</div>`;
+  },
+  attach(k, id) {
+    const arr = this.L().filter(d => !(d.links || []).some(l => l.k === k && l.id === id));
+    this.show(`<h2>Vincular documento existente</h2>${arr.length ? `<label class="f">Documento<select id="ax">${arr.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></label>` : empty('Todos os documentos já estão vinculados, ou a biblioteca está vazia.')}<div class="row"><button class="btn ghost" data-d="close">Cancelar</button>${arr.length ? `<button class="btn" data-d="doattach:${k}:${encodeURIComponent(id)}">Vincular</button>` : ''}</div>`);
+  },
+  doattach(k, id) { const did = this.dlg().querySelector('#ax').value, d = this.find(did); Store.update('docs', did, { links: [...(d.links || []), { k, id }] }); this.close(); render(); },
+  addfor(k, id) {
+    if (k === 'viagem' && !id) { this.show(`<h2>Anexar a uma viagem</h2><label class="f">Nome da viagem<input id="tn" placeholder="Ex.: Lisboa 2027"></label><div class="row"><button class="btn ghost" data-d="close">Cancelar</button><button class="btn" data-d="tripgo">Continuar</button></div>`); return; }
+    this.add({ cat: { cliente: 'Clientes e contratos', projeto: 'Projetos de interiores', disciplina: 'Arquitetura e faculdade', trabalho: 'Arquitetura e faculdade', viagem: 'Viagens' }[k], links: [{ k, id }] });
+  },
+  tripgo() { const n = this.dlg().querySelector('#tn').value.trim(); if (!n) return; this.addfor('viagem', n); },
+  /* ---------- ações ---------- */
+  act(a, x, y, z) {
+    const S = this.S;
+    if (a === 'add') this.add(); else if (a === 'close') this.close();
+    else if (a === 'savenew') this.savenew(); else if (a === 'open') this.open(x); else if (a === 'dl') this.dl(x);
+    else if (a === 'edit') this.edit(x); else if (a === 'saveedit') this.saveedit(x); else if (a === 'more') this.more(x);
+    else if (a === 'move') this.move(x); else if (a === 'domove') this.domove(x); else if (a === 'dup') this.dup(x); else if (a === 'del') this.del(x);
+    else if (a === 'fav') { const d = this.find(x); Store.update('docs', x, { fav: !d.fav }); render(); }
+    else if (a === 'newfolder') this.newfolder(); else if (a === 'savefolder') this.savefolder(); else if (a === 'editfolder') this.editfolder(x); else if (a === 'renfolder') this.renfolder(x); else if (a === 'delfolder') this.delfolder(x);
+    else if (a === 'newcat') this.newcat(); else if (a === 'savecat') this.savecat();
+    else if (a === 'cat') { S.cat = x || ''; S.folder = ''; S.q = ''; S.tipo = ''; S.data = ''; S.fav = false; render(); }
+    else if (a === 'gofolder') { const f = this.F().find(q => q.id === x); if (f) S.cat = f.cat; S.folder = x; S.q = ''; S.tipo = ''; S.data = ''; S.fav = false; render(); }
+    else if (a === 'mode') { S.mode = x; render(); }
+    else if (a === 'links') this.links(x); else if (a === 'addlink') this.addlink(x);
+    else if (a === 'unlink') { const d = this.find(x); Store.update('docs', x, { links: (d.links || []).filter((_, i) => i !== Number(y)) }); this.links(x); render_keep(); }
+    else if (a === 'unl') { const d = this.find(x); Store.update('docs', x, { links: (d.links || []).filter(l => !(l.k === y && l.id === z)) }); render(); }
+    else if (a === 'attach') this.attach(x, y); else if (a === 'doattach') this.doattach(x, y); else if (a === 'addfor') this.addfor(x, y); else if (a === 'tripgo') this.tripgo();
+  }
+};
+function render_keep() { const y = scrollY; render(); scrollTo(0, y); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; if (b.tagName === 'A') e.preventDefault(); if (b.tagName === 'SELECT') return; const [a, x, y, z] = b.dataset.d.split(':').map(s => { try { return decodeURIComponent(s); } catch (e) { return s; } }); Docs.act(a, x, y, z); });
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'dtipo') { Docs.S.tipo = t.value; render(); } else if (t.id === 'ddata') { Docs.S.data = t.value; render(); } else if (t.id === 'dfav') { Docs.S.fav = t.checked; render(); }
+  else if (t.id === 'ec' || t.id === 'mc') { const f = document.querySelector(t.id === 'ec' ? '#ef' : '#mf'); f.innerHTML = Docs.fopts(t.value, ''); }
+  else if (t.id === 'dc') document.querySelector('#df').innerHTML = Docs.fopts(t.value, '');
+  else if (t.id === 'fc') document.querySelector('#fp').innerHTML = Docs.fopts(t.value, '').replace('(sem pasta)', '(raiz da categoria — nova pasta)');
+  else if (t.id === 'lk') { const v = t.value === 'viagem'; document.querySelector('#lkw').hidden = v; document.querySelector('#lkt').hidden = !v; if (!v) { document.querySelector('#lkl').textContent = Docs.KIND[t.value]; document.querySelector('#lv').innerHTML = Docs.lopts(t.value); } }
+  else if (t.id === 'dnew') { const n = document.querySelector('#dn'); if (t.files.length === 1 && !n.value) n.value = t.files[0].name.replace(/\.[^.]+$/, ''); }
+});
+document.addEventListener('input', e => { if (e.target.id !== 'dq') return; Docs.S.q = e.target.value; clearTimeout(Docs._t); Docs._t = setTimeout(() => { const el = document.activeElement, pos = e.target.selectionStart; render(); const n = document.getElementById('dq'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }, 250); });
+new MutationObserver(() => Docs.hydrate()).observe(document.body, { childList: true, subtree: true });
+</script>
+<script>
+(function () {
+/* ESPIRITUALIDADE — parte 1: calendário litúrgico calculado (Brasil), referências, conteúdos fixos */
+const P2 = n => String(n).padStart(2, '0');
+const dstr = d => `${d.getFullYear()}-${P2(d.getMonth() + 1)}-${P2(d.getDate())}`;
+const dpar = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12); };
+const dadd = (s, n) => { const d = dpar(s); d.setDate(d.getDate() + n); return dstr(d); };
+const ddiff = (a, b) => Math.round((dpar(a) - dpar(b)) / 864e5);
+const ddow = s => dpar(s).getDay();
+const WD = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+const MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const dlong = s => { const d = dpar(s); return `${d.getDate()} de ${MES[d.getMonth()]} de ${d.getFullYear()}`; };
+const COR = { roxo: ['Roxo', '#5e3a7a'], rosa: ['Rosa', '#d98aa5'], branco: ['Branco', '#fffdf5'], vermelho: ['Vermelho', '#a4161a'], verde: ['Verde', '#4f7a3f'] };
+const RANK = { S: 'Solenidade', F: 'Festa', M: 'Memória', MF: 'Memória facultativa', C: 'Comemoração', D: 'Domingo', T: 'Tríduo Pascal', X: 'Dia litúrgico especial' };
+/* celebrações fixas [mm-dd, nome, grau, cor, flags] — L: festa do Senhor (prevalece sobre domingo do Tempo Comum); br: difere da fonte dos EUA */
+const FIXAS = [
+  ['01-01', 'Santa Maria, Mãe de Deus', 'S', 'branco'], ['01-21', 'Santa Inês, virgem e mártir', 'M', 'vermelho'], ['01-24', 'São Francisco de Sales, bispo e doutor da Igreja', 'M', 'branco'],
+  ['01-28', 'Santo Tomás de Aquino, presbítero e doutor da Igreja', 'M', 'branco'], ['01-31', 'São João Bosco, presbítero', 'M', 'branco'], ['02-02', 'Apresentação do Senhor', 'F', 'branco', 'L'],
+  ['03-19', 'São José, esposo da Virgem Maria', 'S', 'branco'], ['03-25', 'Anunciação do Senhor', 'S', 'branco'], ['04-25', 'São Marcos, evangelista', 'F', 'vermelho'],
+  ['04-29', 'Santa Catarina de Sena, virgem e doutora da Igreja', 'M', 'branco'], ['05-01', 'São José Operário', 'MF', 'branco'], ['05-03', 'São Filipe e São Tiago, apóstolos', 'F', 'vermelho'],
+  ['05-14', 'São Matias, apóstolo', 'F', 'vermelho'], ['05-31', 'Visitação de Nossa Senhora', 'F', 'branco'], ['06-13', 'Santo Antônio de Pádua, presbítero e doutor da Igreja', 'M', 'branco'],
+  ['06-21', 'São Luís Gonzaga, religioso', 'M', 'branco'], ['06-24', 'Natividade de São João Batista', 'S', 'branco'], ['06-29', 'São Pedro e São Paulo, apóstolos', 'S', 'vermelho'],
+  ['07-03', 'São Tomé, apóstolo', 'F', 'vermelho'], ['07-11', 'São Bento, abade', 'M', 'branco'], ['07-22', 'Santa Maria Madalena', 'F', 'branco'], ['07-25', 'São Tiago, apóstolo', 'F', 'vermelho'],
+  ['07-26', 'São Joaquim e Santa Ana, pais de Nossa Senhora', 'M', 'branco'], ['07-31', 'Santo Inácio de Loyola, presbítero', 'M', 'branco'], ['08-04', 'São João Maria Vianney, presbítero', 'M', 'branco'],
+  ['08-06', 'Transfiguração do Senhor', 'F', 'branco', 'L'], ['08-10', 'São Lourenço, diácono e mártir', 'F', 'vermelho'], ['08-15', 'Assunção de Nossa Senhora', 'S', 'branco'],
+  ['08-22', 'Nossa Senhora Rainha', 'M', 'branco'], ['08-24', 'São Bartolomeu, apóstolo', 'F', 'vermelho'], ['08-27', 'Santa Mônica', 'M', 'branco'], ['08-28', 'Santo Agostinho, bispo e doutor da Igreja', 'M', 'branco'],
+  ['09-08', 'Natividade de Nossa Senhora', 'F', 'branco'], ['09-14', 'Exaltação da Santa Cruz', 'F', 'vermelho', 'L'], ['09-15', 'Nossa Senhora das Dores', 'M', 'branco'], ['09-21', 'São Mateus, apóstolo e evangelista', 'F', 'vermelho'],
+  ['09-27', 'São Vicente de Paulo, presbítero', 'M', 'branco'], ['09-29', 'São Miguel, São Gabriel e São Rafael, arcanjos', 'F', 'branco'], ['09-30', 'São Jerônimo, presbítero e doutor da Igreja', 'M', 'branco'],
+  ['10-01', 'Santa Teresinha do Menino Jesus, virgem e doutora da Igreja', 'M', 'branco'], ['10-02', 'Santos Anjos da Guarda', 'M', 'branco'], ['10-04', 'São Francisco de Assis', 'M', 'branco'],
+  ['10-07', 'Nossa Senhora do Rosário', 'M', 'branco'], ['10-12', 'Nossa Senhora Aparecida, Padroeira do Brasil', 'S', 'branco', 'br'], ['10-15', 'Santa Teresa de Jesus (de Ávila), virgem e doutora da Igreja', 'M', 'branco'],
+  ['10-18', 'São Lucas, evangelista', 'F', 'vermelho'], ['10-28', 'São Simão e São Judas Tadeu, apóstolos', 'F', 'vermelho'], ['11-01', 'Todos os Santos', 'S', 'branco'],
+  ['11-02', 'Comemoração de Todos os Fiéis Defuntos', 'C', 'roxo', 'L'], ['11-09', 'Dedicação da Basílica de Latrão', 'F', 'branco', 'L'], ['11-11', 'São Martinho de Tours, bispo', 'M', 'branco'],
+  ['11-21', 'Apresentação de Nossa Senhora', 'M', 'branco'], ['11-22', 'Santa Cecília, virgem e mártir', 'M', 'vermelho'], ['11-30', 'Santo André, apóstolo', 'F', 'vermelho'],
+  ['12-03', 'São Francisco Xavier, presbítero', 'M', 'branco'], ['12-07', 'Santo Ambrósio, bispo e doutor da Igreja', 'M', 'branco'], ['12-08', 'Imaculada Conceição de Nossa Senhora', 'S', 'branco'],
+  ['12-13', 'Santa Luzia, virgem e mártir', 'M', 'vermelho'], ['12-14', 'São João da Cruz, presbítero e doutor da Igreja', 'M', 'branco'], ['12-25', 'Natal do Senhor', 'S', 'branco'],
+  ['12-26', 'Santo Estêvão, primeiro mártir', 'F', 'vermelho'], ['12-27', 'São João, apóstolo e evangelista', 'F', 'branco'], ['12-28', 'Santos Inocentes, mártires', 'F', 'vermelho']
+];
+const Lit = {
+  _c: {},
+  easter(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1; return `${y}-${P2(mo)}-${P2(da)}`; },
+  advent1(y) { const d24 = `${y}-12-24`; return dadd(d24, -ddow(d24) - 21); },
+  /* datas-chave do ano civil y (calendário do Brasil: Epifania e Ascensão no domingo; Corpus Christi na quinta) */
+  K(y) {
+    if (this._c[y]) return this._c[y];
+    const E = this.easter(y), j2 = `${y}-01-02`, ep = dadd(j2, (7 - ddow(j2)) % 7), d25 = `${y}-12-25`;
+    return this._c[y] = { E, ep, bat: dadd(ep, 7), cinzas: dadd(E, -46), ramos: dadd(E, -7), quinta: dadd(E, -3), sexta: dadd(E, -2), sabado: dadd(E, -1), asc: dadd(E, 42), pent: dadd(E, 49), trind: dadd(E, 56), corpus: dadd(E, 60), sc: dadd(E, 68), ic: dadd(E, 69), mae: dadd(E, 50), adv: this.advent1(y), rei: dadd(this.advent1(y), -7), sf: ddow(d25) === 0 ? `${y}-12-30` : dadd(d25, 7 - ddow(d25)) };
+  },
+  /* tempo litúrgico de uma data */
+  season(d) {
+    const y = +d.slice(0, 4), K = this.K(y), P = this.K(y - 1);
+    if (d >= K.adv) return d <= `${y}-12-24` ? 'Advento' : 'Natal';
+    if (d <= P.bat || (d >= `${y - 1}-12-25` && d <= K.bat)) return d <= K.bat ? 'Natal' : 'Tempo Comum';
+    if (d < K.cinzas) return 'Tempo Comum';
+    if (d < K.quinta) return 'Quaresma';
+    if (d <= K.sabado) return 'Tríduo Pascal';
+    if (d <= K.pent) return 'Páscoa';
+    return 'Tempo Comum';
+  },
+  tcWeek(d) {
+    const y = +d.slice(0, 4), K = this.K(y), S = dadd(d, -ddow(d));
+    return d < K.cinzas ? ddiff(S, K.bat) / 7 + 1 : 34 - ddiff(K.rei, S) / 7;
+  },
+  /* solenidades fixas com transferência (domingos de Advento/Quaresma/Páscoa e Semana Santa) */
+  fixas(y) {
+    const k = '_f' + y; if (this._c[k]) return this._c[k];
+    const K = this.K(y), m = {};
+    FIXAS.forEach(([md, nome, rank, cor, fl]) => {
+      let d = `${y}-${md}`;
+      if (rank === 'S' && !['12-25', '01-01'].includes(md)) {
+        const s = this.season(d), dw = ddow(d);
+        if (d >= K.ramos && d <= dadd(K.E, 7)) d = md === '03-19' ? dadd(K.ramos, -1) : dadd(K.E, 8);
+        else if (dw === 0 && ['Advento', 'Quaresma', 'Páscoa'].includes(s)) d = dadd(d, 1);
+      }
+      (m[d] = m[d] || []).push({ nome, rank, cor, br: fl === 'br', L: fl === 'L' });
+    });
+    return this._c[k] = m;
+  },
+  /* resultado completo de uma data */
+  info(d) {
+    const y = +d.slice(0, 4), K = this.K(y), dw = ddow(d), wd = WD[dw], s = this.season(d), dom = dw === 0;
+    let nome = '', cor = { Advento: 'roxo', Natal: 'branco', Quaresma: 'roxo', 'Tempo Comum': 'verde', 'Páscoa': 'branco', 'Tríduo Pascal': 'branco' }[s], rank = dom ? 'D' : '', main = false, br = false;
+    const set = (n, r, c, m = true) => { nome = n; rank = r; if (c) cor = c; main = m; };
+    if (s === 'Advento') { const w = Math.floor(ddiff(d, K.adv) / 7) + 1; nome = dom ? `${w}º Domingo do Advento` : `${wd} da ${w}ª Semana do Advento`; if (dom && w === 3) cor = 'rosa'; if (d >= `${y}-12-17` && !dom) nome += ' · preparação imediata do Natal'; }
+    else if (s === 'Natal') {
+      const sf = d >= `${y}-12-25` ? K.sf : this.K(y - 1).sf;
+      if (d.slice(5) === '12-25') set('Natal do Senhor', 'S', 'branco'); else if (d === sf) set('Sagrada Família de Jesus, Maria e José', 'F', 'branco');
+      else if (d.slice(5) === '01-01') set('Santa Maria, Mãe de Deus', 'S', 'branco'); else if (d === K.ep) set('Epifania do Senhor', 'S', 'branco'); else if (d === K.bat) set('Batismo do Senhor', 'F', 'branco');
+      else if (d > `${y}-12-25`) nome = dom ? 'Domingo da Oitava do Natal' : `${wd} na Oitava do Natal`; else nome = dom ? 'Domingo do Tempo do Natal' : `${wd} do Tempo do Natal`;
+    }
+    else if (s === 'Quaresma') {
+      const prim = dadd(K.cinzas, 4);
+      if (d === K.cinzas) set('Quarta-feira de Cinzas', 'X', 'roxo', true); else if (d < prim) nome = `${wd} depois das Cinzas`;
+      else if (d === K.ramos) set('Domingo de Ramos — Paixão do Senhor', 'D', 'vermelho');
+      else if (d > K.ramos) set(`${wd} Santa`, 'X', 'roxo'); else { const w = Math.floor(ddiff(d, prim) / 7) + 1; nome = dom ? `${w}º Domingo da Quaresma` : `${wd} da ${w}ª Semana da Quaresma`; if (dom && w === 4) cor = 'rosa'; }
+    }
+    else if (s === 'Tríduo Pascal') { if (d === K.quinta) set('Quinta-feira Santa — Ceia do Senhor', 'T', 'branco'); else if (d === K.sexta) set('Sexta-feira da Paixão do Senhor', 'T', 'vermelho'); else set('Sábado Santo — Vigília Pascal', 'T', 'branco'); }
+    else if (s === 'Páscoa') {
+      const n = ddiff(d, K.E);
+      if (n === 0) set('Domingo da Páscoa — Ressurreição do Senhor', 'S', 'branco'); else if (d === K.asc) { set('Ascensão do Senhor', 'S', 'branco'); br = true; } else if (d === K.pent) set('Domingo de Pentecostes', 'S', 'vermelho');
+      else if (n < 7) nome = `${wd} na Oitava da Páscoa`; else { const w = Math.floor(n / 7) + 1; nome = dom ? `${w}º Domingo da Páscoa` : `${wd} da ${w}ª Semana da Páscoa`; if (n === 7) nome += ' (Divina Misericórdia)'; if (d === K.mae) set('Bem-aventurada Virgem Maria, Mãe da Igreja', 'M', 'branco', false); }
+    }
+    else {
+      const n = this.tcWeek(d); nome = dom ? `${n}º Domingo do Tempo Comum` : `${wd} da ${n}ª Semana do Tempo Comum`;
+      if (d === K.trind) set('Santíssima Trindade', 'S', 'branco'); else if (d === K.corpus) { set('Corpus Christi — Santíssimo Corpo e Sangue de Cristo', 'S', 'branco'); br = true; } else if (d === K.sc) set('Sagrado Coração de Jesus', 'S', 'branco');
+      else if (d === K.ic) set('Imaculado Coração de Maria', 'M', 'branco', false); else if (d === K.rei) set('Nosso Senhor Jesus Cristo, Rei do Universo', 'S', 'branco');
+    }
+    let cel = null;
+    if (!main || rank === 'D' || rank === 'M') {
+      const hold = ['Advento', 'Quaresma', 'Páscoa'].includes(s) && dom, wk = d >= K.ramos && d <= dadd(K.E, 7);
+      (this.fixas(y)[d] || []).forEach(c => {
+        if (wk || (hold && c.rank !== 'S') || (dom && !hold && !(c.rank === 'S' || c.L))) return;
+        if (!cel || ['S', 'F', 'C', 'M', 'MF'].indexOf(c.rank) < ['S', 'F', 'C', 'M', 'MF'].indexOf(cel.rank)) cel = c;
+      });
+      if (cel && s === 'Quaresma' && cel.rank === 'M') cel = { ...cel, rank: 'MF' };
+      if (cel && s === 'Natal' && cel.rank === 'M') cel = { ...cel, rank: 'MF' };
+      if (cel) { rank = cel.rank; cor = cel.cor; br = br || cel.br; if (!['M', 'MF'].includes(cel.rank)) nome = cel.nome; }
+    }
+    const santo = cel ? cel.nome : '';
+    return { d, wd, s, cor, nome, rank, br, cel, santo, preceito: dom || nome === 'Natal do Senhor' || nome === 'Santa Maria, Mãe de Deus' || nome.startsWith('Corpus') || nome.startsWith('Imaculada Conceição') };
+  },
+  /* próximas celebrações (solenidades, festas, movéveis e preceitos) */
+  proximas(d, n) {
+    const out = []; let x = d;
+    for (let i = 0; i < 400 && out.length < n; i++, x = dadd(x, 1)) { const f = this.info(x); if (i && (['S', 'F', 'T', 'C', 'X'].includes(f.rank) && !f.nome.endsWith('Santa') || f.nome.startsWith('Quarta-feira de Cinzas') || (f.rank === 'D' && f.nome.includes('Ramos')))) out.push(f); }
+    return out;
+  },
+  /* referências bíblicas: inglês (fonte USCCB) → português */
+  LIV: { Genesis: 'Gênesis', Exodus: 'Êxodo', Leviticus: 'Levítico', Numbers: 'Números', Deuteronomy: 'Deuteronômio', Joshua: 'Josué', Judges: 'Juízes', Ruth: 'Rute', '1 Samuel': '1 Samuel', '2 Samuel': '2 Samuel', '1 Kings': '1 Reis', '2 Kings': '2 Reis', '1 Chronicles': '1 Crônicas', '2 Chronicles': '2 Crônicas', Ezra: 'Esdras', Nehemiah: 'Neemias', Tobit: 'Tobias', Judith: 'Judite', Esther: 'Ester', '1 Maccabees': '1 Macabeus', '2 Maccabees': '2 Macabeus', Job: 'Jó', Psalm: 'Salmo', Psalms: 'Salmo', Proverbs: 'Provérbios', Ecclesiastes: 'Eclesiastes', 'Song of Songs': 'Cântico dos Cânticos', Wisdom: 'Sabedoria', Sirach: 'Eclesiástico (Sirácida)', Isaiah: 'Isaías', Jeremiah: 'Jeremias', Lamentations: 'Lamentações', Baruch: 'Baruc', Ezekiel: 'Ezequiel', Daniel: 'Daniel', Hosea: 'Oseias', Joel: 'Joel', Amos: 'Amós', Obadiah: 'Abdias', Jonah: 'Jonas', Micah: 'Miqueias', Nahum: 'Naum', Habakkuk: 'Habacuc', Zephaniah: 'Sofonias', Haggai: 'Ageu', Zechariah: 'Zacarias', Malachi: 'Malaquias', Matthew: 'Mateus', Mark: 'Marcos', Luke: 'Lucas', John: 'João', 'Acts of the Apostles': 'Atos dos Apóstolos', Acts: 'Atos dos Apóstolos', Romans: 'Romanos', '1 Corinthians': '1 Coríntios', '2 Corinthians': '2 Coríntios', Galatians: 'Gálatas', Ephesians: 'Efésios', Philippians: 'Filipenses', Colossians: 'Colossenses', '1 Thessalonians': '1 Tessalonicenses', '2 Thessalonians': '2 Tessalonicenses', '1 Timothy': '1 Timóteo', '2 Timothy': '2 Timóteo', Titus: 'Tito', Philemon: 'Filêmon', Hebrews: 'Hebreus', James: 'Tiago', '1 Peter': '1 Pedro', '2 Peter': '2 Pedro', '1 John': '1 João', '2 John': '2 João', '3 John': '3 João', Jude: 'Judas', Revelation: 'Apocalipse' },
+  pt(ref) {
+    if (!ref) return '';
+    let r = String(ref).trim();
+    Object.keys(this.LIV).sort((a, b) => b.length - a.length).forEach(k => { r = r.split(k).join('\u0001' + this.LIV[k]); });
+    return r.replace(/\u0001/g, '').replace(/(\d):\s*/g, '$1,').replace(/\s+and\s+/g, ' e ').replace(/\s+or\s+/g, ' ou ').replace(/\.$/, '');
+  }
+};
+
+/* ESPIRITUALIDADE — parte 2: orações tradicionais (texto corrente no Brasil), Advento, terço, planos de leitura */
+const ORA_CATS = ['Orações tradicionais', 'Orações da manhã', 'Orações da noite', 'Orações a Nossa Senhora', 'Orações aos santos', 'Orações para momentos difíceis', 'Terço', 'Novenas'];
+const AMEN = ' Amém.';
+const O = {
+  sinal: 'Pelo sinal da Santa Cruz, livrai-nos Deus, Nosso Senhor, dos nossos inimigos. Em nome do Pai, e do Filho, e do Espírito Santo. Amém.',
+  pai: 'Pai nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.',
+  ave: 'Ave, Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora de nossa morte. Amém.',
+  gloria: 'Glória ao Pai, ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.'
+};
+/* [id, categoria, nome, texto, observação de fonte] */
+const ORACOES = [
+  ['sinal', 0, 'Sinal da Cruz', O.sinal, 'Oração tradicional.'],
+  ['pai', 0, 'Pai-Nosso', O.pai, 'Oração ensinada por Jesus (Mt 6,9-13; Lc 11,2-4). Forma tradicional usada no Brasil.'],
+  ['ave', 0, 'Ave-Maria', O.ave, 'Saudação do anjo (Lc 1,28) e de Isabel (Lc 1,42), com a súplica tradicional da Igreja.'],
+  ['gloria', 0, 'Glória ao Pai', O.gloria, 'Doxologia tradicional.'],
+  ['credo', 0, 'Creio (Símbolo dos Apóstolos)', 'Creio em Deus Pai todo-poderoso, criador do céu e da terra. E em Jesus Cristo, seu único Filho, nosso Senhor, que foi concebido pelo poder do Espírito Santo, nasceu da Virgem Maria, padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos, ressuscitou ao terceiro dia, subiu aos céus, está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos. Creio no Espírito Santo, na santa Igreja Católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne, na vida eterna. Amém.', 'Símbolo dos Apóstolos.'],
+  ['contricao', 0, 'Ato de Contrição', 'Meu Deus, eu me arrependo de todo o coração de ter pecado, porque pecando ofendi a vós, que sois tão bom e digno de ser amado sobre todas as coisas. Proponho firmemente, com a vossa graça, emendar-me e fugir das ocasiões de pecado. Senhor, pela paixão de Jesus Cristo, tende piedade de mim. Amém.', 'Forma tradicional; existem pequenas variações entre edições.'],
+  ['oferecimento', 1, 'Oferecimento do dia', 'Ó Jesus, por meio do Imaculado Coração de Maria, eu vos ofereço as orações, obras e sofrimentos deste dia, em reparação dos nossos pecados e por todas as intenções do vosso Sagrado Coração, em união com o santo sacrifício da Missa em todo o mundo, pelas intenções do nosso Santo Padre o Papa. Amém.', 'Oferecimento do Apostolado da Oração; há pequenas variações de redação.'],
+  ['roteiro-manha', 1, 'Roteiro para a oração da manhã', 'Sinal da Cruz · Ação de graças pelo novo dia · Oferecimento do dia · Pai-Nosso, Ave-Maria e Glória · Pedido de proteção do Anjo da Guarda · Propósito para o dia.', 'Roteiro de organização (não é texto litúrgico).'],
+  ['anjo', 1, 'Santo Anjo do Senhor', 'Santo Anjo do Senhor, meu zeloso guardador, se a ti me confiou a piedade divina, sempre me rege, guarda, governa e ilumina. Amém.', 'Oração tradicional ao Anjo da Guarda (pode ser rezada de manhã e à noite).'],
+  ['anima', 2, 'Alma de Cristo (Anima Christi)', 'Alma de Cristo, santificai-me. Corpo de Cristo, salvai-me. Sangue de Cristo, inebriai-me. Água do lado de Cristo, lavai-me. Paixão de Cristo, confortai-me. Ó bom Jesus, ouvi-me. Dentro das vossas chagas, escondei-me. Não permitais que eu me separe de vós. Do espírito maligno, defendei-me. Na hora da minha morte, chamai-me. E mandai-me ir para vós, para que com os vossos santos vos louve, por todos os séculos dos séculos. Amém.', 'Oração tradicional, muito difundida por Santo Inácio de Loyola.'],
+  ['roteiro-noite', 2, 'Roteiro para a oração da noite', 'Sinal da Cruz · Agradecer o dia · Rever o dia com sinceridade (exame de consciência) · Ato de Contrição · Pai-Nosso e Ave-Maria · Santo Anjo do Senhor · Entregar o descanso a Deus.', 'Roteiro de organização (não é texto litúrgico).'],
+  ['salve', 3, 'Salve Rainha', 'Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva; a vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei; e, depois deste desterro, mostrai-nos Jesus, bendito fruto do vosso ventre, ó clemente, ó piedosa, ó doce sempre Virgem Maria. Rogai por nós, Santa Mãe de Deus, para que sejamos dignos das promessas de Cristo. Amém.', 'Antífona mariana tradicional.'],
+  ['sob', 3, 'Sob a vossa proteção', 'Sob a vossa proteção nos refugiamos, santa Mãe de Deus; não desprezeis as nossas súplicas em nossas necessidades, mas livrai-nos sempre de todos os perigos, ó Virgem gloriosa e bendita. Amém.', 'Antiga oração mariana (Sub tuum praesidium).'],
+  ['lembrai', 3, 'Lembrai-vos (Memorare)', 'Lembrai-vos, ó piíssima Virgem Maria, de que nunca se ouviu dizer que algum daqueles que tivessem recorrido à vossa proteção, implorado a vossa assistência e reclamado o vosso socorro fosse por vós desamparado. Animado eu, pois, com igual confiança, a vós, Virgem entre todas singular, como a Mãe recorro, de vós me valho e, gemendo sob o peso dos meus pecados, me prostro aos vossos pés. Não desprezeis as minhas súplicas, ó Mãe do Filho de Deus humanado, mas dignai-vos de as ouvir propícia e de me alcançar o que vos rogo. Amém.', 'Oração tradicional, atribuída a São Bernardo.'],
+  ['angelus', 3, 'Anjo do Senhor (Angelus)', 'V. O Anjo do Senhor anunciou a Maria.\nR. E ela concebeu do Espírito Santo. (Ave-Maria)\nV. Eis aqui a serva do Senhor.\nR. Faça-se em mim segundo a vossa palavra. (Ave-Maria)\nV. E o Verbo divino se fez carne.\nR. E habitou entre nós. (Ave-Maria)\nV. Rogai por nós, santa Mãe de Deus.\nR. Para que sejamos dignos das promessas de Cristo.\nOremos: Infundi, Senhor, a vossa graça em nossas almas, para que nós, que, pela anunciação do Anjo, conhecemos a encarnação de Cristo, vosso Filho, cheguemos, por sua paixão e cruz, à glória da ressurreição. Por Cristo, nosso Senhor. Amém.', 'Tradicionalmente rezada às 6h, 12h e 18h.'],
+  ['miguel', 4, 'Oração a São Miguel Arcanjo', 'São Miguel Arcanjo, defendei-nos no combate, sede o nosso refúgio contra as maldades e ciladas do demônio. Ordene-lhe Deus, instantemente o pedimos, e vós, príncipe da milícia celeste, pelo poder divino, precipitai no inferno a satanás e a todos os espíritos malignos que andam pelo mundo para perder as almas. Amém.', 'Oração difundida a partir de Leão XIII.'],
+  ['francisco', 4, 'Oração pela paz (de São Francisco)', 'Senhor, fazei de mim um instrumento de vossa paz. Onde houver ódio, que eu leve o amor; onde houver ofensa, que eu leve o perdão; onde houver discórdia, que eu leve a união; onde houver dúvidas, que eu leve a fé; onde houver erro, que eu leve a verdade; onde houver desespero, que eu leve a esperança; onde houver tristeza, que eu leve a alegria; onde houver trevas, que eu leve a luz. Ó Mestre, fazei que eu procure mais consolar que ser consolado; compreender que ser compreendido; amar que ser amado. Pois é dando que se recebe, é perdoando que se é perdoado, e é morrendo que se vive para a vida eterna. Amém.', 'Tradicionalmente associada a São Francisco de Assis (a redação conhecida é do início do século XX).'],
+  ['confio', 5, 'Jesus, eu confio em vós', 'Jesus, eu confio em vós.', 'Jaculatória da devoção à Divina Misericórdia.'],
+  ['miseric', 5, 'Terço da Misericórdia', 'Começo: Pai-Nosso, Ave-Maria e Creio.\nNas contas grandes: Eterno Pai, eu vos ofereço o Corpo e Sangue, a Alma e a Divindade de vosso diletíssimo Filho, Nosso Senhor Jesus Cristo, em expiação dos nossos pecados e dos do mundo inteiro.\nNas contas pequenas (10 vezes): Pela sua dolorosa Paixão, tende misericórdia de nós e do mundo inteiro.\nAo final (3 vezes): Santo Deus, Santo Forte, Santo Imortal, tende piedade de nós e do mundo inteiro.', 'Devoção à Divina Misericórdia.'],
+  ['sob2', 5, 'Sob a vossa proteção (nas dificuldades)', 'Sob a vossa proteção nos refugiamos, santa Mãe de Deus; não desprezeis as nossas súplicas em nossas necessidades, mas livrai-nos sempre de todos os perigos, ó Virgem gloriosa e bendita. Amém.', 'Mesmo texto da categoria mariana, indicado para momentos de aflição.']
+];
+const MISTERIOS = {
+  Gozosos: ['A Anunciação do Anjo a Maria', 'A Visitação de Maria a Isabel', 'O Nascimento de Jesus em Belém', 'A Apresentação do Menino Jesus no Templo', 'A Perda e o Encontro do Menino Jesus no Templo'],
+  Luminosos: ['O Batismo de Jesus no Jordão', 'As Bodas de Caná', 'O Anúncio do Reino de Deus e o convite à conversão', 'A Transfiguração do Senhor', 'A Instituição da Eucaristia'],
+  Dolorosos: ['A Agonia de Jesus no Horto das Oliveiras', 'A Flagelação do Senhor', 'A Coroação de Espinhos', 'Jesus carrega a Cruz até o Calvário', 'A Crucifixão e Morte de Jesus'],
+  Gloriosos: ['A Ressurreição do Senhor', 'A Ascensão de Jesus ao Céu', 'A Vinda do Espírito Santo sobre os Apóstolos', 'A Assunção de Maria ao Céu', 'A Coroação de Maria no Céu']
+};
+const MIST_DIA = ['Gloriosos', 'Gozosos', 'Dolorosos', 'Gloriosos', 'Luminosos', 'Dolorosos', 'Gozosos'];
+const TERCO_ROTEIRO = ['Sinal da Cruz e Creio (no crucifixo)', 'Pai-Nosso, 3 Ave-Marias e Glória (contas iniciais)', 'Anunciar o 1º mistério e rezar: 1 Pai-Nosso, 10 Ave-Marias e Glória', 'Após cada dezena: “Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem.”', 'Repetir para os cinco mistérios', 'Ao final: Salve Rainha'];
+/* novenas: [id, nome, início (fn do ano), cabeçalho] */
+const NOVENAS = [
+  ['imac', 'Novena da Imaculada Conceição', y => `${y}-11-29`, 'Termina na véspera da solenidade (8 de dezembro).'],
+  ['natal', 'Novena de Natal', y => `${y}-12-16`, 'Tradicionalmente de 16 a 24 de dezembro.'],
+  ['apar', 'Novena de Nossa Senhora Aparecida', y => `${y}-10-03`, 'Termina na véspera da solenidade (12 de outubro).'],
+  ['espsanto', 'Novena do Espírito Santo', y => dadd(Lit.easter(y), 40), 'Da sexta-feira após a Ascensão até a véspera de Pentecostes.'],
+  ['jose', 'Novena de São José', y => `${y}-03-10`, 'Termina na véspera da solenidade (19 de março).']
+];
+const LA_CATS = ['Vida pessoal', 'Carreira', 'Estudos', 'Relacionamento', 'Casa', 'Viagens', 'Saúde', 'Financeiro'];
+/* Advento: 28 entradas contadas a partir de 27/nov; a última (28) é 24/dez. [ref, tema, reflexão, oração, propósito, ação] */
+const ADV = [
+  ['Romanos 13,11-14', 'Despertar do sono', 'O Advento começa com um convite a acordar. Há coisas importantes que o corre-corre deixa para depois.', 'Senhor, desperta o meu coração. Ajuda-me a viver este dia com atenção e confiança. Amém.', 'Estar presente no que faço hoje.', 'Desligar as notificações por 30 minutos e fazer uma coisa de cada vez.'],
+  ['Salmo 130', 'Esperar pelo Senhor', 'Esperar não é ficar parado: é confiar que Deus já age, mesmo quando não vejo.', 'Senhor, ensina-me a esperar em ti com paciência e esperança. Amém.', 'Entregar uma preocupação a Deus.', 'Escrever uma preocupação em um papel e rezar por ela.'],
+  ['Marcos 13,33-37', 'Vigiar', 'Vigiar é viver atento: a vinda do Senhor acontece nas pessoas e nos acontecimentos de cada dia.', 'Vem, Senhor Jesus, e encontra-me atenta e disponível. Amém.', 'Perceber Cristo nas pessoas ao redor.', 'Dar atenção total a uma pessoa em uma conversa hoje.'],
+  ['Isaías 2,1-5', 'Caminhar na luz', 'O profeta imagina um povo caminhando juntos rumo ao Senhor. Esperança é caminhar em direção à luz.', 'Senhor, ilumina os meus passos e conduz-me pelos teus caminhos. Amém.', 'Dar um passo concreto em direção à paz.', 'Reconciliar-me, de coração, com alguém ou rezar por essa pessoa.'],
+  ['Isaías 11,1-10', 'Um broto novo', 'Do tronco aparentemente seco brota vida. Deus gosta de recomeços.', 'Senhor, faz brotar em mim o que parece seco. Amém.', 'Recomeçar uma coisa pequena.', 'Retomar um hábito bom que ficou parado, mesmo que por 10 minutos.'],
+  ['Salmo 24 (23)', 'Abrir as portas', 'Abrir as portas do coração é preparar espaço: tirar o excesso para caber o essencial.', 'Senhor, abro-te as portas da minha vida. Entra e fica comigo. Amém.', 'Abrir espaço para Deus.', 'Organizar um cantinho da casa onde possa rezar em silêncio.'],
+  ['Isaías 25,6-10a', 'O banquete da esperança', 'Deus prepara uma mesa para todos e enxuga as lágrimas. A esperança cristã é concreta e tem mesa posta.', 'Pai, que eu saiba repartir o pão e a alegria. Amém.', 'Partilhar algo com quem precisa.', 'Separar um alimento ou item para doar.'],
+  ['Isaías 40,1-5', 'Preparar o caminho', 'A voz no deserto pede para endireitar o que está torto. Preparar o caminho é começar por dentro.', 'Senhor, endireita o que há de torto em mim e prepara o caminho do teu Filho. Amém.', 'Fazer um pequeno exame de consciência.', 'Anotar uma atitude a corrigir e um passo para isso.'],
+  ['Marcos 1,1-8', 'A voz que chama à conversão', 'João Batista aponta para além de si mesmo. Converter-se é voltar-se para Cristo.', 'Senhor, converte o meu coração para ti. Amém.', 'Voltar-me para Deus em um ponto concreto.', 'Fazer, se possível, uma boa confissão neste Advento (ver horários da paróquia).'],
+  ['Mateus 3,1-12', 'Frutos de conversão', 'Conversão se vê em frutos: paciência, gentileza, verdade, serviço.', 'Senhor, que a minha vida dê frutos do teu Reino. Amém.', 'Praticar uma virtude hoje.', 'Escolher uma virtude e uma situação em que praticá-la.'],
+  ['Isaías 35,1-10', 'O deserto florescerá', 'Onde parece não haver vida, Deus faz florescer. Coragem para quem está cansado.', 'Senhor, fortalece as mãos fracas e firma os joelhos vacilantes. Amém.', 'Encorajar alguém.', 'Enviar uma mensagem de apoio a alguém que está passando por um momento difícil.'],
+  ['Salmo 85 (84)', 'Amor e verdade se encontram', 'O salmo sonha com um encontro entre amor e verdade, justiça e paz. É tarefa nossa também.', 'Senhor, dá-nos a paz que nasce da justiça. Amém.', 'Ser instrumento de paz.', 'Evitar uma discussão ou responder com calma a uma provocação.'],
+  ['Isaías 61,1-2a.10-11', 'Alegria no Senhor', 'A alegria do Advento não é euforia: é a certeza de que Deus se aproxima.', 'Senhor, faz-me alegre por ter-te como Salvador. Amém.', 'Cultivar uma alegria simples.', 'Agradecer a Deus por três coisas boas desta semana.'],
+  ['1 Tessalonicenses 5,16-24', 'Alegrai-vos sempre, orai sem cessar', 'Rezar sem cessar é viver em constante conversa com Deus, no meio das tarefas.', 'Senhor, que o meu dia inteiro seja oração. Amém.', 'Transformar o dia em oração.', 'Fazer três pausas curtas de oração ao longo do dia.'],
+  ['Filipenses 4,4-7', 'A paz que guarda o coração', 'A paz de Deus guarda o coração quando entregamos as ansiedades com gratidão.', 'Senhor, dá-me a tua paz. Amém.', 'Respirar fundo e confiar.', 'Fazer 5 minutos de silêncio e oração antes de dormir.'],
+  ['Sofonias 3,14-18a', 'O Senhor está no meio de ti', 'O profeta convida à festa: o Senhor está presente e se alegra conosco.', 'Senhor, que eu reconheça a tua presença no meio de mim. Amém.', 'Reconhecer a presença de Deus.', 'Agradecer a Deus ao acordar e antes de cada refeição.'],
+  ['João 1,6-8.19-28', 'Testemunhar a luz', 'João não é a luz, mas dá testemunho dela. Cada cristão pode ser um pequeno reflexo.', 'Senhor, faz de mim testemunha da tua luz. Amém.', 'Testemunhar com gestos.', 'Fazer um gesto de bondade discreto hoje.'],
+  ['Isaías 7,10-14', 'Emanuel: Deus conosco', 'O sinal prometido é Deus conosco. Não estamos sozinhos.', 'Deus conosco, permanece em minha casa e em minha vida. Amém.', 'Lembrar que Deus está perto.', 'Rezar pela minha família, nominalmente.'],
+  ['Sofonias 3,1-2.9-13', 'Os humildes e simples', 'Deus se agrada dos humildes. A simplicidade abre espaço para a graça.', 'Senhor, torna-me humilde e simples de coração. Amém.', 'Praticar a simplicidade.', 'Reduzir algo supérfluo hoje: uma compra, uma pressa, uma vaidade.'],
+  ['Lucas 7,18b-23', 'Vê o que acontece', 'Jesus responde a João apontando os sinais do Reino: cegos veem, pobres recebem a Boa Notícia.', 'Senhor, abre meus olhos para ver o teu Reino acontecendo. Amém.', 'Reconhecer sinais do Reino.', 'Anotar um sinal de bondade que vi esta semana.'],
+  ['Mateus 1,1-17', 'Uma história de gerações', 'A genealogia mostra que Deus escreve a história com pessoas reais, com falhas e fidelidades.', 'Deus de nossos pais, agradeço pela minha família e pela minha história. Amém.', 'Agradecer pela história que me trouxe até aqui.', 'Ligar para alguém mais velho da família ou rezar por quem já partiu.'],
+  ['Mateus 1,18-24', 'O sim silencioso de José', 'José acolhe o plano de Deus em silêncio e com obediência confiante.', 'São José, ensina-me a confiar e a agir em silêncio. Amém.', 'Dizer “sim” a algo difícil com confiança.', 'Fazer uma tarefa que venho adiando.'],
+  ['Lucas 1,5-25', 'Deus cumpre as promessas', 'Deus visita Zacarias e Isabel quando parecia tarde demais. Nada é impossível para Deus.', 'Senhor, que eu acredite nas tuas promessas. Amém.', 'Confiar no tempo de Deus.', 'Rezar por uma intenção que parece impossível.'],
+  ['Lucas 1,26-38', 'O “sim” de Maria', 'Maria escuta, pergunta e responde: “faça-se”. Acolher a Palavra é começar a gerar Cristo no mundo.', 'Maria, ensina-me a dizer “faça-se” com confiança. Amém.', 'Acolher a Palavra.', 'Ler o Evangelho do dia e fazer uma pequena promessa a partir dele.'],
+  ['Lucas 1,39-45', 'Visitar e alegrar-se', 'Maria vai às pressas servir Isabel. A alegria da fé se transmite visitando.', 'Senhor, que eu leve a tua alegria a quem me espera. Amém.', 'Fazer uma visita ou ligação.', 'Visitar ou ligar para alguém que está só.'],
+  ['Lucas 1,46-56', 'Magnificat', 'O canto de Maria reconhece o que Deus faz pelos pequenos. Gratidão é uma forma de oração.', 'Minha alma engrandece o Senhor, e meu espírito exulta em Deus, meu Salvador. Amém.', 'Fazer da gratidão uma oração.', 'Escrever uma lista de agradecimentos do ano.'],
+  ['Lucas 1,57-66', 'O nome do menino', 'Isabel e Zacarias obedecem ao nome dado por Deus. Deus tem um projeto para cada vida.', 'Senhor, mostra-me o que esperas de mim. Amém.', 'Escutar a vocação de cada dia.', 'Perguntar a Deus, em silêncio: “o que queres de mim neste Natal?”'],
+  ['Lucas 1,67-79', 'O sol que vem do alto', 'Zacarias bendiz a Deus que visita o seu povo. Amanhece para quem estava na escuridão.', 'Senhor, que a tua luz nos visite e guie nossos passos no caminho da paz. Amém.', 'Preparar o coração para a noite de Natal.', 'Preparar a mesa e o coração: reconciliar, agradecer e rezar em família.']
+];
+/* planos de leitura bíblica: livros e número de capítulos (cânon católico; a divisão pode variar entre edições) */
+const LIVROS = [
+  ['Gênesis', 50, 'AT'], ['Êxodo', 40, 'AT'], ['Levítico', 27, 'AT'], ['Números', 36, 'AT'], ['Deuteronômio', 34, 'AT'], ['Josué', 24, 'AT'], ['Juízes', 21, 'AT'], ['Rute', 4, 'AT'], ['1 Samuel', 31, 'AT'], ['2 Samuel', 24, 'AT'], ['1 Reis', 22, 'AT'], ['2 Reis', 25, 'AT'], ['1 Crônicas', 29, 'AT'], ['2 Crônicas', 36, 'AT'], ['Esdras', 10, 'AT'], ['Neemias', 13, 'AT'], ['Tobias', 14, 'AT'], ['Judite', 16, 'AT'], ['Ester', 10, 'AT'], ['1 Macabeus', 16, 'AT'], ['2 Macabeus', 15, 'AT'], ['Jó', 42, 'AT'], ['Salmos', 150, 'AT'], ['Provérbios', 31, 'AT'], ['Eclesiastes', 12, 'AT'], ['Cântico dos Cânticos', 8, 'AT'], ['Sabedoria', 19, 'AT'], ['Eclesiástico (Sirácida)', 51, 'AT'], ['Isaías', 66, 'AT'], ['Jeremias', 52, 'AT'], ['Lamentações', 5, 'AT'], ['Baruc', 6, 'AT'], ['Ezequiel', 48, 'AT'], ['Daniel', 14, 'AT'], ['Oseias', 14, 'AT'], ['Joel', 4, 'AT'], ['Amós', 9, 'AT'], ['Abdias', 1, 'AT'], ['Jonas', 4, 'AT'], ['Miqueias', 7, 'AT'], ['Naum', 3, 'AT'], ['Habacuc', 3, 'AT'], ['Sofonias', 3, 'AT'], ['Ageu', 2, 'AT'], ['Zacarias', 14, 'AT'], ['Malaquias', 3, 'AT'],
+  ['Mateus', 28, 'NT'], ['Marcos', 16, 'NT'], ['Lucas', 24, 'NT'], ['João', 21, 'NT'], ['Atos dos Apóstolos', 28, 'NT'], ['Romanos', 16, 'NT'], ['1 Coríntios', 16, 'NT'], ['2 Coríntios', 13, 'NT'], ['Gálatas', 6, 'NT'], ['Efésios', 6, 'NT'], ['Filipenses', 4, 'NT'], ['Colossenses', 4, 'NT'], ['1 Tessalonicenses', 5, 'NT'], ['2 Tessalonicenses', 3, 'NT'], ['1 Timóteo', 6, 'NT'], ['2 Timóteo', 4, 'NT'], ['Tito', 3, 'NT'], ['Filêmon', 1, 'NT'], ['Hebreus', 13, 'NT'], ['Tiago', 5, 'NT'], ['1 Pedro', 5, 'NT'], ['2 Pedro', 3, 'NT'], ['1 João', 5, 'NT'], ['2 João', 1, 'NT'], ['3 João', 1, 'NT'], ['Judas', 1, 'NT'], ['Apocalipse', 22, 'NT']
+];
+const CAPS = (a, b) => LIVROS.slice(a, b).flatMap(([n, c]) => Array.from({ length: c }, (_, i) => `${n} ${i + 1}`));
+const PLANOS = {
+  ev: { nome: 'Os quatro Evangelhos em 30 dias', dias: 30, caps: () => CAPS(46, 50) },
+  nt: { nome: 'Novo Testamento em 90 dias', dias: 90, caps: () => CAPS(46, 73) },
+  ano: { nome: 'Bíblia inteira em 1 ano', dias: 365, caps: () => CAPS(0, 73) }
+};
+
+/* ESPIRITUALIDADE — parte 3: núcleo e Lei da Atração. Coleções: la_*, fe_* (Store). Imagens do mural: Files (IndexedDB). */
+const Esp = {
+  S: { area: (Store.get('esp_ui', {}) || {}).area || 'fe', fe: 'liturgia', la: 'mural', d: Store.today(), painel: '', lcat: '', vtipo: '', gfav: false, orcat: '', advY: null, advSel: '', calM: '', bib: 'hoje', int: 'abertos', abrir: {} },
+  FE: [['liturgia', 'Liturgia diária'], ['homilia', 'Homilia'], ['calendario', 'Calendário litúrgico'], ['advento', 'Advento'], ['oracoes', 'Orações'], ['biblia', 'Leitura bíblica'], ['intencoes', 'Pedidos e gratidão']],
+  LA: [['mural', 'Mural de sonhos'], ['afirmacoes', 'Afirmações'], ['visualizacao', 'Visualização'], ['gratidao', 'Gratidão'], ['metas', 'Metas e desejos'], ['rotina', 'Rotina diária']],
+  _u: {},
+  L(c) { return Store.list(c); }, G(c, id) { return this.L(c).find(x => x.id === id); },
+  hoje() { return Store.today(); },
+  fmt(s) { return s ? `${dm(s)}/${s.slice(0, 4)}` : ''; },
+  dlg() { let d = document.getElementById('espdlg'); if (!d) { d = document.createElement('dialog'); d.id = 'espdlg'; document.body.appendChild(d); } return d; },
+  show(h, wide) { const d = this.dlg(); d.style.width = wide ? 'min(760px,94vw)' : ''; d.innerHTML = h; if (!d.open) d.showModal(); return d; },
+  close() { const d = this.dlg(); if (d.open) d.close(); },
+  /* formulário genérico: f = [nome, rótulo, tipo(text|area|sel|date|time|file|chk|num), opções/placeholder] */
+  form(o) {
+    this._ok = o.ok; const v = o.v || {};
+    const fld = ([n, l, t, op]) => {
+      const val = v[n] ?? '';
+      if (t === 'chk') return `<label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="ef_${n}" ${val ? 'checked' : ''} style="width:auto;margin:0"> ${l}</label>`;
+      let i;
+      if (t === 'area') i = `<textarea id="ef_${n}" rows="${typeof op === 'number' ? op : 3}" ${typeof op === 'string' ? `placeholder="${esc(op)}"` : ''}>${esc(val)}</textarea>`;
+      else if (t === 'sel') i = `<select id="ef_${n}">${op.map(x => { const [a, b] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(a)}" ${String(a) === String(val) ? 'selected' : ''}>${esc(b)}</option>`; }).join('')}</select>`;
+      else i = `<input id="ef_${n}" type="${t || 'text'}" ${t === 'file' ? 'accept="image/*"' : `value="${esc(val)}"`} ${typeof op === 'string' ? `placeholder="${esc(op)}"` : ''}>`;
+      return `<label class="f">${l}${i}</label>`;
+    };
+    this.show(`<h2>${o.t}</h2>${o.intro ? `<p class="meta" style="white-space:normal">${o.intro}</p>` : ''}${o.f.map(fld).join('')}<p class="empty" id="eerr" hidden></p><div class="row"><button class="btn ghost" data-e="close">Cancelar</button><button class="btn" id="eok" data-e="okform">${o.btn || 'Salvar'}</button></div>`);
+  },
+  async okform() {
+    const d = this.dlg(), v = {};
+    d.querySelectorAll('[id^="ef_"]').forEach(x => { const n = x.id.slice(3); v[n] = x.type === 'checkbox' ? x.checked : x.type === 'file' ? x.files[0] : x.value.trim(); });
+    const b = d.querySelector('#eok'); b.disabled = true;
+    const r = await this._ok(v);
+    if (typeof r === 'string') { const e = d.querySelector('#eerr'); e.textContent = r; e.hidden = false; b.disabled = false; return; }
+    this.close(); render_keep();
+  },
+  del(c, id, msg) { ask(msg || 'Excluir este registro?', () => { const it = this.G(c, id); if (it && it.fileId) Files.del(it.fileId).catch(() => {}); Store.set(c, this.L(c).filter(x => x.id !== id)); render_keep(); }); },
+  star(c, id) { const it = this.G(c, id); Store.update(c, id, { fav: !it.fav }); render_keep(); },
+  /* diário de dados por data */
+  dia(d) { return (Store.get('fe_dia', {}) || {})[d] || {}; },
+  setDia(d, p) { const a = Store.get('fe_dia', {}) || {}; a[d] = { ...(a[d] || {}), ...p }; Store.set('fe_dia', a); },
+  la_dia(d) { return (Store.get('la_dia', {}) || {})[d] || {}; },
+  la_set(d, p) { const a = Store.get('la_dia', {}) || {}; a[d] = { ...(a[d] || {}), ...p }; Store.set('la_dia', a); },
+  /* integração: Agenda, Hábitos e Tarefas */
+  agenda(title, date, obs, extra) { this.close(); Agenda.form(null, { title, date, obs: obs || '', cat: 'Pessoal', ...(extra || {}) }); },
+  habito(key, title, desc, periodo, hora) {
+    if (Store.list('habits').some(h => h.preset === 'esp-' + key)) { notify('Esse hábito já existe em Hábitos.'); return; }
+    Store.add('habits', { title, desc, cat: 'Desenvolvimento pessoal e espiritualidade', freq: 'diaria', dias: [], vezes: 3, meta: 0, unidade: '', passo: '', hora: hora || '', periodo: periodo || 'dia', inicio: this.hoje(), status: 'ativo', pausas: [], ord: Math.max(-1, ...Store.list('habits').map(x => x.ord || 0)) + 1, preset: 'esp-' + key, doneDates: [] });
+    notify('Hábito criado. Você o encontra na seção Hábitos.');
+  },
+  /* ---------- página ---------- */
+  page(p) {
+    const S = this.S, fe = S.area === 'fe', tabs = fe ? this.FE : this.LA, cur = fe ? S.fe : S.la;
+    const sw = `<div class="espareas"><button class="${fe ? 'on' : ''}" data-e="area:fe"><i class="ci">${ico('cross')}</i><span><b>Fé Católica</b><small>Liturgia, calendário, orações e Bíblia</small></span></button><button class="${!fe ? 'on' : ''}" data-e="area:la"><i class="ci">${ico('target')}</i><span><b>Lei da Atração</b><small>Sonhos, afirmações, gratidão e metas</small></span></button></div>`;
+    const ch = `<div class="chips">${tabs.map(t => `<button class="${cur === t[0] ? 'on' : ''}" data-e="tab:${t[0]}">${t[1]}</button>`).join('')}</div>`;
+    let body;
+    try { body = this[cur](); } catch (e) { body = card('Não foi possível exibir esta aba', empty('Ocorreu um erro: ' + esc(e.message || e)), '', 'cross'); }
+    return `<header class="page-head"><i class="ci lg">${ico(p[2])}</i><h1>${p[1]}</h1><p>Duas áreas independentes: a vivência da fé católica e o desenvolvimento pessoal pela Lei da Atração.</p></header>${sw}${ch}<div class="${fe ? 'esp-fe' : 'esp-la'}">${body}</div>`;
+  },
+  /* ================= LEI DA ATRAÇÃO ================= */
+  paineis() { let p = this.L('la_paineis'); if (!p.length) { Store.add('la_paineis', { nome: 'Meu painel principal' }); p = this.L('la_paineis'); } return p; },
+  chipsLa(sel, key, all = 'Todas') { return `<div class="chips"><button class="${!sel ? 'on' : ''}" data-e="set:${key}:">${all}</button>${LA_CATS.map(c => `<button class="${sel === c ? 'on' : ''}" data-e="set:${key}:${encodeURIComponent(c)}">${c}</button>`).join('')}</div>`; },
+  mural() {
+    const S = this.S, ps = this.paineis(), pid = ps.some(x => x.id === S.painel) ? S.painel : ps[0].id;
+    const items = this.L('la_sonhos').filter(x => (x.painel || ps[0].id) === pid && (!S.lcat || x.cat === S.lcat));
+    const tabs = `<div class="chips">${ps.map(x => `<button class="${x.id === pid ? 'on' : ''}" data-e="painel:${x.id}">${esc(x.nome)}</button>`).join('')}<button data-e="newpainel">+ Novo painel</button></div>`;
+    const bar = `<div class="toolbar"><span class="meta">${items.length} item(ns) neste painel</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" data-e="editpainel:${pid}">Renomear / excluir painel</button><button class="btn" data-e="newsonho:${pid}">+ Adicionar sonho ou desejo</button></span></div>`;
+    const grid = items.length ? `<div class="dreams">${items.map(x => `<article class="dream">${x.fileId ? `<div class="dream-img" data-fid="${x.fileId}"><span class="dbadge">IMG</span></div>` : `<div class="dream-txt">${ico('cross')}</div>`}<div class="dream-b"><b>${esc(x.titulo)}</b><small>${esc(x.nota || '')}</small><div class="tags" style="margin:6px 0 0"><span class="tag">${esc(x.cat)}</span><span class="tag p-baixa">${x.tipo === 'profissional' ? 'Profissional' : 'Pessoal'}</span></div><div class="acts" style="margin:8px 0 0"><button class="btn sm ghost" data-e="editsonho:${x.id}">Editar</button><button class="btn sm ghost" data-e="delc:la_sonhos:${x.id}">Excluir</button></div></div></article>`).join('')}</div>` : empty('Seu painel está vazio. Adicione uma imagem ou um desejo que represente o que você quer viver.');
+    return tabs + this.chipsLa(S.lcat, 'lcat') + bar + grid;
+  },
+  newpainel() { this.form({ t: 'Novo painel de visualização', f: [['nome', 'Nome do painel', 'text', 'Ex.: Casa dos sonhos 2027']], ok: v => { if (!v.nome) return 'Dê um nome ao painel.'; const p = Store.add('la_paineis', { nome: v.nome }); this.S.painel = p.id; } }); },
+  editpainel(id) {
+    const p = this.G('la_paineis', id);
+    this.form({ t: 'Painel', f: [['nome', 'Nome do painel', 'text']], v: p, btn: 'Salvar nome', ok: v => { if (!v.nome) return 'Dê um nome ao painel.'; Store.update('la_paineis', id, { nome: v.nome }); } });
+    this.dlg().querySelector('.row').insertAdjacentHTML('afterbegin', `<button class="btn ghost" data-e="delpainel:${id}">Excluir painel</button>`);
+  },
+  delpainel(id) {
+    const ps = this.paineis(); if (ps.length < 2) { notify('Mantenha ao menos um painel.'); return; } this.close();
+    ask('Excluir o painel? Os sonhos dele passam para outro painel (nada é apagado).', () => { const dest = ps.find(x => x.id !== id).id; Store.set('la_sonhos', this.L('la_sonhos').map(s => s.painel === id ? { ...s, painel: dest } : s)); Store.set('la_paineis', ps.filter(x => x.id !== id)); this.S.painel = dest; render_keep(); }, 'Excluir painel');
+  },
+  sonhoForm(id, pid) {
+    const x = id ? this.G('la_sonhos', id) : { painel: pid, cat: this.S.lcat || LA_CATS[0], tipo: 'pessoal' }, ps = this.paineis();
+    this.form({
+      t: id ? 'Editar sonho ou desejo' : 'Novo sonho ou desejo', v: x,
+      f: [['titulo', 'O que eu desejo', 'text', 'Ex.: Viajar para a Itália'], ...(id ? [] : [['arq', 'Imagem que representa esse sonho (opcional)', 'file']]), ['cat', 'Categoria', 'sel', LA_CATS], ['tipo', 'Tipo', 'sel', [['pessoal', 'Desejo pessoal'], ['profissional', 'Desejo profissional']]], ['painel', 'Painel', 'sel', ps.map(p => [p.id, p.nome])], ['nota', 'Descrição ou frase de afirmação', 'area', 2]],
+      ok: async v => {
+        if (!v.titulo) return 'Escreva o que você deseja.';
+        let fileId = x.fileId || '';
+        if (v.arq) {
+          if (!/^image\//.test(v.arq.type)) return 'Escolha um arquivo de imagem (JPG, PNG, WEBP…).'; if (v.arq.size > 8 * 1048576) return 'A imagem passa de 8 MB. Escolha uma menor.';
+          const fid = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+          try { await Files.put(fid, v.arq); const b = await Files.get(fid); if (!b || b.size !== v.arq.size) { await Files.del(fid).catch(() => {}); return 'O navegador não confirmou o armazenamento da imagem. Ela NÃO foi salva.'; } } catch (e) { return 'Não foi possível salvar a imagem: ' + (e.message || e); }
+          fileId = fid;
+        }
+        const rec = { titulo: v.titulo, cat: v.cat, tipo: v.tipo, painel: v.painel, nota: v.nota, fileId }; id ? Store.update('la_sonhos', id, rec) : Store.add('la_sonhos', { ...rec, date: this.hoje() });
+      }
+    });
+  },
+  hydrate() {
+    document.querySelectorAll('.dream-img[data-fid]:not([data-ok])').forEach(async el => {
+      el.dataset.ok = '1'; const id = el.dataset.fid;
+      if (!this._u[id]) { const b = await Files.get(id).catch(() => null); if (b) this._u[id] = URL.createObjectURL(b); }
+      if (this._u[id]) el.innerHTML = `<img src="${this._u[id]}" alt="">`;
+    });
+  },
+  /* ---- afirmações ---- */
+  doze(d) { const a = this.L('la_afirm'), fav = a.filter(x => x.fav), rest = a.filter(x => !x.fav), n = Math.floor(dpar(d) / 864e5); const pick = (arr, k) => arr.length ? Array.from({ length: Math.min(k, arr.length) }, (_, i) => arr[(n + i) % arr.length]) : []; const f = pick(fav, 3); return [...f, ...pick(rest, 3 - f.length)]; },
+  afirmacoes() {
+    const S = this.S, all = this.L('la_afirm'), cs = [...new Set([...LA_CATS, ...all.map(a => a.cat)])], arr = all.filter(a => (!S.lcat || a.cat === S.lcat) && (!S.gfav || a.fav));
+    const hj = this.doze(this.hoje()), ld = this.la_dia(this.hoje());
+    const rot = card('Minhas afirmações de hoje', hj.length ? ul(hj.map(a => `<li><div class="grow"><b>${esc(a.texto)}</b><small>${esc(a.cat)}</small></div></li>`)) + `<div class="row" style="justify-content:flex-start"><button class="btn sm ${ld.afirm ? 'ghost' : ''}" data-e="lastep:afirm">${ld.afirm ? '✓ Li hoje (desmarcar)' : 'Li minhas afirmações hoje'}</button></div>` : empty('Cadastre suas afirmações para montar a rotina diária. Suas favoritas aparecem primeiro.'), 'c-yel', 'check');
+    const bar = `<div class="toolbar"><span class="chips" style="margin:0"><button class="${!S.lcat ? 'on' : ''}" data-e="set:lcat:">Todas</button>${cs.map(c => `<button class="${S.lcat === c ? 'on' : ''}" data-e="set:lcat:${encodeURIComponent(c)}">${esc(c)}</button>`).join('')}</span><span style="display:flex;gap:8px"><button class="btn ghost ${S.gfav ? 'on' : ''}" data-e="togfav">${S.gfav ? '★ Só favoritas' : '☆ Favoritas'}</button><button class="btn" data-e="newafirm">+ Nova afirmação</button></span></div>`;
+    const lst = arr.length ? ul(arr.map(a => `<li><div class="grow"><b>${esc(a.texto)}</b><small>${esc(a.cat)}</small></div><button class="btn sm ghost" data-e="star:la_afirm:${a.id}">${a.fav ? '★' : '☆'}</button><button class="btn sm ghost" data-e="editafirm:${a.id}">Editar</button><button class="btn sm ghost" data-e="delc:la_afirm:${a.id}">Excluir</button></li>`)) : empty('Nenhuma afirmação aqui. Escreva no presente, com suas próprias palavras: “Eu sou…”, “Eu tenho…”.');
+    return rot + `<div style="height:14px"></div>` + bar + card('Todas as afirmações', lst, '', 'check');
+  },
+  afirmForm(id) { const x = id ? this.G('la_afirm', id) : { cat: this.S.lcat || LA_CATS[0] }; this.form({ t: id ? 'Editar afirmação' : 'Nova afirmação', v: x, f: [['texto', 'Afirmação', 'area', 'Escreva no presente, com suas palavras'], ['cat', 'Categoria', 'sel', LA_CATS], ['fav', 'Marcar como favorita', 'chk']], ok: v => { if (!v.texto) return 'Escreva a afirmação.'; id ? Store.update('la_afirm', id, { texto: v.texto, cat: v.cat, fav: v.fav }) : Store.add('la_afirm', { texto: v.texto, cat: v.cat, fav: v.fav, date: this.hoje() }); } }); },
+  lastep(k) { const d = this.hoje(), ld = this.la_dia(d); this.la_set(d, { [k]: !ld[k] }); render_keep(); },
+  /* ---- visualização ---- */
+  VT: [['desejo', 'O que desejo alcançar', 'Descreva com detalhes o que você quer viver.'], ['diario', 'Diário de visualização', 'Escreva sobre sua visualização de hoje.'], ['imagino', 'Como imagino minha vida', 'Como é o seu dia ideal? Onde está, com quem, o que sente?'], ['vivendo', 'Escrevo como se já vivesse', 'Escreva no presente, como se já tivesse conquistado.']],
+  visualizacao() {
+    const S = this.S, arr = this.L('la_visu').filter(x => !S.vtipo || x.tipo === S.vtipo).sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id));
+    const tabs = `<div class="chips"><button class="${!S.vtipo ? 'on' : ''}" data-e="set:vtipo:">Tudo</button>${this.VT.map(t => `<button class="${S.vtipo === t[0] ? 'on' : ''}" data-e="set:vtipo:${t[0]}">${t[1]}</button>`).join('')}</div>`;
+    const add = `<div class="toolbar"><span class="meta">${arr.length} registro(s)</span><button class="btn" data-e="newvisu:${S.vtipo || 'diario'}">+ Novo registro</button></div>`;
+    const lst = arr.length ? arr.map(x => `<section class="card"><div class="ch"><h2>${esc(x.titulo || (this.VT.find(t => t[0] === x.tipo) || [])[1] || '')}</h2><span class="meta" style="margin-left:auto">${this.fmt(x.date)}</span></div><p class="tag" style="display:inline-block">${esc((this.VT.find(t => t[0] === x.tipo) || [])[1] || '')}</p><p style="white-space:pre-wrap">${esc(x.texto)}</p>${x.sent ? `<p style="white-space:pre-wrap"><b>Sentimentos e pensamentos:</b> ${esc(x.sent)}</p>` : ''}<div class="acts"><button class="btn sm ghost" data-e="editvisu:${x.id}">Editar</button><button class="btn sm ghost" data-e="delc:la_visu:${x.id}">Excluir</button></div></section>`).join('') : card('Seu diário de visualização', empty('Comece escrevendo o que deseja alcançar e como imagina sua vida.'), '', 'check');
+    return tabs + add + `<div class="grid">${lst}</div>`;
+  },
+  visuForm(tipo, id) { const x = id ? this.G('la_visu', id) : { tipo, date: this.hoje() }; this.form({ t: id ? 'Editar registro' : 'Novo registro de visualização', v: x, f: [['tipo', 'Tipo', 'sel', this.VT.map(t => [t[0], t[1]])], ['titulo', 'Título (opcional)', 'text'], ['date', 'Data', 'date'], ['texto', 'Texto', 'area', 6], ['sent', 'Sentimentos e pensamentos', 'area', 3]], ok: v => { if (!v.texto) return 'Escreva o texto do registro.'; const r = { tipo: v.tipo, titulo: v.titulo, date: v.date || this.hoje(), texto: v.texto, sent: v.sent }; id ? Store.update('la_visu', id, r) : Store.add('la_visu', r); if (r.date === this.hoje()) this.la_set(r.date, r.tipo === 'diario' ? { diario: true } : { visu: true }); } }); },
+  /* ---- gratidão ---- */
+  gratidao() {
+    const S = this.S, arr = this.L('la_grat').filter(x => !S.gfav || x.fav).sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id));
+    const dias = [...new Set(arr.map(x => x.date))];
+    const bar = `<div class="toolbar"><span class="meta">${this.L('la_grat').length} registro(s) no histórico</span><span style="display:flex;gap:8px"><button class="btn ghost" data-e="togfav">${S.gfav ? '★ Só favoritos' : '☆ Favoritos'}</button><button class="btn" data-e="newgrat">+ Registrar gratidão</button></span></div>`;
+    const lst = dias.length ? dias.map(d => card(`${WD[ddow(d)]}, ${this.fmt(d)}`, ul(arr.filter(x => x.date === d).map(x => `<li><div class="grow"><b>${esc(x.texto)}</b></div><button class="btn sm ghost" data-e="star:la_grat:${x.id}">${x.fav ? '★' : '☆'}</button><button class="btn sm ghost" data-e="delc:la_grat:${x.id}">Excluir</button></li>`)), '', 'check')).join('') : card('Diário de gratidão', empty('Registre diariamente motivos pelos quais você é grata. Pequenos motivos contam.'), '', 'check');
+    return bar + `<div class="grid">${lst}</div>`;
+  },
+  gratForm() { this.form({ t: 'Registrar gratidão', intro: 'Escreva um motivo por linha.', f: [['date', 'Data', 'date'], ['textos', 'Hoje sou grata por…', 'area', 5]], v: { date: this.hoje() }, ok: v => { const ls = v.textos.split('\n').map(s => s.trim()).filter(Boolean); if (!ls.length) return 'Escreva ao menos um motivo.'; ls.forEach(t => Store.add('la_grat', { texto: t, date: v.date || this.hoje(), fav: false })); if (this._after) { this._after(); this._after = null; } else if ((v.date || this.hoje()) === this.hoje()) this.la_set(this.hoje(), { grat: true }); } }); },
+  /* ---- metas e desejos ---- */
+  tarefas() { try { return Tasks.all(); } catch (e) { return Store.list('tasks'); } },
+  acaoOk(m, a) { if (a.taskId) { const t = this.tarefas().find(x => x.id === a.taskId); if (t) return t.status === 'concluída'; } return !!a.done; },
+  metas() {
+    const arr = this.L('la_metas').sort((a, b) => (a.status === 'realizado') - (b.status === 'realizado') || (a.prazo || '9').localeCompare(b.prazo || '9')), hj = this.hoje();
+    const bar = `<div class="toolbar"><span class="meta">As ações enviadas para Tarefas aparecem também na seção Tarefas e no resumo “Metas” do Início.</span><button class="btn" data-e="newmeta">+ Nova meta ou desejo</button></div>`;
+    const lst = arr.length ? arr.map(m => { const ac = m.acoes || [], n = ac.filter(a => this.acaoOk(m, a)).length, pct = ac.length ? Math.round(n / ac.length * 100) : (m.status === 'realizado' ? 100 : 0), dl = m.prazo ? ddiff(m.prazo, hj) : null; return `<section class="card ${m.status === 'realizado' ? 'c-yel' : ''}"><div class="ch"><h2>${esc(m.titulo)}</h2><span class="tag" style="margin-left:auto">${esc(m.cat)}</span></div>${m.desc ? `<p>${esc(m.desc)}</p>` : ''}<p class="meta" style="white-space:normal">${m.prazo ? `Prazo: ${this.fmt(m.prazo)} · ${dl < 0 ? 'prazo vencido' : dl === 0 ? 'é hoje' : `faltam ${dl} dia(s)`}` : 'Sem prazo definido'} · ${m.status === 'realizado' ? 'Realizado ✓' : 'Em andamento'}</p><div class="bar big"><i style="width:${pct}%"></i></div><small>${n} de ${ac.length} pequenas ações · ${pct}%</small>${ac.length ? ul(ac.map((a, i) => { const t = a.taskId ? this.tarefas().find(x => x.id === a.taskId) : null; return `<li><input type="checkbox" ${this.acaoOk(m, a) ? 'checked' : ''} ${t ? 'disabled' : ''} data-e="acao:${m.id}:${i}" aria-label="Concluir ação"><div class="grow"><b>${esc(a.t)}</b>${t ? `<small>Em Tarefas: ${esc(t.status)}</small>` : ''}</div>${t ? '' : `<button class="btn sm ghost" data-e="acaotask:${m.id}:${i}">Enviar para Tarefas</button>`}<button class="btn sm ghost" data-e="acaodel:${m.id}:${i}">✕</button></li>`; })) : ''}<div class="acts"><button class="btn sm ghost" data-e="newacao:${m.id}">+ Pequena ação</button><button class="btn sm ghost" data-e="metaok:${m.id}">${m.status === 'realizado' ? 'Reabrir' : 'Marcar como realizado'}</button><button class="btn sm ghost" data-e="editmeta:${m.id}">Editar</button><button class="btn sm ghost" data-e="delc:la_metas:${m.id}">Excluir</button></div></section>`; }).join('') : card('Metas e desejos', empty('Registre um objetivo, defina um prazo e quebre-o em pequenas ações.'), '', 'target');
+    return bar + `<div class="grid">${lst}</div>`;
+  },
+  metaForm(id) { const x = id ? this.G('la_metas', id) : { cat: LA_CATS[0] }; this.form({ t: id ? 'Editar meta ou desejo' : 'Nova meta ou desejo', v: x, f: [['titulo', 'Meta ou desejo', 'text'], ['cat', 'Categoria', 'sel', LA_CATS], ['prazo', 'Prazo (opcional)', 'date'], ['desc', 'Descrição', 'area', 2]], ok: v => { if (!v.titulo) return 'Informe a meta.'; const r = { titulo: v.titulo, cat: v.cat, prazo: v.prazo, desc: v.desc }; id ? Store.update('la_metas', id, r) : Store.add('la_metas', { ...r, status: 'ativo', acoes: [], date: this.hoje() }); } }); },
+  acaoForm(id) { this.form({ t: 'Nova pequena ação', f: [['t', 'O que posso fazer para chegar lá?', 'text']], ok: v => { if (!v.t) return 'Descreva a ação.'; const m = this.G('la_metas', id); Store.update('la_metas', id, { acoes: [...(m.acoes || []), { t: v.t, done: false }] }); } }); },
+  acaoTask(id, i) {
+    const m = this.G('la_metas', id), a = m.acoes[i]; if (a.taskId) return;
+    const t = { title: `${m.titulo}: ${a.t}`, due: m.prazo || '', status: 'não iniciada', priority: 'média', cat: 'Pessoal', recur: 'não se repete', subtasks: [], history: [], notes: 'Criada a partir de Espiritualidade › Lei da Atração › Metas e desejos', projectId: '', lameta: id };
+    try { Tasks.log(t, 'Criada a partir de Lei da Atração'); } catch (e) { }
+    Store.add('tasks', t); Store.update('la_metas', id, { acoes: m.acoes.map((x, k) => k === i ? { ...x, taskId: t.id } : x) }); render_keep(); notify('Ação enviada para a seção Tarefas.');
+  },
+  /* ---- rotina diária ---- */
+  rotina() {
+    const d = this.hoje(), ld = this.la_dia(d), on = (Store.get('la_rot', {}) || {}).on, hj = this.doze(d);
+    const st = [['afirm', 'Afirmações', hj.length ? `Hoje: “${esc(hj[0].texto)}”${hj.length > 1 ? ` e mais ${hj.length - 1}` : ''}` : 'Cadastre afirmações na aba Afirmações.', 'Ver afirmações', 'tab:afirmacoes', 'toggle'], ['grat', 'Gratidão', 'Registre pelo menos um motivo de gratidão.', 'Registrar', 'newgrat', 'form'], ['visu', 'Visualização', 'Feche os olhos, imagine e escreva em seguida.', 'Escrever', 'newvisu:imagino', 'form'], ['diario', 'Escrita no diário', 'Escreva livremente sobre o seu dia.', 'Escrever', 'newvisu:diario', 'form'], ['refl', 'Reflexão sobre meus objetivos', 'O que fiz hoje por um objetivo meu? O que farei amanhã?', 'Refletir', 'reflmeta', 'form']];
+    const n = st.filter(s => ld[s[0]]).length;
+    const top = card('Rotina diária (opcional)', `<p>${on ? 'Rotina ativa. Siga no seu ritmo: cada passo é opcional.' : 'Uma rotina curta e opcional, com cinco passos. Ative quando quiser.'}</p><div class="acts"><button class="btn sm ${on ? 'ghost' : ''}" data-e="rotonoff">${on ? 'Desativar rotina' : 'Ativar rotina'}</button><button class="btn sm ghost" data-e="habito:rot">Criar hábito diário</button><button class="btn sm ghost" data-e="agenda:rot">Lembrete na Agenda</button></div>`, 'c-blue', 'target');
+    const list = on ? card(`Hoje · ${n} de 5 passos`, `<div class="bar big"><i style="width:${n * 20}%"></i></div>` + ul(st.map(s => `<li><input type="checkbox" ${ld[s[0]] ? 'checked' : ''} data-e="lastep:${s[0]}" aria-label="${s[1]}"><div class="grow"><b>${s[1]}</b><small>${s[2]}</small></div><button class="btn sm ghost" data-e="${s[4]}">${s[3]}</button></li>`)), '', 'check') : '';
+    const dias = Object.keys(Store.get('la_dia', {}) || {}).sort().reverse().slice(0, 7);
+    const hist = dias.length ? card('Últimos dias', ul(dias.map(x => { const l = this.la_dia(x); return `<li><div class="grow"><b>${WD[ddow(x)]}, ${this.fmt(x)}</b></div><span class="meta">${['afirm', 'grat', 'visu', 'diario', 'refl'].filter(k => l[k]).length} de 5</span></li>`; })), '', 'check') : '';
+    return top + `<div style="height:14px"></div>` + list + `<div style="height:14px"></div>` + hist;
+  },
+  reflmeta() { const ms = this.L('la_metas').filter(m => m.status !== 'realizado'); this._after = () => this.la_set(this.hoje(), { refl: true }); this.form({ t: 'Reflexão sobre meus objetivos', f: [['meta', 'Sobre qual meta?', 'sel', [['', '(reflexão geral)'], ...ms.map(m => [m.id, m.titulo])]], ['texto', 'O que fiz hoje e o que farei amanhã?', 'area', 5]], ok: v => { if (!v.texto) return 'Escreva sua reflexão.'; const m = v.meta ? this.G('la_metas', v.meta) : null; Store.add('la_visu', { tipo: 'diario', titulo: m ? `Reflexão: ${m.titulo}` : 'Reflexão sobre meus objetivos', date: this.hoje(), texto: v.texto, sent: '' }); this.la_set(this.hoje(), { refl: true }); } }); }
+};
+
+/* ESPIRITUALIDADE — parte 4: Fé Católica */
+Object.assign(Esp, {
+  _p: {}, _f: {}, _pf: false,
+  cache() { return Store.get('fe_cache', {}) || {}; },
+  async load(d, quiet) {
+    if (this._p[d]) return; this._p[d] = 1;
+    const [y, m, dd] = d.split('-'), base = 'https://cpbjr.github.io/catholic-readings-api';
+    const get = async u => { const ac = new AbortController(), t = setTimeout(() => ac.abort(), 12000); try { const r = await fetch(u, { signal: ac.signal, cache: 'no-cache' }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); } finally { clearTimeout(t); } };
+    try {
+      const r = await get(`${base}/readings/${y}/${m}-${dd}.json`); let c = null; try { c = await get(`${base}/liturgical-calendar/${y}/${m}-${dd}.json`); } catch (e) { }
+      if (!r || !r.readings) throw new Error('resposta sem leituras');
+      const all = this.cache(); all[d] = { r: r.readings, link: r.usccbLink || '', season: r.season || '', cel: (c && c.celebration) || null, t: Date.now() };
+      const ks = Object.keys(all).sort(); while (ks.length > 120) delete all[ks.shift()];
+      Store.set('fe_cache', all); delete this._f[d];
+    } catch (e) { this._f[d] = Date.now(); }
+    delete this._p[d];
+    if (!quiet && this.S.area === 'fe' && ['liturgia', 'homilia'].includes(this.S.fe) && this.S.d === d && current()[0] === 'espiritualidade') render_keep();
+  },
+  advYear() { const h = this.hoje(); return +h.slice(5, 7) >= 11 ? +h.slice(0, 4) : +h.slice(0, 4) - 1; },
+  prefetch() { if (this._pf) return; this._pf = true; for (let i = 1; i < 8; i++) { const d = dadd(this.hoje(), i); if (!this.cache()[d]) this.load(d, true); } },
+  dot(c) { const x = COR[c] || COR.verde; return `<span class="ldot" style="background:${x[1]}" title="${x[0]}"></span>`; },
+  rr(l, ref) { return ref ? `<li><div class="grow"><small>${l}</small><b>${esc(Lit.pt(ref))}</b></div></li>` : ''; },
+  nav() { const d = this.S.d; return `<div class="toolbar"><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn sm ghost" data-e="dia:-1">‹ Dia anterior</button><input type="date" id="esp-date" value="${d}" aria-label="Data" style="padding:7px 10px;border:1px solid var(--line);border-radius:12px"><button class="btn sm ghost" data-e="dia:1">Próximo dia ›</button>${d !== this.hoje() ? '<button class="btn sm ghost" data-e="dia:0">Hoje</button>' : ''}</span></div>`; },
+  status(d) {
+    const c = this.cache()[d];
+    if (c) return `<p class="meta" style="white-space:normal">Fonte das referências: USCCB, via Catholic Readings API · obtido em ${new Date(c.t).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}${c.t && Date.now() - c.t > 6048e5 ? ' (dados guardados no aparelho)' : ''}.</p>`;
+    if (this._f[d]) return `<p class="empty" style="white-space:normal">Não foi possível atualizar a liturgia agora (sem conexão ou a fonte está indisponível). Nenhum texto é inventado: consulte a liturgia no site da CNBB. <button class="btn sm ghost" data-e="retry">Tentar de novo</button></p>`;
+    return `<p class="empty">Buscando a liturgia do dia…</p>`;
+  },
+  liturgia() {
+    const d = this.S.d, I = Lit.info(d), c = this.cache()[d], dia = this.dia(d);
+    if (!c && !this._f[d] && !this._p[d]) setTimeout(() => this.load(d), 0); if (c) setTimeout(() => this.prefetch(), 800);
+    const api = c && c.cel, tp = { SOLEMNITY: 'solenidade', FEAST: 'festa', MEMORIAL: 'memória', OPT_MEMORIAL: 'memória facultativa' };
+    const santo = I.santo ? `${esc(I.santo)} <small>(${RANK[I.rank] || ''})</small>` : api && api.name ? `${esc(api.name)} <small>(${tp[api.type] || 'celebração'} · nome conforme a fonte, em inglês)</small>` : '<small>Sem memória obrigatória neste dia</small>';
+    const hero = `<section class="card c-dark esp-hero"><div class="ch"><i class="ci">${ico('cross')}</i><h2>${I.wd}, ${dlong(d)}</h2></div><p style="font-size:1.15rem;margin:4px 0 10px"><b>${esc(I.nome)}</b></p><div class="tags" style="margin:0"><span class="tag">${I.s}</span><span class="tag">${this.dot(I.cor)} Cor: ${COR[I.cor][0]}</span>${I.rank && RANK[I.rank] ? `<span class="tag">${RANK[I.rank]}</span>` : ''}${I.preceito ? '<span class="tag">Dia de preceito (Brasil)</span>' : ''}</div><p style="margin:12px 0 0"><b>Santo(a) ou celebração do dia:</b> ${santo}</p></section>`;
+    const warn = I.br ? `<p class="empty" style="white-space:normal">No Brasil celebra-se hoje <b>${esc(I.nome)}</b>, data própria do calendário brasileiro. A fonte usada segue o calendário dos EUA e as leituras abaixo podem não corresponder: confirme na CNBB.</p>` : '';
+    const rd = c && c.r ? ul([this.rr('Primeira leitura', c.r.firstReading), this.rr('Salmo', c.r.psalm), this.rr('Segunda leitura', c.r.secondReading), this.rr('Evangelho', c.r.gospel)]) : '';
+    const links = `<div class="acts"><a class="btn sm" href="https://www.cnbb.org.br/liturgia-diaria/" target="_blank" rel="noopener">Ler os textos completos (CNBB)</a>${c && c.link ? `<a class="btn sm ghost" href="${esc(c.link)}" target="_blank" rel="noopener">USCCB (inglês)</a>` : ''}<button class="btn sm ghost" data-e="agenda:lit">Adicionar à Agenda</button></div>`;
+    const read = card('Leituras do dia', warn + rd + this.status(d) + `<p class="meta" style="white-space:normal">Referências com a numeração da fonte; os textos completos em português estão na CNBB.</p>` + links, '', 'cross');
+    const refl = card('Reflexão sobre as leituras', `<p class="meta" style="white-space:normal">Comentários de fontes católicas: <a href="https://www.cnbb.org.br/liturgia-diaria/" target="_blank" rel="noopener">liturgia diária da CNBB</a>. Escreva abaixo a sua própria reflexão.</p><label class="f">Minha reflexão<textarea rows="4" data-dia="reflexao" placeholder="O que esta Palavra diz à minha vida hoje?">${esc(dia.reflexao || '')}</textarea></label>`, '', 'check');
+    const reg = card('Meu registro do dia', `<ul class="list"><li><input type="checkbox" ${dia.lido ? 'checked' : ''} data-e="dchk:lido" aria-label="Li as leituras"><div class="grow"><b>Li as leituras do dia</b></div></li><li><input type="checkbox" ${dia.terco ? 'checked' : ''} data-e="dchk:terco" aria-label="Rezei o terço"><div class="grow"><b>Rezei o terço</b></div></li><li><input type="checkbox" ${dia.missa ? 'checked' : ''} data-e="dchk:missa" aria-label="Participei da Missa"><div class="grow"><b>Participei da Santa Missa</b></div></li></ul>`, '', 'check');
+    const hab = card('Hábitos e lembretes', `<div class="acts"><button class="btn sm ghost" data-e="habito:liturgia">Hábito: liturgia diária</button><button class="btn sm ghost" data-e="habito:terco">Hábito: rezar o terço</button><button class="btn sm ghost" data-e="habito:biblia">Hábito: leitura bíblica</button><button class="btn sm ghost" data-e="habito:manha">Hábito: oração da manhã</button><button class="btn sm ghost" data-e="habito:noite">Hábito: oração da noite</button></div><div class="acts"><button class="btn sm ghost" data-e="agenda:lembrete">Lembrete diário na Agenda</button></div>`, '', 'target');
+    return this.nav() + hero + `<div style="height:14px"></div><div class="grid">${read}${refl}${reg}${hab}</div>`;
+  },
+  homilia() {
+    const d = this.S.d, I = Lit.info(d), c = this.cache()[d], dia = this.dia(d), ev = c && c.r && c.r.gospel ? Lit.pt(c.r.gospel) : '';
+    if (!c && !this._f[d] && !this._p[d]) setTimeout(() => this.load(d), 0);
+    const q = encodeURIComponent(`homilia ${ev || I.nome} ${this.fmt(d)}`);
+    const ficha = card('Homilia do dia', `<p><b>Evangelho:</b> ${ev ? esc(ev) : '—'} · <span class="meta">${esc(I.nome)}</span></p><p class="meta" style="white-space:normal">Não existe uma fonte aberta que entregue o texto das homilias automaticamente, e este planner não inventa homilias nem atribui textos a sacerdotes. Use os atalhos para encontrar a homilia numa fonte católica, depois registre aqui a fonte e o link.</p><div class="acts"><a class="btn sm" href="https://www.cnbb.org.br/liturgia-diaria/" target="_blank" rel="noopener">Reflexões e liturgia (CNBB)</a><a class="btn sm ghost" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Buscar homilias deste Evangelho (YouTube)</a>${dia.hom_link ? `<a class="btn sm ghost" href="${esc(dia.hom_link)}" target="_blank" rel="noopener">Abrir a homilia que registrei</a>` : ''}</div>`, '', 'cross');
+    const fonte = card('Fonte da homilia que ouvi ou li', `<label class="f">Sacerdote ou fonte (se souber)<input data-dia="hom_fonte" value="${esc(dia.hom_fonte || '')}" placeholder="Ex.: Padre ___, Paróquia ___ / Canal ___"></label><label class="f">Link para ler ou assistir<input data-dia="hom_link" type="url" value="${esc(dia.hom_link || '')}" placeholder="https://…"></label><label class="f">Resumo, em minhas palavras<textarea rows="3" data-dia="hom_resumo">${esc(dia.hom_resumo || '')}</textarea></label>`, '', 'check');
+    const pes = card('Minhas anotações', `<label class="f">Anotações pessoais<textarea rows="3" data-dia="hom_notas">${esc(dia.hom_notas || '')}</textarea></label><label class="f">O que aprendi<textarea rows="3" data-dia="hom_aprendi">${esc(dia.hom_aprendi || '')}</textarea></label><label class="f">Como posso aplicar na minha vida<textarea rows="3" data-dia="hom_aplicar">${esc(dia.hom_aplicar || '')}</textarea></label>`, 'c-yel', 'check');
+    const all = Store.get('fe_dia', {}) || {}, hist = Object.keys(all).filter(k => k !== d && ['hom_fonte', 'hom_resumo', 'hom_notas', 'hom_aprendi', 'hom_aplicar'].some(f => all[k][f])).sort().reverse().slice(0, 10);
+    const h = hist.length ? card('Homilias anteriores', ul(hist.map(k => `<li class="clk" data-e="godia:${k}"><div class="grow"><b>${WD[ddow(k)]}, ${this.fmt(k)}</b><small>${esc(all[k].hom_fonte || all[k].hom_aprendi || all[k].hom_notas || '')}</small></div></li>`)), '', 'check') : '';
+    return this.nav() + `<div class="grid">${ficha}${fonte}${pes}${h}</div>`;
+  },
+  /* ---- calendário litúrgico ---- */
+  calendario() {
+    const hj = this.hoje(), S = this.S, mes = S.calM || hj.slice(0, 7), y = +mes.slice(0, 4), m = +mes.slice(5), I = Lit.info(hj), K = Lit.K(y);
+    const nx = Lit.proximas(hj, 7);
+    const atual = card('Tempo litúrgico atual', `<p style="font-size:1.1rem"><b>${I.s}</b> ${this.dot(I.cor)} <small>cor ${COR[I.cor][0].toLowerCase()}</small></p><p>${esc(I.nome)}</p>`, 'c-dark', 'cross');
+    const prox = card('Próximas celebrações', ul(nx.map(f => `<li><div class="grow"><b>${esc(f.nome)}</b><small>${f.wd}, ${this.fmt(f.d)} · ${RANK[f.rank] || ''}</small></div>${this.dot(f.cor)}</li>`)), '', 'check');
+    const first = `${mes}-01`, nd = new Date(y, m, 0).getDate(), pad = ddow(first);
+    let cells = ''; for (let i = 0; i < pad; i++) cells += '<span class="cc empty"></span>';
+    for (let n = 1; n <= nd; n++) { const d = `${mes}-${P2(n)}`, f = Lit.info(d), hi = ['S', 'F', 'T', 'C', 'X'].includes(f.rank); cells += `<button class="cc ${d === hj ? 'hoje' : ''} ${hi ? 'hi' : ''}" data-e="godia:${d}" title="${esc(f.nome)}"><b>${n}</b>${this.dot(f.cor)}${hi || f.rank === 'D' || f.rank === 'M' ? `<small>${esc(f.rank === 'M' || f.rank === 'D' ? '' : f.nome.split(',')[0].replace(/ do Senhor| de Nossa Senhora/, '').slice(0, 14))}</small>` : ''}</button>`; }
+    const lista = []; for (let n = 1; n <= nd; n++) { const d = `${mes}-${P2(n)}`, f = Lit.info(d); if (f.rank && f.rank !== 'D' || f.santo) lista.push(f); }
+    const dom = []; for (let n = 1; n <= nd; n++) { const f = Lit.info(`${mes}-${P2(n)}`); if (f.rank === 'D') dom.push(f); }
+    const mc = card(`${MES[m - 1][0].toUpperCase() + MES[m - 1].slice(1)} de ${y}`, `<div class="toolbar"><button class="btn sm ghost" data-e="mes:-1">‹ Mês anterior</button><button class="btn sm ghost" data-e="mes:0">Hoje</button><button class="btn sm ghost" data-e="mes:1">Próximo mês ›</button></div><div class="espcal"><span class="ch2">D</span><span class="ch2">S</span><span class="ch2">T</span><span class="ch2">Q</span><span class="ch2">Q</span><span class="ch2">S</span><span class="ch2">S</span>${cells}</div><p class="meta" style="white-space:normal">Pontos coloridos: cor litúrgica do dia (roxo, rosa, branco, vermelho, verde).</p>`, 'span2', 'cross');
+    const ls = card('Celebrações do mês', ul([...lista, ...dom].sort((a, b) => a.d.localeCompare(b.d)).map(f => `<li class="clk" data-e="godia:${f.d}"><div class="grow"><b>${esc(f.santo || f.nome)}</b><small>${f.wd}, ${P2(+f.d.slice(8))}/${f.d.slice(5, 7)} · ${RANK[f.rank] || ''}${f.preceito ? ' · dia de preceito' : ''}</small></div>${this.dot(f.cor)}</li>`)) || empty('Sem celebrações.'), '', 'check');
+    const nat0 = `${y - 1}-12-25`, P = Lit.K(y - 1), ts = [['Natal (do ano anterior)', nat0, K.bat], ['Tempo Comum', dadd(K.bat, 1), dadd(K.cinzas, -1)], ['Quaresma', K.cinzas, dadd(K.quinta, -1)], ['Tríduo Pascal', K.quinta, K.sabado], ['Páscoa até Pentecostes', K.E, K.pent], ['Tempo Comum', dadd(K.pent, 1), dadd(K.adv, -1)], ['Advento', K.adv, `${y}-12-24`], ['Natal', `${y}-12-25`, `${y}-12-31 (…)`]];
+    const fx = card(`Tempos e celebrações móveis de ${y}`, ul([...ts.map(t => `<li><div class="grow"><b>${t[0]}</b><small>${this.fmt(t[1])} a ${t[2].includes('(') ? 'Batismo do Senhor do ano seguinte' : this.fmt(t[2])}</small></div></li>`), ...[['Quarta-feira de Cinzas', K.cinzas], ['Domingo de Ramos', K.ramos], ['Quinta-feira Santa', K.quinta], ['Sexta-feira Santa', K.sexta], ['Páscoa', K.E], ['Ascensão (Brasil: domingo)', K.asc], ['Pentecostes', K.pent], ['Santíssima Trindade', K.trind], ['Corpus Christi (Brasil: quinta-feira)', K.corpus], ['Sagrado Coração de Jesus', K.sc], ['Cristo Rei', K.rei], ['1º Domingo do Advento', K.adv], ['Epifania (Brasil: domingo)', K.ep], ['Batismo do Senhor', K.bat]].sort((a, b) => a[1].localeCompare(b[1])).map(t => `<li class="clk" data-e="godia:${t[1]}"><div class="grow"><b>${t[0]}</b></div><span class="meta">${this.fmt(t[1])}</span></li>`)]) + `<p class="meta" style="white-space:normal">Dias de preceito no Brasil: domingos, 25 de dezembro, 1º de janeiro, Corpus Christi e 8 de dezembro (CNBB). Datas calculadas pela regra da Páscoa e pelo calendário do Brasil; memórias próprias de dioceses e facultativas não estão todas incluídas. Calendário completo: <a href="https://gcatholic.org/calendar/${y}/BR-pt" target="_blank" rel="noopener">GCatholic (Brasil)</a>.</p>`, '', 'cross');
+    return `<div class="grid">${atual}${prox}${mc}${ls}${fx}</div>`;
+  },
+  /* ---- Advento ---- */
+  advento() {
+    const hj = this.hoje(), S = this.S, Y = S.advY || this.advYear(), ini = Lit.advent1(Y), fim = `${Y}-12-24`, arq = (Store.get('fe_adv', {}) || {})[Y] || {}, fechado = hj > fim || arq.arq, feitos = arq.dias || {};
+    const dias = []; for (let d = ini; d <= fim; d = dadd(d, 1)) dias.push(d);
+    const conteudo = d => ADV[27 - ddiff(fim, d)];
+    const sel = S.advSel && dias.includes(S.advSel) ? S.advSel : (hj >= ini && hj <= fim ? hj : dias[0]);
+    const nF = dias.filter(d => feitos[d]).length;
+    const topo = card(`Calendário do Advento ${Y}`, `<p>${hj < ini ? `O Advento começa em ${dlong(ini)}.` : fechado ? `O Advento de ${Y} terminou ou foi arquivado. Seu histórico está preservado e os dias ficam somente para consulta.` : `${dlong(ini)} a 24 de dezembro. Os dias são liberados nas datas reais.`}</p><div class="bar big"><i style="width:${Math.round(nF / dias.length * 100)}%"></i></div><small>${nF} de ${dias.length} dias realizados</small><div class="acts">${!fechado ? '<button class="btn sm ghost" data-e="advarq">Arquivar este Advento</button>' : ''}<button class="btn sm ghost" data-e="advy:-1">‹ ${Y - 1}</button><button class="btn sm ghost" data-e="advy:1">${Y + 1} ›</button></div>`, 'c-blue', 'cross');
+    const gr = `<div class="advgrid">${dias.map((d, i) => { const lib = d <= hj, st = fechado ? ' arq' : ''; return `<button class="advd ${feitos[d] ? 'ok' : ''} ${d === hj ? 'hoje' : ''} ${d === sel ? 'sel' : ''} ${lib ? '' : 'lock'}${st}" data-e="advsel:${d}" aria-label="Dia ${i + 1}"><b>${+d.slice(8)}</b><small>${d.slice(5, 7) === '11' ? 'nov' : 'dez'}</small>${feitos[d] ? '<i>✓</i>' : !lib ? '<i>🔒</i>' : ''}</button>`; }).join('')}</div>`;
+    const c = conteudo(sel), lib = sel <= hj;
+    const det = lib ? card(`${WD[ddow(sel)]}, ${this.fmt(sel)} · ${esc(c[1])}`, `<p><b>Trecho bíblico:</b> ${esc(c[0])} <small class="meta">(leia na sua Bíblia)</small></p><p><b>Reflexão:</b> ${esc(c[2])}</p><p><b>Pequena oração:</b> <i>${esc(c[3])}</i></p><p><b>Propósito do dia:</b> ${esc(c[4])}</p><p><b>Ação prática:</b> ${esc(c[5])}</p>${fechado ? (feitos[sel] ? '<p class="tag st-done">Realizado ✓</p>' : '') : `<div class="acts"><button class="btn ${feitos[sel] ? 'ghost' : ''}" data-e="advdone:${sel}">${feitos[sel] ? '✓ Realizado (desmarcar)' : 'Marcar como realizado'}</button></div>`}<p class="meta" style="white-space:normal">Reflexões, orações e ações são sugestões deste planner (não são textos oficiais da Igreja). Os trechos bíblicos são referências para você ler na sua Bíblia.</p>`, 'c-yel', 'cross') : card(`${WD[ddow(sel)]}, ${this.fmt(sel)}`, empty(`🔒 Este dia será liberado em ${this.fmt(sel)}.`), '', 'cross');
+    const aa = Store.get('fe_adv', {}) || {}, ar = Object.keys(aa).filter(k => +k !== Y && ((aa[k].dias && Object.keys(aa[k].dias).length) || aa[k].arq)).sort().reverse();
+    const hist = ar.length ? card('Advento anteriores (arquivo)', ul(ar.map(k => `<li class="clk" data-e="advy:${+k - Y}"><div class="grow"><b>Advento ${k}</b></div><span class="meta">${Object.keys(aa[k].dias || {}).length} dias realizados</span></li>`)), '', 'check') : '';
+    return topo + `<div style="height:14px"></div>` + gr + `<div style="height:14px"></div>` + det + hist;
+  },
+  /* ---- orações ---- */
+  oracoes() {
+    const S = this.S, fav = Store.get('fe_orfav', []) || [], mine = this.L('fe_oracoes'), cat = S.orcat;
+    const all = [...ORACOES.map(o => ({ id: o[0], cat: ORA_CATS[o[1]], nome: o[2], texto: o[3], fonte: o[4], b: 1 })), ...mine.map(o => ({ id: o.id, cat: o.cat, nome: o.nome, texto: o.texto, fonte: o.fonte || 'Cadastrada por mim', b: 0 }))];
+    const arr = all.filter(o => cat === '__fav' ? (fav.includes(o.id) || !o.b) : (!cat || o.cat === cat));
+    const tabs = `<div class="chips"><button class="${!cat ? 'on' : ''}" data-e="set:orcat:">Todas</button><button class="${cat === '__fav' ? 'on' : ''}" data-e="set:orcat:__fav">★ Minha lista</button>${ORA_CATS.map(c => `<button class="${cat === c ? 'on' : ''}" data-e="set:orcat:${encodeURIComponent(c)}">${c}</button>`).join('')}</div>`;
+    const bar = `<div class="toolbar"><span class="meta">Textos tradicionais; confira a redação usada na sua comunidade. “Minha lista” reúne favoritas e orações que você cadastrou.</span><button class="btn" data-e="neworacao">+ Adicionar oração</button></div>`;
+    let extra = '';
+    if (cat === 'Terço') {
+      const md = MIST_DIA[ddow(this.hoje())], dd = this.dia(this.hoje());
+      extra = card(`Terço de hoje: Mistérios ${md}`, ul(MISTERIOS[md].map((m, i) => `<li><div class="grow"><small>${i + 1}º mistério</small><b>${m}</b></div></li>`)) + `<p class="meta" style="white-space:normal">Costume: segunda e sábado, gozosos; terça e sexta, dolorosos; quarta e domingo, gloriosos; quinta, luminosos.</p><div class="acts"><button class="btn sm ${dd.terco ? 'ghost' : ''}" data-e="dchk:terco:hoje">${dd.terco ? '✓ Rezei hoje (desmarcar)' : 'Registrar que rezei o terço hoje'}</button><button class="btn sm ghost" data-e="agenda:terco">Adicionar à Agenda</button><button class="btn sm ghost" data-e="habito:terco">Criar hábito</button></div>`, 'c-yel', 'cross') + card('Como rezar o terço', ul(TERCO_ROTEIRO.map((t, i) => `<li><div class="grow"><small>Passo ${i + 1}</small><b>${esc(t)}</b></div></li>`)), '', 'check') + card('Todos os mistérios', Object.keys(MISTERIOS).map(k => `<details><summary><b>${k}</b></summary>${ul(MISTERIOS[k].map(m => `<li><div class="grow">${m}</div></li>`))}</details>`).join(''), '', 'check');
+    }
+    if (cat === 'Novenas') {
+      const y = +this.hoje().slice(0, 4), nv = Store.get('fe_novena', {}) || {};
+      extra = card('Novenas do ano', `<p class="meta" style="white-space:normal">Uma novena são nove dias seguidos de oração. Os textos variam entre comunidades, por isso aqui você marca os dias e pode cadastrar a oração que usa (com a fonte).</p>` + NOVENAS.map(n => { let ini = n[2](y); if (dadd(ini, 8) < this.hoje()) ini = n[2](y + 1); const fy = +ini.slice(0, 4), key = n[0] + fy, dias = nv[key] || []; return `<div style="margin:10px 0"><b>${n[1]}</b> <small class="meta">${this.fmt(ini)} a ${this.fmt(dadd(ini, 8))} · ${n[3]}</small><div class="advgrid" style="grid-template-columns:repeat(9,1fr)">${Array.from({ length: 9 }, (_, i) => `<button class="advd ${dias.includes(i + 1) ? 'ok' : ''} ${dadd(ini, i) === this.hoje() ? 'hoje' : ''}" data-e="novdia:${key}:${i + 1}" title="${this.fmt(dadd(ini, i))}"><b>${i + 1}</b></button>`).join('')}</div><div class="acts" style="margin-top:6px"><button class="btn sm ghost" data-e="agenda:nov:${encodeURIComponent(n[1])}:${ini}">Adicionar início à Agenda</button></div></div>`; }).join(''), '', 'check');
+    }
+    const lst = arr.length ? arr.map(o => `<details class="orac"><summary><b>${esc(o.nome)}</b> <span class="tag">${esc(o.cat)}</span> ${fav.includes(o.id) ? '★' : ''}</summary><p style="white-space:pre-wrap">${esc(o.texto)}</p><p class="meta" style="white-space:normal">${esc(o.fonte)}</p><div class="acts"><button class="btn sm ghost" data-e="orfav:${o.id}">${fav.includes(o.id) ? '★ Remover da minha lista' : '☆ Favoritar'}</button><button class="btn sm ghost" data-e="agenda:ora:${encodeURIComponent(o.nome)}">Adicionar à Agenda</button>${o.b ? '' : `<button class="btn sm ghost" data-e="editoracao:${o.id}">Editar</button><button class="btn sm ghost" data-e="delc:fe_oracoes:${o.id}">Excluir</button>`}</div></details>`).join('') : empty('Nenhuma oração aqui ainda.');
+    return tabs + bar + extra + card('Biblioteca de orações', lst, '', 'cross');
+  },
+  oracaoForm(id) { const x = id ? this.G('fe_oracoes', id) : { cat: this.S.orcat && ORA_CATS.includes(this.S.orcat) ? this.S.orcat : ORA_CATS[0] }; this.form({ t: id ? 'Editar oração' : 'Adicionar oração', v: x, f: [['nome', 'Nome', 'text'], ['cat', 'Categoria', 'sel', ORA_CATS], ['texto', 'Texto da oração', 'area', 7], ['fonte', 'Fonte (livro, site, paróquia)', 'text', 'De onde vem este texto?']], ok: v => { if (!v.nome || !v.texto) return 'Informe o nome e o texto.'; id ? Store.update('fe_oracoes', id, { nome: v.nome, cat: v.cat, texto: v.texto, fonte: v.fonte }) : Store.add('fe_oracoes', { nome: v.nome, cat: v.cat, texto: v.texto, fonte: v.fonte, date: this.hoje() }); } }); },
+  /* ---- leitura bíblica ---- */
+  biblia() {
+    const S = this.S, cfg = Store.get('fe_bib', {}) || {}, lido = Store.get('fe_lido', {}) || {}, hj = this.hoje(), pl = PLANOS[cfg.plano];
+    const tabs = `<div class="chips">${[['hoje', 'Plano e leitura de hoje'], ['hist', 'Histórico'], ['notas', 'Anotações e reflexões'], ['vers', 'Versículos favoritos']].map(t => `<button class="${S.bib === t[0] ? 'on' : ''}" data-e="set:bib:${t[0]}">${t[1]}</button>`).join('')}</div>`;
+    if (S.bib === 'hoje') {
+      let plano;
+      if (!pl) plano = card('Escolha um plano de leitura', `<p class="meta" style="white-space:normal">O plano divide os capítulos em porções diárias. Você marca o que leu e acompanha o progresso.</p>` + Object.entries(PLANOS).map(([k, p]) => `<div class="acts"><button class="btn" data-e="plano:${k}">${p.nome}</button></div>`).join(''), 'c-blue', 'cross');
+      else {
+        const caps = pl.caps(), N = caps.length, i = Math.max(1, ddiff(hj, cfg.inicio) + 1), ate = Math.min(N, Math.floor(Math.min(i, pl.dias) * N / pl.dias)), de = Math.min(N, Math.floor((Math.min(i, pl.dias) - 1) * N / pl.dias)), hojeC = caps.slice(de, ate), lidos = caps.filter(c => lido[c]).length, pend = caps.slice(0, ate).filter(c => !lido[c]);
+        plano = card(`${pl.nome}`, `<p class="meta">Início: ${this.fmt(cfg.inicio)} · dia ${Math.min(i, pl.dias)} de ${pl.dias}</p><div class="bar big"><i style="width:${Math.round(lidos / N * 100)}%"></i></div><small>${lidos} de ${N} capítulos lidos (${Math.round(lidos / N * 100)}%) · ${pend.length} em atraso</small><h3 style="margin:14px 0 6px">Leitura de hoje</h3>${i > pl.dias ? '<p class="empty">Plano concluído no prazo. Continue marcando o que faltar.</p>' : ul(hojeC.map(c => `<li><input type="checkbox" ${lido[c] ? 'checked' : ''} data-e="cap:${encodeURIComponent(c)}" aria-label="Li ${c}"><div class="grow"><b>${esc(c)}</b></div></li>`))}${pend.length && pend.length !== hojeC.filter(c => !lido[c]).length ? `<h3 style="margin:14px 0 6px">Em atraso (próximos)</h3>${ul(pend.slice(0, 5).map(c => `<li><input type="checkbox" data-e="cap:${encodeURIComponent(c)}" aria-label="Li ${c}"><div class="grow"><b>${esc(c)}</b></div></li>`))}` : ''}<div class="acts"><button class="btn sm ghost" data-e="agenda:bib">Adicionar leitura à Agenda</button><button class="btn sm ghost" data-e="habito:biblia">Criar hábito</button><button class="btn sm ghost" data-e="plano:">Trocar plano</button></div>`, 'c-yel', 'cross');
+      }
+      const livre = card('Registrar um capítulo lido', `<div class="two"><label class="f">Livro<select id="bk">${LIVROS.map((l, k) => `<option value="${k}">${l[0]}</option>`).join('')}</select></label><label class="f">Capítulo<input id="bc" type="number" min="1" value="1"></label></div><div class="acts"><button class="btn sm" data-e="caplivre">Marcar como lido</button></div>`, '', 'check');
+      return tabs + `<div class="grid">${plano}${livre}</div>`;
+    }
+    if (S.bib === 'hist') { const h = Object.entries(lido).sort((a, b) => b[1].localeCompare(a[1]) || a[0].localeCompare(b[0])).slice(0, 60); return tabs + card('Histórico de leitura', h.length ? ul(h.map(([c, d]) => `<li><div class="grow"><b>${esc(c)}</b></div><span class="meta">${this.fmt(d)}</span><button class="btn sm ghost" data-e="cap:${encodeURIComponent(c)}">Desmarcar</button></li>`)) + `<p class="meta">${Object.keys(lido).length} capítulo(s) no total.</p>` : empty('Nenhum capítulo registrado ainda.'), '', 'check'); }
+    if (S.bib === 'notas') { const n = this.L('fe_bnotas').sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id)); return tabs + `<div class="toolbar"><span></span><button class="btn" data-e="newbnota">+ Nova anotação ou reflexão</button></div>` + (n.length ? n.map(x => card(`${esc(x.ref || 'Sem referência')} · ${x.tipo === 'reflexao' ? 'Reflexão' : 'Anotação'}`, `<p style="white-space:pre-wrap">${esc(x.texto)}</p><p class="meta">${this.fmt(x.date)}</p><div class="acts"><button class="btn sm ghost" data-e="editbnota:${x.id}">Editar</button><button class="btn sm ghost" data-e="delc:fe_bnotas:${x.id}">Excluir</button></div>`, '', 'check')).join('') : card('Anotações e reflexões', empty('Escreva o que a leitura despertou em você.'), '', 'check')); }
+    const v = this.L('fe_vers').sort((a, b) => (b.fav - a.fav) || (b.date || '').localeCompare(a.date || '')); return tabs + `<div class="toolbar"><span class="meta">Digite o versículo da edição da Bíblia que você usa; o planner não reproduz textos bíblicos.</span><button class="btn" data-e="newvers">+ Novo versículo</button></div>` + (v.length ? ul(v.map(x => `<li><div class="grow"><b>${esc(x.ref)}</b><small style="white-space:normal">${esc(x.texto || '')}${x.nota ? ' · ' + esc(x.nota) : ''}</small></div><button class="btn sm ghost" data-e="star:fe_vers:${x.id}">${x.fav ? '★' : '☆'}</button><button class="btn sm ghost" data-e="editvers:${x.id}">Editar</button><button class="btn sm ghost" data-e="delc:fe_vers:${x.id}">Excluir</button></li>`)) : empty('Nenhum versículo favorito ainda.'));
+  },
+  bnotaForm(id) { const x = id ? this.G('fe_bnotas', id) : { tipo: 'nota', date: this.hoje() }; this.form({ t: id ? 'Editar' : 'Nova anotação ou reflexão', v: x, f: [['ref', 'Passagem (ex.: Lucas 1,26-38)', 'text'], ['tipo', 'Tipo', 'sel', [['nota', 'Anotação'], ['reflexao', 'Reflexão pessoal']]], ['date', 'Data', 'date'], ['texto', 'Texto', 'area', 6]], ok: v => { if (!v.texto) return 'Escreva o texto.'; const r = { ref: v.ref, tipo: v.tipo, date: v.date || this.hoje(), texto: v.texto }; id ? Store.update('fe_bnotas', id, r) : Store.add('fe_bnotas', r); } }); },
+  versForm(id) { const x = id ? this.G('fe_vers', id) : { date: this.hoje() }; this.form({ t: id ? 'Editar versículo' : 'Novo versículo favorito', v: x, f: [['ref', 'Referência (ex.: Salmo 23,1)', 'text'], ['texto', 'Versículo (como está na sua Bíblia)', 'area', 3], ['nota', 'Por que é importante para mim', 'text'], ['fav', 'Marcar como favorito', 'chk']], ok: v => { if (!v.ref) return 'Informe a referência.'; const r = { ref: v.ref, texto: v.texto, nota: v.nota, fav: v.fav }; id ? Store.update('fe_vers', id, r) : Store.add('fe_vers', { ...r, date: this.hoje() }); } }); },
+  /* ---- pedidos de oração e agradecimentos ---- */
+  intencoes() {
+    const S = this.S, all = this.L('fe_int').sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id));
+    const f = { abertos: all.filter(x => x.tipo === 'pedido' && x.status !== 'atendido'), atendidos: all.filter(x => x.tipo === 'pedido' && x.status === 'atendido'), agrad: all.filter(x => x.tipo === 'agradecimento') }[S.int] || [];
+    const tabs = `<div class="chips">${[['abertos', 'Pedidos em aberto'], ['atendidos', 'Pedidos atendidos'], ['agrad', 'Agradecimentos']].map(t => `<button class="${S.int === t[0] ? 'on' : ''}" data-e="set:int:${t[0]}">${t[1]}</button>`).join('')}</div>`;
+    const bar = `<div class="toolbar"><span class="meta">${all.length} registro(s) no histórico</span><button class="btn" data-e="newint">+ Novo pedido ou agradecimento</button></div>`;
+    const lst = f.length ? f.map(x => card(esc(x.texto.length > 70 ? x.texto.slice(0, 70) + '…' : x.texto), `${x.texto.length > 70 ? `<p style="white-space:pre-wrap">${esc(x.texto)}</p>` : ''}<p class="meta" style="white-space:normal">${x.pessoa ? `Por: ${esc(x.pessoa)} · ` : ''}${this.fmt(x.date)}${x.status === 'atendido' ? ` · atendido em ${this.fmt(x.dataAt)}` : ''}</p>${x.nota ? `<p style="white-space:pre-wrap">${esc(x.nota)}</p>` : ''}<div class="acts">${x.tipo === 'pedido' ? (x.status === 'atendido' ? `<button class="btn sm ghost" data-e="intst:${x.id}">Reabrir</button>` : `<button class="btn sm" data-e="intst:${x.id}">Marcar como atendido</button>`) : ''}<button class="btn sm ghost" data-e="editint:${x.id}">Editar</button><button class="btn sm ghost" data-e="delc:fe_int:${x.id}">Excluir</button></div>`, x.status === 'atendido' || x.tipo === 'agradecimento' ? 'c-yel' : '', 'cross')).join('') : card('Nada por aqui ainda', empty('Registre suas intenções e, quando forem atendidas, guarde o agradecimento.'), '', 'cross');
+    return tabs + bar + `<div class="grid">${lst}</div>`;
+  },
+  intForm(id) { const x = id ? this.G('fe_int', id) : { tipo: 'pedido', date: this.hoje() }; this.form({ t: id ? 'Editar' : 'Novo pedido ou agradecimento', v: x, f: [['tipo', 'Tipo', 'sel', [['pedido', 'Pedido de oração / intenção'], ['agradecimento', 'Agradecimento']]], ['texto', 'Texto', 'area', 4], ['pessoa', 'Por quem (opcional)', 'text'], ['date', 'Data', 'date'], ['nota', 'Observações', 'area', 2]], ok: v => { if (!v.texto) return 'Escreva o texto.'; const r = { tipo: v.tipo, texto: v.texto, pessoa: v.pessoa, date: v.date || this.hoje(), nota: v.nota }; id ? Store.update('fe_int', id, r) : Store.add('fe_int', { ...r, status: 'aberto' }); this.S.int = v.tipo === 'agradecimento' ? 'agrad' : 'abertos'; } }); }
+});
+/* ---------- ações e eventos ---------- */
+Object.assign(Esp, {
+  act(a, x, y, z) {
+    const S = this.S;
+    switch (a) {
+      case 'close': this.close(); break; case 'okform': this.okform(); break;
+      case 'area': S.area = x; Store.set('esp_ui', { area: x }); render_keep(); break;
+      case 'tab': S[S.area] = x; render_keep(); break;
+      case 'set': S[x] = y || ''; render_keep(); break;
+      case 'togfav': S.gfav = !S.gfav; render_keep(); break;
+      case 'delc': this.del(x, y); break; case 'star': this.star(x, y); break;
+      case 'painel': S.painel = x; render_keep(); break; case 'newpainel': this.newpainel(); break; case 'editpainel': this.editpainel(x); break; case 'delpainel': this.delpainel(x); break;
+      case 'newsonho': this.sonhoForm(null, x); break; case 'editsonho': this.sonhoForm(x); break;
+      case 'newafirm': this.afirmForm(); break; case 'editafirm': this.afirmForm(x); break; case 'lastep': this.lastep(x); break;
+      case 'newvisu': this.visuForm(x); break; case 'editvisu': this.visuForm(null, x); break;
+      case 'newgrat': this.gratForm(); break; case 'reflmeta': this.reflmeta(); break;
+      case 'newmeta': this.metaForm(); break; case 'editmeta': this.metaForm(x); break; case 'newacao': this.acaoForm(x); break; case 'acaotask': this.acaoTask(x, +y); break;
+      case 'metaok': { const m = this.G('la_metas', x); Store.update('la_metas', x, { status: m.status === 'realizado' ? 'ativo' : 'realizado' }); render_keep(); break; }
+      case 'acao': { const m = this.G('la_metas', x); Store.update('la_metas', x, { acoes: m.acoes.map((q, i) => i === +y ? { ...q, done: !q.done } : q) }); render_keep(); break; }
+      case 'acaodel': { const m = this.G('la_metas', x); Store.update('la_metas', x, { acoes: m.acoes.filter((q, i) => i !== +y) }); render_keep(); break; }
+      case 'rotonoff': Store.set('la_rot', { on: !(Store.get('la_rot', {}) || {}).on }); render_keep(); break;
+      case 'dia': S.d = +x ? dadd(S.d, +x) : this.hoje(); render_keep(); break;
+      case 'godia': S.d = x; S.fe = 'liturgia'; S.area = 'fe'; render_keep(); scrollTo(0, 0); break;
+      case 'retry': delete this._f[S.d]; render_keep(); break;
+      case 'dchk': { const d = y === 'hoje' ? this.hoje() : S.d, v = !this.dia(d)[x]; this.setDia(d, { [x]: v }); render_keep(); break; }
+      case 'mes': { const m = S.calM || this.hoje().slice(0, 7); const dt = new Date(+m.slice(0, 4), +m.slice(5) - 1 + +x, 1); S.calM = +x ? `${dt.getFullYear()}-${P2(dt.getMonth() + 1)}` : ''; render_keep(); break; }
+      case 'advsel': S.advSel = x; render_keep(); break; case 'advy': S.advY = (S.advY || this.advYear()) + +x; S.advSel = ''; render_keep(); break;
+      case 'advdone': { const Y = +x.slice(0, 4), a2 = Store.get('fe_adv', {}) || {}; a2[Y] = a2[Y] || {}; a2[Y].dias = a2[Y].dias || {}; if (a2[Y].dias[x]) delete a2[Y].dias[x]; else a2[Y].dias[x] = true; Store.set('fe_adv', a2); render_keep(); break; }
+      case 'advarq': ask('Arquivar este Advento? Seu histórico continua guardado, mas os dias ficam somente para consulta.', () => { const Y = S.advY || this.advYear(), a2 = Store.get('fe_adv', {}) || {}; a2[Y] = { ...(a2[Y] || {}), arq: true }; Store.set('fe_adv', a2); render_keep(); }, 'Arquivar'); break;
+      case 'orfav': { const f = Store.get('fe_orfav', []) || []; Store.set('fe_orfav', f.includes(x) ? f.filter(i => i !== x) : [...f, x]); render_keep(); break; }
+      case 'neworacao': this.oracaoForm(); break; case 'editoracao': this.oracaoForm(x); break;
+      case 'novdia': { const n = Store.get('fe_novena', {}) || {}, k = n[x] || []; n[x] = k.includes(+y) ? k.filter(i => i !== +y) : [...k, +y]; Store.set('fe_novena', n); render_keep(); break; }
+      case 'plano': if (!x) { Store.set('fe_bib', {}); render_keep(); } else this.form({ t: 'Iniciar plano', intro: PLANOS[x].nome, f: [['inicio', 'Data de início', 'date']], v: { inicio: this.hoje() }, btn: 'Iniciar', ok: v => { Store.set('fe_bib', { plano: x, inicio: v.inicio || this.hoje() }); } }); break;
+      case 'cap': { const c = decodeURIComponent(x), l = Store.get('fe_lido', {}) || {}; if (l[c]) delete l[c]; else l[c] = this.hoje(); Store.set('fe_lido', l); render_keep(); break; }
+      case 'caplivre': { const k = +document.getElementById('bk').value, n = Math.floor(+document.getElementById('bc').value); if (!(n >= 1 && n <= LIVROS[k][1])) { notify(`${LIVROS[k][0]} tem ${LIVROS[k][1]} capítulo(s).`); break; } const l = Store.get('fe_lido', {}) || {}; l[`${LIVROS[k][0]} ${n}`] = this.hoje(); Store.set('fe_lido', l); render_keep(); notify('Capítulo registrado.'); break; }
+      case 'newbnota': this.bnotaForm(); break; case 'editbnota': this.bnotaForm(x); break; case 'newvers': this.versForm(); break; case 'editvers': this.versForm(x); break;
+      case 'newint': this.intForm(); break; case 'editint': this.intForm(x); break;
+      case 'intst': { const i = this.G('fe_int', x), at = i.status !== 'atendido'; Store.update('fe_int', x, { status: at ? 'atendido' : 'aberto', dataAt: at ? this.hoje() : '' }); render_keep(); if (at) notify('Graças a Deus! Se quiser, registre também um agradecimento.'); break; }
+      case 'habito': { const H = { liturgia: ['Liturgia diária', 'Ler as leituras e o Evangelho do dia.', 'manha'], terco: ['Rezar o terço', 'Rezar o terço do dia.', 'noite'], biblia: ['Leitura bíblica', 'Ler os capítulos do dia.', 'dia'], manha: ['Oração da manhã', 'Oferecer o dia a Deus.', 'manha'], noite: ['Oração da noite', 'Agradecer e entregar o dia.', 'noite'], rot: ['Rotina da Lei da Atração', 'Afirmações, gratidão e visualização.', 'manha'] }[x]; this.habito(x, ...H); break; }
+      case 'agenda': {
+        const d = S.d, hj = this.hoje(), c = this.cache()[d];
+        if (x === 'lit') this.agenda('Liturgia do dia' + (c && c.r ? ': ' + Lit.pt(c.r.gospel) : ''), d, c && c.r ? `Evangelho: ${Lit.pt(c.r.gospel)}\nPrimeira leitura: ${Lit.pt(c.r.firstReading)}\nSalmo: ${Lit.pt(c.r.psalm)}${c.r.secondReading ? '\nSegunda leitura: ' + Lit.pt(c.r.secondReading) : ''}\nTextos: https://www.cnbb.org.br/liturgia-diaria/` : 'Textos: https://www.cnbb.org.br/liturgia-diaria/');
+        else if (x === 'lembrete') this.agenda('Momento de oração e liturgia', hj, 'Lembrete diário de oração.', { time: '07:00', recur: 'Diariamente', lembrete: '10' });
+        else if (x === 'rot') this.agenda('Rotina: afirmações, gratidão e visualização', hj, 'Rotina da Lei da Atração.', { time: '07:30', recur: 'Diariamente', lembrete: '10' });
+        else if (x === 'terco') this.agenda('Terço: Mistérios ' + MIST_DIA[ddow(hj)], hj, '', { time: '18:00', recur: 'Diariamente' });
+        else if (x === 'ora') this.agenda('Oração: ' + decodeURIComponent(y), hj, '', { time: '07:00' });
+        else if (x === 'nov') this.agenda(decodeURIComponent(y), z, 'Novena (9 dias).', { recur: 'Diariamente', ate: dadd(z, 8) });
+        else if (x === 'bib') { const cfg = Store.get('fe_bib', {}) || {}, pl = PLANOS[cfg.plano]; let t = 'Leitura bíblica'; if (pl) { const caps = pl.caps(), N = caps.length, i = Math.min(pl.dias, Math.max(1, ddiff(hj, cfg.inicio) + 1)); const h = caps.slice(Math.floor((i - 1) * N / pl.dias), Math.floor(i * N / pl.dias)); if (h.length) t += ': ' + h[0] + (h.length > 1 ? ' a ' + h[h.length - 1] : ''); } this.agenda(t, hj, '', { time: '20:00' }); }
+        break;
+      }
+    }
+  }
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-e]'); if (!b || b.tagName === 'SELECT') return;
+  if (b.type === 'checkbox') { /* o clique já alterou o estado; a ação lê o valor armazenado */ }
+  const [a, x, y, z] = b.dataset.e.split(':').map(s => { try { return decodeURIComponent(s); } catch (er) { return s; } });
+  if (b.tagName === 'A') e.preventDefault();
+  Esp.act(a, x, y, z);
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'esp-date' && t.value) { Esp.S.d = t.value; render_keep(); }
+  else if (t.dataset && t.dataset.dia) { Esp.setDia(Esp.S.d, { [t.dataset.dia]: t.value.trim() }); }
+});
+new MutationObserver(() => Esp.hydrate()).observe(document.body, { childList: true, subtree: true });
+
+window.Esp = Esp;
+})();
+</script>
+<script>
 /* Páginas do menu: [id, título, ícone, descrição, o que virá nas próximas etapas] */
 const PAGES = [
   ['inicio','Início','home','Sua visão geral do dia e da vida.',[]],
@@ -2348,12 +3232,12 @@ const PAGES = [
   ['habitos','Hábitos e rotina','loop','Hábitos diários e rotinas de manhã e noite.',['Cadastro de hábitos','Marcação diária','Sequência de dias']],
   ['saude','Saúde e rotina','heart','Treinos, rotina, consultas, exames, medicamentos e bem-estar.',['Consultas e exames','Medicamentos','Registro de bem-estar']],
   ['alimentacao','Alimentação','fork','Cardápio da semana, receitas e lista de compras.',['Cardápio semanal','Receitas','Lista de compras']],
-  ['espiritualidade','Espiritualidade','cross','Orações, leituras, reflexões e gratidão.',['Leitura e reflexão do dia','Pedidos e gratidão','Datas especiais']],
+  ['espiritualidade','Espiritualidade','cross','Fé católica e Lei da Atração, cada uma com sua própria organização.',[]],
   ['estudos','Estudos e faculdade','cap','Disciplinas, trabalhos, provas e horários.',['Disciplinas e horários','Trabalhos e provas','Plano de estudo']],
   ['trabalho','Trabalho e clientes','case','Clientes, entregas e rotina profissional.',['Cadastro de clientes','Entregas e prazos','Anotações de reuniões']],
   ['ideias','Ideias e inspirações','bulb','Um lugar para guardar o que inspira você.',['Ideias soltas','Coleções de inspirações','Links e referências']],
   ['viagens','Viagens','plane','Roteiros, reservas e lista de itens.',['Roteiros','Reservas e datas','Lista de mala']],
-  ['documentos','Documentos','doc','Registro dos seus documentos importantes e onde estão.',['Lista de documentos','Validades e lembretes','Observações']],
+  ['documentos','Documentos','doc','Biblioteca digital de arquivos: guarde, organize, abra, baixe e reutilize.',[]],
   ['configuracoes','Configurações','sliders','Ajustes do seu planner.',[]]
 ];
 const ICON = {
@@ -2478,6 +3362,8 @@ function page(p) {
   if (id === 'agenda') return topbar() + Agenda.page(p);
   if (id === 'saude') return topbar() + Health.page(p);
   if (id === 'habitos') return topbar() + Hab.page(p);
+  if (id === 'documentos') return topbar() + Docs.page(p);
+  if (id === 'espiritualidade') return topbar() + Esp.page(p);
   let body = '';
   if (id === 'configuracoes') {
     const c = Store.get('settings', {});
@@ -2485,7 +3371,7 @@ function page(p) {
   } else {
     body = card('Em breve nesta seção', `<ul>${soon.map(s => `<li>${s}</li>`).join('')}</ul>`, 'soon', icon);
   }
-  return `${topbar()}<header class="page-head"><i class="ci lg">${ico(icon)}</i><h1>${title}</h1><p>${desc}</p></header><div class="grid">${body}</div>`;
+  return `${topbar()}<header class="page-head"><i class="ci lg">${ico(icon)}</i><h1>${title}</h1><p>${desc}</p></header><div class="grid">${body}</div>${id === 'viagens' ? Docs.tripBox() : ''}`;
 }
 
 /* Navegação e desenho da tela */
@@ -2519,7 +3405,7 @@ function render() {
   const grp = (t, a) => `<div class="glabel">${t}</div>` + a.map(p => link(p, p === cur)).join('');
   $('#side').innerHTML = `<div class="brand"><button type="button" class="logo" id="logo" title="Trocar foto" aria-label="Trocar foto do perfil">${logoInner()}</button><input type="file" id="logofile" accept="image/*" hidden><div>Meu Planner<small>Organização pessoal</small></div><button class="collapse" id="collapse" aria-label="Recolher menu">${ico('chevL')}</button></div>` +
     grp('Geral', PAGES.slice(0, 5)) + grp('Vida', PAGES.slice(5, 14)) + `<div class="foot">${link(PAGES[14], PAGES[14] === cur)}</div>`;
-  const main = ['inicio', 'agenda', 'tarefas', 'financeiro'].map(id => PAGES.find(p => p[0] === id));
+  const main = ['inicio', 'agenda', 'tarefas', 'financeiro', 'documentos'].map(id => PAGES.find(p => p[0] === id));
   $('#tabs').innerHTML = main.map(p => link(p, p === cur)).join('') + `<button id="more">${ico('more')}<span>Mais</span></button>`;
   $('#sheet').innerHTML = `<div class="panel">${PAGES.map(p => link(p, p === cur)).join('')}</div>`;
   $('#sheet').hidden = true;
@@ -2543,7 +3429,7 @@ document.addEventListener('input', e => {
   if (e.target.id !== 'q') return;
   const q = e.target.value.trim().toLowerCase(), r = $('#qres');
   if (!q) { r.hidden = true; return; }
-  const hit = [...Store.list('tasks').map(x => ['tarefas', x.title, 'Tarefa']), ...Store.list('events').map(x => ['agenda', x.title, 'Compromisso'])].filter(x => String(x[1]).toLowerCase().includes(q)).slice(0, 6);
+  const hit = [...Store.list('tasks').map(x => ['tarefas', x.title, 'Tarefa']), ...Store.list('events').map(x => ['agenda', x.title, 'Compromisso']), ...Store.list('docs').map(x => ['documentos', x.name, 'Documento'])].filter(x => String(x[1]).toLowerCase().includes(q)).slice(0, 6);
   r.innerHTML = hit.length ? hit.map(x => `<a href="#${x[0]}">${esc(x[1])}<small>${x[2]}</small></a>`).join('') : '<a>Nada encontrado</a>';
   r.hidden = false;
 });
