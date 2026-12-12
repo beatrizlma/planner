@@ -862,7 +862,12 @@ const Fin = {
   CARD: 'Cartão de crédito',
   TABS: [['geral','Visão geral'],['saldoDisp','Saldo disponível'],['despesas','Despesas'],['cartoes','Cartões'],['faturas','Faturas'],['fixas','Contas fixas'],['plano','Planejamento'],['rel','Relatórios']],
   R: x => Math.round(x * 100) / 100,
-  sum(a, f) { return this.R(a.reduce((s, x) => s + f(x), 0)); },
+  /* Status tolerante a maiúsculas/gênero ("recebido", "Recebida"…): evita que um registro válido fique fora das contas */
+  stt(t) { return String(t.status || '').trim().toLowerCase(); },
+  isRec(t) { return t.type === 'receita' && /^receb/.test(this.stt(t)); },
+  isPaid(t) { return t.type === 'despesa' && t.method !== this.CARD && /^pag/.test(this.stt(t)); },
+  num(v) { if (typeof v === 'string') v = v.replace(/\./g, '').replace(',', '.'); return +v || 0; },
+  sum(a, f) { return this.R(a.reduce((s, x) => s + (this.num(f(x)) || 0), 0)); },
   tx() { return Store.list('transactions'); },
   cards() { return Store.list('cards'); },
   bills() { return Store.list('bills'); },
@@ -883,10 +888,12 @@ const Fin = {
   normalize() {
     const T = this.tx();
     T.forEach(t => {
-      t.amount = +t.amount || 0; t.cat = t.cat || 'Outros'; t.method = t.method || 'Outro'; t.account = t.account || '';
+      t.amount = typeof t.amount === 'string' && /,/.test(t.amount) ? this.num(t.amount) : (+t.amount || 0); t.cat = t.cat || 'Outros'; t.method = t.method || 'Outro'; t.account = t.account || '';
       t.status = t.status || (t.type === 'receita' ? 'recebido' : t.paid === false ? 'pendente' : 'pago'); delete t.paid;
+      const st = this.stt(t); if (t.type === 'receita' && /^receb/.test(st)) t.status = 'recebido'; else if (t.type === 'receita' && /^prev/.test(st)) t.status = 'previsto';
+      else if (t.type === 'despesa' && /^pag/.test(st)) t.status = 'pago'; else if (t.type === 'despesa' && /^pend/.test(st)) t.status = 'pendente';
     });
-    Store.set('transactions', T);
+    if (JSON.stringify(T) !== JSON.stringify(this.tx())) Store.set('transactions', T);
     if (Store.get('cards', null) === null) Store.set('cards', [['Riachuelo', '#6B0B0C'], ['C&A', '#2D120D'], ['Nubank', '#8a4b4c'], ['PicPay', '#7fb0bb']]
       .map(([n, c]) => ({ id: Tasks.uid(), name: n, inst: n, limit: 0, closing: 0, due: 0, color: c })));
   },
@@ -919,8 +926,8 @@ const Fin = {
      Pagamento de fatura NÃO entra como despesa; só reduz o saldo. */
   summary(ym) {
     const T = this.tx(), inM = t => this.ymOf(t.date) === ym;
-    const rec = this.sum(T.filter(t => t.type === 'receita' && t.status === 'recebido' && t.cat !== 'Transferências' && inM(t)), t => t.amount);
-    const prevRec = this.sum(T.filter(t => t.type === 'receita' && t.status === 'previsto' && t.cat !== 'Transferências' && inM(t)), t => t.amount);
+    const rec = this.sum(T.filter(t => this.isRec(t) && inM(t)), t => t.amount);
+    const prevRec = this.sum(T.filter(t => t.type === 'receita' && /^prev/.test(this.stt(t)) && inM(t)), t => t.amount);
     const items = [...T.filter(t => t.type === 'despesa' && t.method !== this.CARD && inM(t)).map(t => ({ cat: t.cat, amount: t.amount })),
       ...this.allParcels().filter(p => p.ym === ym).map(p => ({ cat: p.t.cat, amount: p.amount }))];
     const byCat = {}; items.forEach(i => byCat[i.cat] = this.R((byCat[i.cat] || 0) + i.amount));
@@ -932,8 +939,8 @@ const Fin = {
   saldo(ym) {
     ym = ym || this.S.ym;
     const T = this.tx(), inM = d => this.ymOf(d) === ym;
-    return this.R(this.sum(T.filter(t => t.type === 'receita' && t.status === 'recebido' && t.cat !== 'Transferências' && inM(t.date)), t => t.amount)
-      - this.sum(T.filter(t => t.type === 'despesa' && t.method !== this.CARD && t.status === 'pago' && inM(t.date)), t => t.amount)
+    return this.R(this.sum(T.filter(t => this.isRec(t) && inM(t.date)), t => t.amount)
+      - this.sum(T.filter(t => this.isPaid(t) && inM(t.date)), t => t.amount)
       - this.sum(Store.list('payments').filter(p => inM(p.date || p.month)), p => p.amount));
   },
   /* Saldo anterior: valor manual guardado por mês (planner:balPrev = { 'AAAA-MM': valor }). Nunca é herdado nem somado como receita. */
@@ -1046,16 +1053,14 @@ const Fin = {
     </div>`;
   },
   saldoDisp() {
-    const ym = this.S.ym, T = this.tx(), inM = d => this.ymOf(d) === ym, pv = this.prev(ym), pm = this.mname(this.addM(ym, -1));
-    const ent = this.sum(T.filter(t => t.type === 'receita' && t.status === 'recebido' && t.cat !== 'Transferências' && inM(t.date)), t => t.amount);
-    const sai = this.R(this.sum(T.filter(t => t.type === 'despesa' && t.method !== this.CARD && t.status === 'pago' && inM(t.date)), t => t.amount) + this.sum(Store.list('payments').filter(p => inM(p.date || p.month)), p => p.amount));
+    const ym = this.S.ym, T = this.tx(), inM = d => this.ymOf(d) === ym, pv = this.prev(ym);
+    const ent = this.sum(T.filter(t => this.isRec(t) && inM(t.date)), t => t.amount);
+    const sai = this.R(this.sum(T.filter(t => this.isPaid(t) && inM(t.date)), t => t.amount) + this.sum(Store.list('payments').filter(p => inM(p.date || p.month)), p => p.amount));
     const k = (v, l) => `<div><b>${brl(v)}</b><span>${l}</span></div>`;
-    const top = card('Saldo disponível de ' + this.mname(ym), `<div class="saldo-big"><span class="big">${brl(this.saldo(ym))}</span></div>
+    const top = card('Saldo disponível', `<div class="saldo-big"><span class="big">${brl(this.saldo(ym))}</span></div>
       <div class="money two" style="margin-top:14px">${k(ent, 'Entradas do mês')}${k(sai, 'Saídas do mês')}</div>
-      <p class="empty" style="margin-top:10px">Considera só o que realmente entrou e foi pago neste mês.</p>
       <div class="acts" style="margin-left:0;margin-top:14px"><button class="btn" data-f="new:receita">Registrar entrada</button></div>`, 'c-blue', 'wallet');
     const ant = card('Saldo anterior', `<div class="saldo-big"><span class="big">${brl(pv)}</span></div>
-      <p class="empty" style="margin-top:10px">Valor que sobrou de ${pm}, informado por você. Fica separado do saldo disponível e não conta como receita deste mês.</p>
       <div class="acts" style="margin-left:0;margin-top:14px"><button class="btn" data-f="setprev">${pv ? 'Editar saldo anterior' : 'Informar saldo anterior'}</button>${pv ? '<button class="btn ghost" data-f="clrprev">Limpar</button>' : ''}</div>`, '', 'loop');
     return `<div class="fin-g"><div class="fin-pair">${top}${ant}</div><div>${this.txList('receita')}</div></div>`;
   },
