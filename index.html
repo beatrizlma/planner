@@ -64,6 +64,7 @@ body.mini .collapse svg{transform:rotate(180deg)}
 #qres a:hover{background:var(--soft)}#qres small{color:var(--muted)}
 .topr{display:flex;gap:8px;margin-left:auto}
 .ib{position:relative;width:42px;height:42px;border-radius:50%;background:var(--bean);color:var(--chiffon);display:grid;place-items:center;text-decoration:none;border:0;cursor:pointer;font-weight:700;transition:transform .15s,background .15s}
+.ibp{overflow:hidden;padding:0}.ibp img{width:100%;height:100%;object-fit:cover;display:block}
 .ib:hover{background:var(--rose);transform:translateY(-1px)}.ib:active{transform:scale(.94)}
 .ib b{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;border-radius:9px;background:var(--rose);color:var(--chiffon);font-size:11px;display:grid;place-items:center;border:2px solid var(--bg)}
 
@@ -192,6 +193,76 @@ dialog::backdrop{background:rgba(45,18,13,.45)}dialog h2{font-size:22px}
 .acts{display:flex;gap:6px;margin:12px 0 0 32px;flex-wrap:wrap;align-items:center}
 .acts .btn{padding:6px 14px}.hist{margin-top:12px;font-size:13px}.hist ul{padding-left:18px;margin:6px 0}
 
+
+/* Tarefas — calendário semanal */
+.tk-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.tk-views{max-width:100%;overflow-x:auto}.tk-views button{white-space:nowrap}.tk-views small{opacity:.65;margin-left:3px}
+.tk-views .on small{opacity:.8}
+.wk-nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.wk-n{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}
+.wk-n b{min-width:156px;text-align:center;font-size:14px;font-weight:700;padding:0 8px}
+.wk-n button{width:32px;height:32px;border-radius:50%;border:0;background:none;cursor:pointer;display:grid;place-items:center;color:var(--rose)}
+.wk-n button:hover{background:var(--soft)}
+.wk-nav .meta{margin-left:auto;white-space:normal}
+.wk-nav .btn[disabled]{opacity:.45;cursor:default}
+.tk-flt{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tk-flt .filters{flex:1;margin:0;min-width:min(100%,520px)}
+.tk-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:0 2px 12px}
+.tk-leg span{display:inline-flex;align-items:center;gap:6px}.tk-leg i{width:4px;height:14px;border-radius:2px;background:var(--pc)}
+.pr0{--pc:#b9d6dd}.pr1{--pc:#8fb9c6}.pr2{--pc:color-mix(in srgb,var(--rose) 55%,#fff)}.pr3{--pc:var(--rose)}
+.cd{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cc,var(--muted));margin-right:5px;vertical-align:1px;box-shadow:inset 0 0 0 1px rgba(45,18,13,.14)}
+.ck0{--cc:var(--rose)}.ck1{--cc:var(--bean)}.ck2{--cc:#8fb9c6}.ck3{--cc:color-mix(in srgb,var(--rose) 45%,var(--bean))}
+.ck4{--cc:var(--blue)}.ck5{--cc:color-mix(in srgb,var(--rose) 35%,#fff)}.ck6{--cc:color-mix(in srgb,var(--bean) 45%,#fff)}.ck7{--cc:color-mix(in srgb,var(--bean) 18%,#fff)}
+.wk{display:grid;grid-template-columns:54px repeat(7,minmax(0,1fr));column-gap:6px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:14px;box-shadow:var(--shadow)}
+.wl,.wd{display:grid;grid-template-rows:subgrid;min-width:0}
+.wl span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:12px 0 0;border-top:1px dashed var(--line)}
+.wl span:first-child{border-top:0}
+.wd{padding:0 6px;border-radius:16px}.wd.today{background:color-mix(in srgb,var(--blue) 22%,#fff)}
+.wd-h{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 10px;position:relative}
+.wd-h span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.wd-h b{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-size:16px;font-weight:700}
+.wd.today .wd-h b{background:var(--rose);color:var(--chiffon)}
+.wd-add{position:absolute;top:6px;right:0;width:24px;height:24px;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:0;opacity:0;transition:opacity .15s}
+.wd-add svg{width:14px;height:14px}.wd:hover .wd-add,.wd-add:focus-visible{opacity:1}.wd-add:hover{background:var(--soft);color:var(--rose)}
+.wc{display:flex;flex-direction:column;gap:6px;padding:8px 0;border-top:1px dashed var(--line);min-height:62px;min-width:0}
+.tk,.tk-row{background:#fff;border:1px solid var(--line);border-left:4px solid var(--pc,#b9d6dd);cursor:pointer;transition:box-shadow .15s,transform .2s,opacity .2s}
+.tk{display:flex;gap:7px;align-items:flex-start;padding:7px 8px;border-radius:12px;min-width:0}
+.tk:hover,.tk-row:hover{box-shadow:var(--shadow)}
+.tk.leaving,.tk-row.leaving{opacity:0;transform:scale(.96)}
+.tk-ck{display:grid;place-items:center;flex:none;cursor:pointer;padding:1px}
+.tk-ck input{appearance:none;width:16px;height:16px;border-radius:50%;border:1.8px solid var(--rose);background:#fff;margin:0;cursor:pointer;display:grid;place-items:center;transition:background .15s}
+.tk-ck input:checked{background:var(--rose)}
+.tk-ck input:checked::after{content:"";width:4px;height:8px;border:solid var(--chiffon);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.tk-b{min-width:0;flex:1}
+.tk-b b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.tk-b small{display:block;margin-top:2px;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-b small em{font-style:normal;font-weight:700;color:var(--bean);margin-right:6px}
+.tk.late{background:color-mix(in srgb,var(--rose) 5%,#fff)}.tk.late .tk-b b{color:var(--rose)}
+.tk-g{margin-bottom:18px}.tk-g h3{font-size:13.5px;margin:0 0 8px}
+.tk-g h3 small{font-weight:500;color:var(--muted);font-size:12.5px;margin-left:6px}
+.tk-row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;margin-bottom:8px}
+.tk-row .grow b{font-size:14px;font-weight:600}.tk-row.dn{--pc:var(--line)}
+.tk-row.late .grow b{color:var(--rose)}
+.tk-row .tk-ck input{width:20px;height:20px}
+.tk-when{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.tk-none{text-align:center;color:var(--muted);padding:44px 16px;background:#fff;border:1px dashed var(--line);border-radius:20px}
+.td-tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.td-desc{white-space:pre-line;margin:8px 0}.td-sub{margin:10px 0 0}.td-sub .sub{margin-left:0}
+.td-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+@media (max-width:860px){
+  .wk{display:block;padding:10px;border-radius:20px}.wl{display:none}
+  .wd{display:block;padding:10px 12px;margin-bottom:8px;border:1px solid var(--line)}
+  .wd-h{flex-direction:row;justify-content:flex-start;gap:10px;padding:0 0 4px}
+  .wd-h b{width:30px;height:30px;font-size:15px}
+  .wd-add{position:static;margin-left:auto;opacity:1}
+  .wc{min-height:0;border-top:0;padding:4px 0}.wc.e{display:none}
+  .wc::before{content:attr(data-l);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .wd.free .wd-h::after{content:"Sem tarefas";font-size:12.5px;color:var(--muted)}
+  .wk-n b{min-width:0;flex:1}.wk-nav .meta{margin-left:0}
+  .tk-ck input{width:20px;height:20px}
+  .tk-row .tk-when{display:none}
+}
+
 /* Financeiro */
 .grow{flex:1;min-width:0}.grow small{display:block;color:var(--muted);font-size:12.5px}
 .btn.sm{padding:5px 13px;font-size:13px;background:var(--rose)}.btn.sm.ghost{background:transparent}
@@ -207,6 +278,31 @@ details.inv{border-bottom:1px solid var(--line);padding:8px 0}
 details.inv summary{cursor:pointer;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 details.inv summary .meta{margin-left:auto}
 textarea{font:inherit}
+/* Interface enxuta */
+.page-head>p{display:none}
+.money.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Financeiro: Visão geral, Saldo e Cartões */
+.fin-g{display:grid;gap:18px}
+.fin-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.fin-pair>.card{display:flex;flex-direction:column}
+.ffill{flex:1;display:flex;flex-direction:column;min-height:0}
+.money.six{grid-template-columns:repeat(6,minmax(0,1fr))}.money.six b{font-size:16px}
+.fbars{flex:1;display:flex;gap:10px;min-height:210px}
+.fb{flex:1;display:flex;flex-direction:column;min-width:0}
+.fbc{position:relative;flex:1;border-bottom:1px solid var(--line)}
+.fbc i{position:absolute;bottom:0;width:clamp(8px,30%,26px);border-radius:4px 4px 0 0}
+.fbc i.r{right:calc(50% + 2px);background:#CDE3E8}.fbc i.d{left:calc(50% + 2px);background:#6B0B0C}
+.fb span{text-align:center;font-size:11.5px;padding-top:6px;color:var(--bean)}
+.fin-pair .legend{margin-top:10px}
+.list li .cn{flex:0 0 auto;min-width:118px}
+.venc{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.vi{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--blue) 20%,#fff);min-width:0}
+.vi.late{box-shadow:inset 0 0 0 1.5px var(--rose)}.vi b{overflow-wrap:anywhere}
+.vi .vd{font-size:12.5px;font-weight:700;color:var(--rose)}.vi .meta{margin-left:0;white-space:normal}
+.saldo-big .big{font-size:38px}
+.cardart{margin:2px 0 14px}.cardart svg{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;border-radius:18px;box-shadow:0 8px 20px rgba(45,18,13,.18)}
+@media (max-width:1100px){.money.six{grid-template-columns:repeat(3,minmax(0,1fr))}.fin-pair{grid-template-columns:1fr}}
+@media (max-width:560px){.money.six{grid-template-columns:repeat(2,minmax(0,1fr))}.list li .cn{min-width:0}}
 
 /* Celular */
 #tabs,#sheet{display:none}
@@ -350,6 +446,64 @@ dialog#askdlg{width:min(420px,92vw)}
 .espcal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.espcal .ch2{text-align:center;font-weight:600;font-size:12px;color:var(--muted)}.cc{min-height:60px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:4px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;cursor:pointer;text-align:left;overflow:hidden}.cc.empty{border:0;background:transparent;cursor:default}.cc small{font-size:10.5px;line-height:1.1;color:var(--muted)}.cc.hi{background:var(--blue)}.cc.hoje{box-shadow:inset 0 0 0 2px var(--rose)}
 details.orac{border-top:1px solid var(--line);padding:10px 0}details.orac summary{cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 @media(max-width:640px){.espareas{grid-template-columns:1fr}.cc{min-height:46px}.cc small{display:none}.advgrid{grid-template-columns:repeat(auto-fill,minmax(50px,1fr))}}
+
+/* Treinos */
+.tr-acts,.tr-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tr-nav{margin-bottom:12px}
+.tr-det{margin-top:18px}
+.tr-dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.tr-dia{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;cursor:pointer}
+.tr-dia small{color:var(--muted);font-size:12px}
+.tr-dia span{font-size:14px;line-height:1.3;margin-top:6px}
+.tr-dia i{margin-top:auto;min-height:20px;align-self:flex-end;font-style:normal;font-weight:700;color:var(--rose)}
+.tr-dia.on{border-color:var(--rose);box-shadow:inset 0 0 0 1px var(--rose);background:var(--chiffon)}
+.tr-treino+.tr-treino{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.tr-top{display:flex;align-items:center;gap:10px}.tr-top h3{font-size:17px}
+.tr-check{width:40px;height:40px;flex:none;border-radius:50%;border:2px solid var(--rose);background:#fff;color:var(--rose);font-weight:800;cursor:pointer}
+.tr-check.on{background:var(--rose);color:var(--chiffon)}.tr-check:disabled{opacity:.35;cursor:default}
+.tr-ex{list-style:none;margin:10px 0 0;padding:0}
+.tr-ex li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.tr-ex li:last-child{border-bottom:0}.tr-ex li>b{white-space:nowrap;font-size:14px}
+.tr-obs{color:var(--muted);font-size:14px}.tr-pe{margin-top:16px}.tr-fichas{margin-top:18px}
+.tr-num b{font-size:34px;color:var(--rose)}
+.tr-marcas{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.tr-marcas span{text-align:center;font-size:12px;padding:8px 0;border-radius:10px;border:1px solid var(--line)}
+.tr-marcas span.on{background:var(--rose);color:var(--chiffon);border-color:var(--rose)}
+.tr-barra{display:grid;grid-template-columns:44px 1fr 54px;gap:8px;align-items:center;margin:6px 0}
+.tr-barra span{height:8px;background:var(--soft);border-radius:99px}.tr-barra i{display:block;height:100%;background:var(--rose);border-radius:99px}
+.tr-sh{font-size:14px;margin:16px 0 6px}
+#trdlg{width:min(600px,94vw);max-height:90vh}
+#trdlg label.f{display:block;margin-top:10px}#trdlg select{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.tr-linha{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;border:1px solid var(--line);border-radius:16px;padding:4px 12px 12px;margin-bottom:10px}
+.tr-linha .tr-nome,.tr-linha .tr-obs,.tr-linha .tr-acts{grid-column:1/-1}.tr-linha .tr-acts{margin-top:8px;justify-content:flex-end}
+.tr-linha label.tr-obs{font-size:inherit;color:inherit}
+.tr-erro{color:var(--rose);margin:8px 0 0}
+.tr-nav .btn{flex:none}
+@media(max-width:700px){
+  .tr-dias{grid-template-columns:minmax(0,1fr);gap:6px}
+  .tr-dia{display:grid;grid-template-columns:64px minmax(0,1fr) 16px;column-gap:8px;align-items:center;padding:9px 12px}
+  .tr-dia small{grid-column:1;grid-row:2}.tr-dia span{grid-column:2;grid-row:1/3;margin:0}.tr-dia i{grid-column:3;grid-row:1/3;margin:0}
+}
+.btn.ac,.btn.sm.ac,button.ac{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;padding:0;border-radius:50%;font-size:14px;font-weight:800;background:transparent;color:var(--rose);box-shadow:inset 0 0 0 1px var(--line)}
+button.ac:hover{background:var(--soft)}button.ac svg{width:15px;height:15px}
+.btn.ac[data-ac=on]{background:var(--rose);color:var(--chiffon)}
+.ac-off{display:none!important}
+.card>.ac-top,.ac-top{position:relative;z-index:3}
+.ac-top{float:right;display:inline-flex;gap:6px;margin:0 0 6px 8px}.ch>.ac-top{float:none;margin:0}
+.ac-del{justify-content:flex-start;margin-top:12px}
+.chips[data-nav]{flex-wrap:wrap;overflow:visible}
+.chips button[hidden]{display:none}
+.nav-g{max-width:100%;border:1px solid var(--line);border-radius:999px;background:#fff;padding:7px 12px;font-weight:500;cursor:pointer}
+.nav-g.on{background:var(--rose);border-color:var(--rose);color:var(--chiffon)}.nav-g option{background:#fff;color:var(--bean)}
+.add-box{position:relative;width:max-content;margin:0 0 10px auto;z-index:5}
+.add-box summary{list-style:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--rose);color:var(--chiffon);font-size:24px;line-height:1;cursor:pointer}
+.add-box summary{position:relative;font-size:0}
+.add-box summary::before,.add-box summary::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;border-radius:2px;background:currentColor;transform:translate(-50%,-50%)}
+.add-box summary::after{width:2px;height:14px}
+.add-box summary::-webkit-details-marker{display:none}
+.add-box>div{position:absolute;right:0;top:46px;display:grid;min-width:220px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.add-box>div button{border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:12px;cursor:pointer;font-weight:500}.add-box>div button:hover{background:var(--soft)}
+.lit-cal{margin-top:18px}.lit-cal>summary{cursor:pointer;font-weight:700;font-size:17px}.lit-cal>.grid{margin-top:14px}
 </style>
 </head>
 <body>
@@ -432,13 +586,12 @@ function chipsSituacao(lista, sel, attr, feito, fem, fora) {
 }
 
 const Tasks = {
-  S: { view: 'todas', cat: '', pri: '', st: '', per: '', mode: (Store.get('settings', {}).taskMode || 'lista') },
+  S: { view: 'semana', week: '', cat: '', pri: '', st: '', tp: '' },
   CATS: ['Pessoal','Trabalho','Faculdade','Financeiro','Saúde','Espiritual','Casa','Outros'],
   PRI: ['baixa','média','alta','urgente'],
   STS: ['não iniciada','em andamento','aguardando','concluída'],
   REC: ['não se repete','diariamente','semanalmente','mensalmente','personalizada'],
-  VIEWS: [['todas','Todas'],['andamento','Em andamento'],['concluidas','Concluídas'],['hoje','Para hoje'],['proximas','Próximas'],['atrasadas','Atrasadas'],['semdata','Sem data']],
-  LABEL: { title:'Nome', start:'Início', due:'Vencimento', time:'Horário', cat:'Categoria', priority:'Prioridade', status:'Status', recur:'Recorrência', desc:'Observações', projectId:'Projeto' },
+  LABEL: { title:'Nome', start:'Início', due:'Vencimento', time:'Horário', cat:'Categoria', priority:'Prioridade', status:'Status', recur:'Recorrência', desc:'Observações', projectId:'Projeto', period:'Período do dia' },
 
   all() { return Store.list('tasks'); },
   open() { return this.all().filter(t => t.status !== 'concluída'); },
@@ -471,6 +624,8 @@ const Tasks = {
     const a = this.all(), t = a.find(x => x.id === id); if (!t) return;
     const hoje = Store.today();
     if (t.recur !== 'não se repete') {
+      /* esta ocorrência vai para o histórico de concluídas; a tarefa segue para a próxima data */
+      a.push({ ...JSON.parse(JSON.stringify(t)), id: this.uid(), recur: 'não se repete', status: 'concluída', doneAt: hoje, history: [{ at: new Date().toISOString(), text: `Concluída em ${dm(hoje)} (tarefa recorrente)` }] });
       const d0 = t.due || hoje; let n = this.step(t, d0); while (n <= hoje) n = this.step(t, n);
       const diff = Math.round((new Date(n) - new Date(d0)) / 864e5);
       if (t.start) t.start = this.addDays(t.start, diff);
@@ -481,43 +636,115 @@ const Tasks = {
   },
   reopen(id) {
     const a = this.all(), t = a.find(x => x.id === id);
-    if (t) { t.status = 'não iniciada'; this.log(t, 'Reaberta'); Store.set('tasks', a); }
+    if (t) { t.status = 'não iniciada'; delete t.doneAt; this.log(t, 'Reaberta'); Store.set('tasks', a); }
   },
 
-  /* Filtros */
-  inView(t, v) {
-    const h = Store.today(), op = t.status !== 'concluída';
-    return v === 'todas' || (v === 'andamento' && op) || (v === 'hoje' && op && t.due === h) || (v === 'proximas' && op && t.due > h)
-      || (v === 'atrasadas' && op && t.due && t.due < h) || (v === 'semdata' && op && !t.due) || (v === 'concluidas' && !op);
+  /* Período do dia: escolhido na tarefa ou deduzido do horário */
+  PER: [['manhã', 'Manhã'], ['tarde', 'Tarde'], ['noite', 'Noite']],
+  DOW: ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'],
+  MES: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'],
+  period(t) {
+    if (['manhã', 'tarde', 'noite'].includes(t.period)) return t.period;
+    if (!t.time) return '';
+    const h = +t.time.slice(0, 2); return h < 12 ? 'manhã' : h < 18 ? 'tarde' : 'noite';
   },
-  filtered() {
-    const S = this.S, h = Store.today(), w = this.addDays(h, 7), m = h.slice(0, 7);
-    return this.all().filter(t => this.inView(t, S.view) && (!S.cat || t.cat === S.cat) && (!S.pri || t.priority === S.pri) && (!S.st || t.status === S.st)
-      && (!S.per || (S.per === 'hoje' && t.due === h) || (S.per === 'semana' && t.due >= h && t.due <= w) || (S.per === 'mes' && (t.due || '').startsWith(m))))
-      .sort((a, b) => ((a.status === 'concluída') - (b.status === 'concluída')) || (a.due || '9').localeCompare(b.due || '9')
-        || (a.time || '').localeCompare(b.time || '') || this.PRI.indexOf(b.priority) - this.PRI.indexOf(a.priority));
+  monday(s) { const [y, m, d] = s.split('-').map(Number); return this.addDays(s, -((new Date(y, m - 1, d).getDay() + 6) % 7)); },
+  dlabel(s, yr) {
+    const [y, m, d] = s.split('-').map(Number);
+    return `${this.DOW[(new Date(y, m - 1, d).getDay() + 6) % 7]}, ${d} ${this.MES[m - 1]}${yr && y !== new Date().getFullYear() ? ' ' + y : ''}`;
+  },
+  range(a) {
+    const [y1, m1, d1] = a.split('-').map(Number), [y2, m2, d2] = this.addDays(a, 6).split('-').map(Number), M = this.MES;
+    return m1 === m2 ? `${d1} – ${d2} ${M[m2 - 1]} ${y2}` : y1 === y2 ? `${d1} ${M[m1 - 1]} – ${d2} ${M[m2 - 1]} ${y2}` : `${d1} ${M[m1 - 1]} ${y1} – ${d2} ${M[m2 - 1]} ${y2}`;
+  },
+  rel(d) {
+    const n = Math.round((new Date(d) - new Date(Store.today())) / 864e5);
+    return n === 1 ? 'amanhã' : n > 1 ? `em ${n} dias` : n === -1 ? 'ontem' : n < -1 ? `há ${-n} dias` : 'hoje';
+  },
+  doneDate(t) { return t.doneAt || (([...(t.history || [])].reverse().find(x => /^Concluída/.test(x.text)) || {}).at || '').slice(0, 10); },
+
+  /* Listas e filtros */
+  lists() {
+    const h = Store.today(), op = this.open();
+    return { atrasadas: op.filter(t => t.due && t.due < h), proximas: op.filter(t => t.due && t.due > h), semdata: op.filter(t => !t.due), concluidas: this.all().filter(t => t.status === 'concluída') };
+  },
+  match(t, ignoreSt) { const S = this.S; return (!S.cat || t.cat === S.cat) && (!S.pri || t.priority === S.pri) && (ignoreSt || !S.st || t.status === S.st) && (!S.tp || this.period(t) === S.tp); },
+  cmp(a, b) {
+    return (a.due || '9').localeCompare(b.due || '9') || (a.time || '~').localeCompare(b.time || '~')
+      || this.PRI.indexOf(b.priority) - this.PRI.indexOf(a.priority) || String(a.title).localeCompare(String(b.title));
   },
 
   /* Telas */
   proj(t) { return (Store.list('projects').find(p => p.id === t.projectId) || {}).title; },
-  item(t) {
-    const h = Store.today(), done = t.status === 'concluída', late = !done && t.due && t.due < h, pj = this.proj(t);
-    const subs = t.subtasks.map(s => `<label class="sub"><input type="checkbox" data-sub="${t.id}|${s.id}" ${s.done ? 'checked' : ''}><span class="${s.done ? 'done' : ''}">${esc(s.t)}</span></label>`).join('');
-    const when = t.due ? `${dm(t.due)}${t.time ? ' às ' + esc(t.time) : ''}` : 'sem data';
-    return `<article class="card task ${late ? 'late' : ''}">
-      <div class="t-main"><input type="checkbox" data-t-done="${t.id}" ${done ? 'checked' : ''} aria-label="Concluir"><div><b class="${done ? 'done' : ''}">${esc(t.title)}</b>${t.desc ? `<p class="empty">${esc(t.desc)}</p>` : ''}</div></div>
-      <div class="tags"><span class="tag p-${t.priority}">${t.priority}</span><span class="tag">${esc(t.cat)}</span><span class="tag">${t.status}</span>${t.recur !== 'não se repete' ? `<span class="tag">${t.recur}</span>` : ''}<span class="tag ${late ? 'p-urgente' : ''}">${late ? 'atrasada · ' : ''}${when}</span></div>
-      ${subs}
-      <div class="acts"><select data-t-pri="${t.id}" aria-label="Prioridade">${this.PRI.map(p => `<option ${p === t.priority ? 'selected' : ''}>${p}</option>`).join('')}</select><button class="btn ghost" data-t-edit="${t.id}">Editar</button><button class="btn ghost" data-t-del="${t.id}">Excluir</button></div></article>`;
+  pi(t) { return Math.max(0, this.PRI.indexOf(t.priority)); },
+  card(t) {
+    const late = t.due && t.due < Store.today(), subs = t.subtasks || [], ci = this.CATS.indexOf(t.cat);
+    return `<div class="tk pr${this.pi(t)}${late ? ' late' : ''}" data-t-open="${t.id}" tabindex="0" role="button" title="Prioridade ${esc(t.priority)} · ${esc(t.cat)}">
+      <label class="tk-ck"><input type="checkbox" data-t-done="${t.id}" aria-label="Concluir ${esc(t.title)}"></label>
+      <div class="tk-b"><b>${esc(t.title)}</b><small>${t.time ? `<em>${esc(t.time)}</em>` : ''}<span class="cd ck${ci}"></span>${esc(t.cat)}${subs.length ? ` · ${subs.filter(s => s.done).length}/${subs.length}` : ''}</small></div></div>`;
+  },
+  row(t, done) {
+    const late = !done && t.due && t.due < Store.today(), ci = this.CATS.indexOf(t.cat), per = this.period(t);
+    const extra = [per ? per[0].toUpperCase() + per.slice(1) : '', t.time || ''].filter(Boolean).join(' · ');
+    return `<div class="tk-row pr${this.pi(t)}${late ? ' late' : ''}${done ? ' dn' : ''}" data-t-open="${t.id}" tabindex="0" role="button">
+      <label class="tk-ck"><input type="checkbox" data-t-done="${t.id}" ${done ? 'checked' : ''} aria-label="${done ? 'Reabrir' : 'Concluir'} ${esc(t.title)}"></label>
+      <div class="grow"><b class="${done ? 'done' : ''}">${esc(t.title)}</b><small><span class="cd ck${ci}"></span>${esc(t.cat)}${extra ? ' · ' + esc(extra) : ''}</small></div>
+      <span class="tag p-${t.priority}">${t.priority}</span>${done && t.doneAt ? `<span class="tk-when">${dm(t.doneAt)}</span>` : ''}</div>`;
+  },
+  none(msg) { return `<div class="tk-none">${msg}</div>`; },
+
+  weekHtml() {
+    const S = this.S, h = Store.today(), days = [...Array(7)].map((_, i) => this.addDays(S.week, i));
+    const wk = this.open().filter(t => t.due && t.due >= days[0] && t.due <= days[6] && this.match(t)).sort((a, b) => this.cmp(a, b));
+    const rows = wk.some(t => !this.period(t)) ? [['', 'Dia todo'], ...this.PER] : this.PER, n = rows.length + 1, cur = S.week === this.monday(h);
+    const nav = `<div class="wk-nav"><div class="wk-n"><button data-ac="x" data-t-nav="-1" aria-label="Semana anterior">${ico('chevL')}</button><b>${this.range(S.week)}</b><button data-ac="x" data-t-nav="1" aria-label="Próxima semana">${ico('chevR')}</button></div>
+      <button class="btn sm ghost" data-ac="x" data-t-nav="0" ${cur ? 'disabled' : ''}>Hoje</button><span class="meta">${wk.length} ${wk.length === 1 ? 'tarefa' : 'tarefas'} na semana</span></div>`;
+    const grid = `<div class="wk" style="grid-template-rows:auto repeat(${rows.length},auto)">
+      <div class="wl" style="grid-row:1/span ${n}"><span></span>${rows.map(r => `<span>${r[1]}</span>`).join('')}</div>
+      ${days.map((d, i) => {
+        const ts = wk.filter(t => t.due === d);
+        return `<div class="wd${d === h ? ' today' : ''}${ts.length ? '' : ' free'}" style="grid-row:1/span ${n}"><div class="wd-h"><span>${this.DOW[i]}</span><b>${+d.slice(8)}</b><button class="wd-add" data-ac="x" data-t-day="${d}" aria-label="Nova tarefa em ${dm(d)}" title="Nova tarefa">${ico('plus')}</button></div>
+        ${rows.map(r => { const c = ts.filter(t => this.period(t) === r[0]); return `<div class="wc${c.length ? '' : ' e'}" data-l="${r[1]}">${c.map(t => this.card(t)).join('')}</div>`; }).join('')}</div>`;
+      }).join('')}</div>`;
+    const leg = `<div class="tk-leg">${this.PRI.map((x, i) => `<span><i class="pr${i}"></i>${x}</span>`).join('')}</div>`;
+    return nav + leg + grid;
+  },
+  listHtml(ts, k, base) {
+    if (!ts.length) return this.none(base ? 'Nenhuma tarefa com estes filtros.' : { atrasadas: 'Nenhuma tarefa atrasada. Tudo em dia!', proximas: 'Nenhuma tarefa futura agendada.', semdata: 'Nenhuma tarefa sem data.' }[k]);
+    const g = {}; ts.forEach(t => (g[t.due || ''] ||= []).push(t));
+    return Object.keys(g).sort().map(d => `<section class="tk-g">${k === 'semdata' ? '' : `<h3>${this.dlabel(d, true)}<small>${this.rel(d)}</small></h3>`}${g[d].map(t => this.row(t)).join('')}</section>`).join('');
+  },
+  doneHtml(ts, base) {
+    if (!ts.length) return this.none(base ? 'Nenhuma tarefa concluída com estes filtros.' : 'Nenhuma tarefa concluída ainda. Ao concluir uma tarefa, ela aparece aqui.');
+    const h = Store.today(), g = {}; ts.forEach(t => (g[this.doneDate(t)] ||= []).push(t));
+    return `<p class="meta" style="margin:0 0 14px;white-space:normal">${ts.length} ${ts.length === 1 ? 'tarefa concluída' : 'tarefas concluídas'}</p>`
+      + Object.keys(g).sort().reverse().map(d => `<section class="tk-g"><h3>${d ? (d === h ? 'Hoje' : this.dlabel(d, true)) : 'Sem data de conclusão'}<small>${g[d].length}</small></h3>${g[d].sort((a, b) => String(a.title).localeCompare(String(b.title))).map(t => this.row(t, true)).join('')}</section>`).join('');
   },
   page(p) {
-    const S = this.S, list = this.filtered();
+    const S = this.S, L = this.lists(); S.week = S.week || this.monday(Store.today());
+    if (!['semana', 'atrasadas', 'proximas', 'semdata', 'concluidas'].includes(S.view)) S.view = 'semana';
+    const V = [['semana', 'Semana'], ['atrasadas', 'Atrasadas'], ['proximas', 'Próximas'], ['semdata', 'Sem data'], ['concluidas', 'Concluídas']];
     const sel = (k, label, opts) => `<select data-t-f="${k}" aria-label="${label}"><option value="">${label}</option>${opts.map(o => { o = Array.isArray(o) ? o : [o, o]; return `<option value="${o[0]}" ${S[k] === o[0] ? 'selected' : ''}>${o[1]}</option>`; }).join('')}</select>`;
+    const hist = S.view === 'concluidas', act = S.cat || S.pri || S.tp || (!hist && S.st);
+    const flt = `<div class="tk-flt"><div class="filters">${sel('cat', 'Categoria', this.CATS)}${sel('pri', 'Prioridade', this.PRI)}${hist ? '' : sel('st', 'Status', this.STS.filter(x => x !== 'concluída'))}${sel('tp', 'Período do dia', this.PER)}</div>${act ? '<button class="btn sm ghost" data-ac="x" data-t-clear>Limpar filtros</button>' : ''}</div>`;
+    let body;
+    if (S.view === 'semana') body = this.weekHtml();
+    else if (hist) body = this.doneHtml(L.concluidas.filter(t => this.match(t, true)).sort((a, b) => this.doneDate(b).localeCompare(this.doneDate(a))), L.concluidas.length);
+    else body = this.listHtml(L[S.view].filter(t => this.match(t)).sort((a, b) => this.cmp(a, b)), S.view, L[S.view].length);
     return `<header class="page-head"><h1>${p[1]}</h1><p>${p[3]}</p></header>
-    <div class="toolbar"><button class="btn" data-t-new>+ Nova tarefa</button><span class="seg"><button data-t-mode="lista" class="${S.mode === 'lista' ? 'on' : ''}">Lista</button><button data-t-mode="cards" class="${S.mode === 'cards' ? 'on' : ''}">Cards</button></span></div>
-    <div class="chips">${this.VIEWS.map(([k, l]) => `<button data-t-view="${k}" class="${S.view === k ? 'on' : ''}">${l} <small>${this.all().filter(t => this.inView(t, k)).length}</small></button>`).join('')}</div>
-    <div class="filters">${sel('cat', 'Categoria', this.CATS)}${sel('pri', 'Prioridade', this.PRI)}${sel('st', 'Status', this.STS)}${sel('per', 'Período', [['hoje', 'Hoje'], ['semana', 'Próximos 7 dias'], ['mes', 'Este mês']])}</div>
-    <div class="tasks ${S.mode}">${list.length ? list.map(t => this.item(t)).join('') : card('Nada por aqui', empty('Nenhuma tarefa neste filtro.'))}</div>`;
+    <div class="toolbar tk-top"><span class="seg tk-views">${V.map(([k, l]) => `<button data-t-view="${k}" class="${S.view === k ? 'on' : ''}">${l}${k === 'semana' ? '' : ` <small>${L[k].length}</small>`}</button>`).join('')}</span><button class="btn" data-t-new>+ Nova tarefa</button></div>
+    ${flt}${body}`;
+  },
+  detail(id) {
+    const t = this.all().find(x => x.id === id); if (!t) return;
+    const dlg = $('#dlg'), done = t.status === 'concluída', late = !done && t.due && t.due < Store.today(), per = this.period(t), ci = this.CATS.indexOf(t.cat);
+    const when = t.due ? `${this.dlabel(t.due, true)}${t.time ? ' às ' + esc(t.time) : ''}` : 'sem data';
+    const subs = (t.subtasks || []).map(s => `<label class="sub"><input type="checkbox" data-sub="${t.id}|${s.id}" ${s.done ? 'checked' : ''}><span class="${s.done ? 'done' : ''}">${esc(s.t)}</span></label>`).join('');
+    dlg.innerHTML = `<h2>${esc(t.title)}</h2>
+      <div class="td-tags"><span class="tag p-${t.priority}">${t.priority}</span><span class="tag"><span class="cd ck${ci}"></span>${esc(t.cat)}</span><span class="tag">${t.status}</span>${per ? `<span class="tag">${per}</span>` : ''}${t.recur !== 'não se repete' ? `<span class="tag">${t.recur}</span>` : ''}<span class="tag ${late ? 'p-urgente' : ''}">${late ? 'atrasada · ' : ''}${when}</span></div>
+      ${t.desc ? `<p class="td-desc">${esc(t.desc)}</p>` : ''}${subs ? `<div class="td-sub">${subs}</div>` : ''}
+      <div class="td-acts"><button class="btn" data-ac="x" data-t-act="${done ? 'reopen' : 'done'}:${t.id}">${done ? 'Reabrir tarefa' : 'Concluir tarefa'}</button><button class="btn ghost" data-ac="x" data-t-act="edit:${t.id}">Editar detalhes</button><button class="btn ghost" data-ac="x" data-t-act="del:${t.id}">Excluir</button><button class="btn ghost" data-ac="x" data-t-act="close">Fechar</button></div>`;
+    dlg.showModal();
   },
   projects(p) {
     const ps = Store.list('projects');
@@ -529,9 +756,9 @@ const Tasks = {
   },
 
   /* Formulário de criar/editar */
-  form(id) {
+  form(id, preset = {}) {
     const dlg = $('#dlg'), old = id ? this.all().find(x => x.id === id) : null;
-    const t = old || { status: 'não iniciada', priority: 'média', recur: 'não se repete', cat: 'Pessoal', subtasks: [], history: [] };
+    const t = old || { status: 'não iniciada', priority: 'média', recur: 'não se repete', cat: 'Pessoal', subtasks: [], history: [], ...preset };
     const o = (arr, v) => arr.map(x => `<option ${x === v ? 'selected' : ''}>${x}</option>`).join('');
     const f = (n, l, type, v = '', x = '') => `<label class="f">${l}<input name="${n}" type="${type}" value="${esc(v)}" ${x}></label>`;
     const pn = this.proj(t) || '';
@@ -539,16 +766,17 @@ const Tasks = {
       ${f('title', 'Nome da tarefa', 'text', t.title, 'required')}
       <label class="f">Descrição ou observações<textarea name="desc" rows="2">${esc(t.desc)}</textarea></label>
       <div class="two">${f('start', 'Início (opcional)', 'date', t.start)}${f('due', 'Vencimento', 'date', t.due)}</div>
-      ${f('time', 'Horário (opcional)', 'time', t.time)}
+      <div class="two">${f('time', 'Horário (opcional)', 'time', t.time)}<label class="f">Período do dia<select name="period"><option value="">Automático (pelo horário)</option>${this.PER.map(([v, l]) => `<option value="${v}" ${t.period === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
       <div class="two"><label class="f">Categoria<select name="cat">${o(this.CATS, t.cat)}</select></label><label class="f">Prioridade<select name="priority">${o(this.PRI, t.priority)}</select></label></div>
       <div class="two"><label class="f">Status<select name="status">${o(this.STS, t.status)}</select></label><label class="f">Recorrência<select name="recur">${o(this.REC, t.recur)}</select></label></div>
       ${f('every', 'Se personalizada: repetir a cada quantos dias?', 'number', t.every || 2, 'min="1"')}
       <label class="f">Subtarefas (uma por linha)<textarea name="subs" rows="3">${t.subtasks.map(s => esc(s.t)).join('\n')}</textarea></label>
       ${old ? `<details class="hist"><summary>Histórico (${t.history.length})</summary><ul>${[...t.history].reverse().map(h => `<li>${new Date(h.at).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })} — ${esc(h.text)}</li>`).join('')}</ul></details>` : ''}
       <p class="empty" id="terr"></p>
-      <div class="row"><button type="button" class="btn ghost" id="cancel">Cancelar</button><button class="btn">Salvar</button></div></form>`;
+      <div class="row">${old ? '<button type="button" class="btn ghost" id="tdel" style="margin-right:auto">Excluir</button>' : ''}<button type="button" class="btn ghost" id="cancel">Cancelar</button><button class="btn">Salvar</button></div></form>`;
     dlg.showModal();
     $('#cancel').onclick = () => dlg.close();
+    if (old) $('#tdel').onclick = () => this.del(id);
     $('#tfrm').onsubmit = e => {
       e.preventDefault();
       const d = Object.fromEntries(new FormData(e.target)), a = this.all(), title = d.title.trim();
@@ -558,7 +786,7 @@ const Tasks = {
       }
       let pid = '';
       const subs = d.subs.split('\n').map(s => s.trim()).filter(Boolean).map(s => (t.subtasks.find(x => x.t === s)) || { id: this.uid(), t: s, done: false });
-      const nt = { ...t, title, desc: d.desc, start: d.start, due: d.due, time: d.time, cat: d.cat, priority: d.priority, status: d.status, recur: d.recur, every: +d.every || 1, projectId: pid, subtasks: subs };
+      const nt = { ...t, title, desc: d.desc, start: d.start, due: d.due, time: d.time, period: d.period || '', cat: d.cat, priority: d.priority, status: d.status, recur: d.recur, every: +d.every || 1, projectId: pid, subtasks: subs };
       if (nt.status === 'concluída' && !old?.doneAt) nt.doneAt = Store.today();
       if (old) {
         Object.keys(this.LABEL).forEach(k => {
@@ -580,18 +808,36 @@ const Tasks = {
 };
 
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-t-view],[data-t-mode],[data-t-new],[data-t-edit],[data-t-del]'); if (!b) return;
+  const b = e.target.closest('[data-t-view],[data-t-new],[data-t-day],[data-t-nav],[data-t-act],[data-t-open],[data-t-clear],[data-t-edit],[data-t-del]'); if (!b) return;
   const d = b.dataset;
+  if (d.tOpen && e.target.closest('.tk-ck')) return;
   if (d.tView) { Tasks.S.view = d.tView; render(); }
-  else if (d.tMode) { Tasks.S.mode = d.tMode; Store.set('settings', { ...Store.get('settings', {}), taskMode: d.tMode }); render(); }
   else if ('tNew' in d) Tasks.form();
+  else if (d.tDay) Tasks.form(null, { due: d.tDay });
+  else if ('tNav' in d) { const S = Tasks.S, n = +d.tNav; S.week = n ? Tasks.addDays(S.week || Tasks.monday(Store.today()), 7 * n) : Tasks.monday(Store.today()); render(); }
+  else if ('tClear' in d) { Object.assign(Tasks.S, { cat: '', pri: '', st: '', tp: '' }); render(); }
+  else if (d.tAct) {
+    const [a, id] = d.tAct.split(':'), dlg = $('#dlg');
+    if (a === 'close') dlg.close();
+    else if (a === 'done') { dlg.close(); Tasks.complete(id); render(); }
+    else if (a === 'reopen') { dlg.close(); Tasks.reopen(id); render(); }
+    else if (a === 'edit') { dlg.close(); Tasks.form(id); }
+    else if (a === 'del') Tasks.del(id);
+  }
+  else if (d.tOpen) Tasks.detail(d.tOpen);
   else if (d.tEdit) Tasks.form(d.tEdit);
   else if (d.tDel) Tasks.del(d.tDel);
+});
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-t-open]')) { e.preventDefault(); Tasks.detail(e.target.dataset.tOpen); }
 });
 document.addEventListener('change', e => {
   const t = e.target, d = t.dataset;
   if (d.tF) { Tasks.S[d.tF] = t.value; render(); }
-  else if (d.tDone) { t.checked ? Tasks.complete(d.tDone) : Tasks.reopen(d.tDone); render(); }
+  else if (d.tDone) {
+    const go = () => { t.checked ? Tasks.complete(d.tDone) : Tasks.reopen(d.tDone); render(); }, box = t.closest('.tk,.tk-row');
+    if (box) { t.disabled = true; box.classList.add('leaving'); setTimeout(go, 220); } else go();
+  }
   else if (d.tPri) {
     const a = Tasks.all(), k = a.find(x => x.id === d.tPri);
     Tasks.log(k, `Prioridade: ${k.priority} → ${t.value}`); k.priority = t.value; Store.set('tasks', a); render();
@@ -607,12 +853,12 @@ document.addEventListener('change', e => {
    transactions (receitas e despesas), cards, payments (pagamentos de fatura), bills (contas fixas), budgets.
    Parcelas e faturas NÃO são gravadas: são calculadas a partir da compra, então nunca duplicam. */
 const Fin = {
-  S: { tab: 'geral', ym: Store.today().slice(0, 7), q: '', cat: '', st: '', per: 'mes', card: '' },
+  S: { tab: 'geral', ym: Store.today().slice(0, 7), q: '', cat: '', st: '', per: 'mes', card: '', catAll: false },
   INC: ['Salário','Projetos e trabalhos','Recebimentos de clientes','Transferências','Outros'],
   EXP: ['Alimentação','Mercado','Beleza','Saúde','Transporte','Estudos','Compras','Lazer','Casa','Assinaturas','Viagens','Outros'],
   PAY: ['Cartão de crédito','Pix','Débito','Dinheiro','Boleto','Outro'],
   CARD: 'Cartão de crédito',
-  TABS: [['geral','Visão geral'],['receitas','Receitas'],['despesas','Despesas'],['cartoes','Cartões'],['faturas','Faturas'],['fixas','Contas fixas'],['plano','Planejamento'],['rel','Relatórios']],
+  TABS: [['geral','Visão geral'],['saldoDisp','Saldo disponível'],['despesas','Despesas'],['cartoes','Cartões'],['faturas','Faturas'],['fixas','Contas fixas'],['plano','Planejamento'],['rel','Relatórios']],
   R: x => Math.round(x * 100) / 100,
   sum(a, f) { return this.R(a.reduce((s, x) => s + f(x), 0)); },
   tx() { return Store.list('transactions'); },
@@ -682,6 +928,7 @@ const Fin = {
   saldo() {
     const T = this.tx();
     return this.R((+Store.get('settings', {}).saldoInicial || 0)
+      + this.sum(Store.list('balAdj'), a => a.amount)
       + this.sum(T.filter(t => t.type === 'receita' && t.status === 'recebido' && t.cat !== 'Transferências'), t => t.amount)
       - this.sum(T.filter(t => t.type === 'despesa' && t.method !== this.CARD && t.status === 'pago'), t => t.amount)
       - this.sum(Store.list('payments'), p => p.amount));
@@ -698,9 +945,11 @@ const Fin = {
     while (this.ymOf(d) <= ym && n++ < 400) { if (this.ymOf(d) === ym) out.push(d); if (b.freq === 'única') break; d = this.stepBill(b, d); }
     return out;
   },
+  paidToday(id) { return Store.list('transactions').find(t => t.billId === id && t.prevDue && t.date === Store.today()); },
+  unpayBill(id) { const t = this.paidToday(id), b = this.bills().find(x => x.id === id); if (!t || !b) return; this.rm('transactions', t.id); this.put('bills', b.freq === 'única' ? { status: 'pendente' } : { due: t.prevDue }, id); },
   payBill(id) {
     const b = this.bills().find(x => x.id === id); if (!b) return;
-    this.put('transactions', { type: 'despesa', desc: b.name, amount: b.amount, date: Store.today(), cat: b.cat, method: b.method, account: '', status: 'pago', billId: id, notes: 'Vencimento ' + dm(b.due) });
+    this.put('transactions', { type: 'despesa', desc: b.name, amount: b.amount, date: Store.today(), cat: b.cat, method: b.method, account: '', status: 'pago', billId: id, prevDue: b.due, notes: 'Vencimento ' + dm(b.due) });
     this.put('bills', b.freq === 'única' ? { status: 'pago' } : { due: this.stepBill(b, b.due) }, id);
   },
   upcoming(days) {
@@ -738,9 +987,9 @@ const Fin = {
     const S = this.S, q = S.q.toLowerCase(), isR = type === 'receita';
     const a = this.tx().filter(t => t.type === type && (S.per !== 'mes' || this.ymOf(t.date) === S.ym) && (!q || (t.desc + ' ' + (t.notes || '')).toLowerCase().includes(q)) && (!S.cat || t.cat === S.cat) && (!S.st || t.status === S.st))
       .sort((x, y) => y.date.localeCompare(x.date));
-    return `<div class="toolbar"><button class="btn" data-f="new:${type}">+ ${isR ? 'Nova receita' : 'Nova despesa'}</button></div>
-    <div class="filters"><label class="f sr">Pesquisar<input type="search" placeholder="Pesquisar" data-f-flt="q" value="${esc(S.q)}"></label>${this.sel('cat', 'Categoria', isR ? this.INC : this.EXP)}${this.sel('st', 'Status', isR ? ['recebido', 'previsto'] : ['pago', 'pendente'])}${this.sel('per', 'Período', [['mes', 'Mês selecionado'], ['tudo', 'Todos os meses']])}</div>
-    ${card(`${a.length} lançamento(s) · ${brl(this.sum(a, t => t.amount))}`, a.length ? `<ul class="list">${a.map(t => this.txRow(t)).join('')}</ul>` : empty('Nenhum lançamento neste filtro.'))}`;
+    return `<div class="toolbar"><button class="btn" data-f="new:${type}">+ ${isR ? 'Nova entrada' : 'Nova despesa'}</button></div>
+    <div class="filters"><label class="f sr"><input type="search" placeholder="Pesquisar" aria-label="Pesquisar" data-f-flt="q" value="${esc(S.q)}"></label>${this.sel('cat', 'Categoria', isR ? this.INC : this.EXP)}${this.sel('st', 'Status', isR ? ['recebido', 'previsto'] : ['pago', 'pendente'])}${this.sel('per', 'Período', [['mes', 'Mês selecionado'], ['tudo', 'Todos os meses']])}</div>
+    ${card(`${brl(this.sum(a, t => t.amount))}`, a.length ? `<ul class="list">${a.map(t => this.txRow(t)).join('')}</ul>` : empty('Nenhum lançamento neste filtro.'))}`;
   },
 
   /* Abas */
@@ -750,27 +999,56 @@ const Fin = {
     <div class="toolbar"><span class="mpick"><button data-f="m:-1" aria-label="Mês anterior">‹</button><input type="month" data-f-ym value="${S.ym}" aria-label="Mês de referência"><button data-f="m:1" aria-label="Próximo mês">›</button></span></div>
     <div class="chips">${this.TABS.map(([k, l]) => `<button data-f="tab:${k}" class="${S.tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>${this[S.tab]()}`;
   },
+  EMO: { 'Alimentação': '🍽️', Mercado: '🛒', Beleza: '💄', 'Saúde': '🩺', Transporte: '🚌', Estudos: '📚', Compras: '🛍️', Lazer: '🎉', Casa: '🏠', 'Assinaturas': '🔁', Viagens: '✈️', Outros: '📦' },
+  chartFlex(months) {
+    const data = months.map(m => { const s = this.summary(m); return [m, s.rec, s.des]; }), mx = Math.max(1, ...data.flatMap(d => [d[1], d[2]]));
+    return `<div class="ffill"><div class="fbars" role="img" aria-label="Receitas e despesas por mês">${data.map(d => `<div class="fb"><div class="fbc"><i class="r" style="height:${d[1] / mx * 100}%" title="Receitas ${brl(d[1])}"></i><i class="d" style="height:${d[2] / mx * 100}%" title="Despesas ${brl(d[2])}"></i></div><span>${this.mname(d[0]).slice(0, 3)}</span></div>`).join('')}</div><p class="legend"><i style="background:#CDE3E8"></i>Receitas <i style="background:#6B0B0C"></i>Despesas</p></div>`;
+  },
+  catEmoji(by) {
+    const e = Object.entries(by).sort((a, b) => b[1] - a[1]); if (!e.length) return empty('Sem despesas neste mês.');
+    const mx = e[0][1], all = this.S.catAll, shown = all ? e : e.slice(0, 4);
+    return `<div class="ffill"><ul class="list">${shown.map(([c, v]) => `<li><span class="cn">${this.EMO[c] || '🏷️'} ${esc(c)}</span><div class="bar"><i style="width:${v / mx * 100}%"></i></div><span class="meta">${brl(v)}</span></li>`).join('')}</ul>${e.length > 4 ? `<button class="btn sm ghost" data-f="catmore" style="align-self:flex-start;margin-top:12px">${all ? 'Mostrar menos' : `Ver mais ${e.length - 4} categoria(s)`}</button>` : ''}</div>`;
+  },
   geral() {
     const ym = this.S.ym, s = this.summary(ym), k = (v, l) => `<div><b>${brl(v)}</b><span>${l}</span></div>`;
     const inv = f => this.sum(this.cards().flatMap(c => this.invoices(c.id).filter(f)), v => v.rest);
     const up = this.upcoming(30);
     const months = Array.from({ length: 6 }, (_, i) => this.addM(ym, i - 5));
-    return `<div class="grid">
-    ${card('Resumo de ' + this.mname(ym), `<div class="money">${k(this.saldo(), 'Saldo disponível')}${k(s.rec, 'Receitas')}${k(s.des, 'Despesas')}</div><div class="money" style="margin-top:8px">${k(s.saved, 'Economia do mês')}${k(inv(v => v.ym <= ym), 'Faturas em aberto')}${k(inv(v => v.ym > ym), 'Parcelas futuras')}</div>${s.prevRec ? `<p class="empty">Receitas previstas neste mês: ${brl(s.prevRec)}</p>` : ''}`)}
-    ${card('Receitas x despesas', this.chart(months))}
-    ${card('Despesas por categoria', this.catBars(s.byCat))}
-    ${card('Comparação com o mês anterior', this.cmp(ym))}
-    ${card('Próximos vencimentos (30 dias)', up.length ? ul(up.map(b => `<li><span>${esc(b.desc)}</span><span class="meta">${b.late ? 'atrasada · ' : ''}${brl(b.amount)} · ${dm(b.due)}</span></li>`)) : empty('Nada a vencer nos próximos 30 dias.'))}
+    const venc = up.length ? `<div class="venc">${up.map(b => `<div class="vi ${b.late ? 'late' : ''}"><span class="vd">${b.late ? 'atrasada · ' : ''}${dm(b.due)}</span><b>${esc(b.desc)}</b><span class="meta">${brl(b.amount)}</span></div>`).join('')}</div>` : empty('Nada a vencer nos próximos 30 dias.');
+    return `<div class="fin-g">
+    ${card('Resumo de ' + this.mname(ym), `<div class="money six">${k(this.saldo(), 'Saldo disponível')}${k(s.rec, 'Receitas')}${k(s.des, 'Despesas')}${k(s.saved, 'Economia do mês')}${k(inv(v => v.ym <= ym), 'Faturas em aberto')}${k(inv(v => v.ym > ym), 'Parcelas futuras')}</div>${s.prevRec ? `<p class="empty" style="margin-top:10px">Receitas previstas neste mês: ${brl(s.prevRec)}</p>` : ''}`)}
+    <div class="fin-pair">${card('Receitas x despesas', this.chartFlex(months))}${card('Despesas por categoria', this.catEmoji(s.byCat))}</div>
+    ${card('Próximos vencimentos (30 dias)', venc)}
     </div>`;
   },
-  receitas() { return this.txList('receita'); },
+  saldoDisp() {
+    const T = this.tx(), st = Store.get('settings', {}), adjs = Store.list('balAdj').slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    const ent = this.sum(T.filter(t => t.type === 'receita' && t.status === 'recebido' && t.cat !== 'Transferências'), t => t.amount);
+    const sai = this.R(this.sum(T.filter(t => t.type === 'despesa' && t.method !== this.CARD && t.status === 'pago'), t => t.amount) + this.sum(Store.list('payments'), p => p.amount));
+    const k = (v, l) => `<div><b>${brl(v)}</b><span>${l}</span></div>`;
+    const top = card('Saldo disponível', `<div class="saldo-big"><span class="big">${brl(this.saldo())}</span></div>
+      <div class="money two" style="margin-top:14px">${k(ent, 'Entradas')}${k(sai, 'Saídas')}</div>
+      <div class="acts" style="margin-left:0;margin-top:14px"><button class="btn" data-f="setsaldo">Informar saldo atual</button><button class="btn ghost" data-f="new:receita">Registrar entrada</button></div>`, 'c-blue', 'wallet');
+    const aja = card('Ajustes de saldo', adjs.length ? `<ul class="list">${adjs.map(a => `<li><div class="grow"><b>${esc(a.desc)}</b><small>${dm(a.date)}/${(a.date || '').slice(0, 4)}</small></div><span class="meta">${a.amount >= 0 ? '+' : '−'}${brl(Math.abs(a.amount))}</span>${this.acts('ajuste', a.id)}</li>`).join('')}</ul>` : empty('Nenhum ajuste.'), '', 'loop', `<button class="btn sm ghost" data-f="new:ajuste" style="margin-left:auto">+ Ajuste manual</button>`);
+    return `<div class="fin-g">${top}<div>${this.txList('receita')}</div>${aja}</div>`;
+  },
   despesas() { return this.txList('despesa'); },
+  ART: { nubank: '#820AD1', picpay: '#21A957', 'c&a': '#16307A', riachuelo: '#C8202F' },
+  art(c) {
+    const n = String(c.name || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s]/g, ''), key = Object.keys(this.ART).find(k => n.includes(k)), col = key ? this.ART[key] : (c.color || '#6B0B0C'), id = 'ca' + String(c.id).replace(/\W/g, '');
+    return `<div class="cardart"><svg viewBox="0 0 320 190" role="img" aria-label="Ilustração do cartão ${esc(c.name)}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs>
+      <rect width="320" height="190" rx="18" fill="${esc(col)}"/><circle cx="270" cy="30" r="90" fill="#fff" opacity=".10"/><circle cx="310" cy="150" r="70" fill="#fff" opacity=".07"/><rect width="320" height="190" rx="18" fill="url(#${id})"/>
+      <rect x="26" y="62" width="40" height="30" rx="6" fill="#fff" opacity=".85"/><path d="M26 77h40M46 62v30" stroke="${esc(col)}" stroke-width="1.5" opacity=".55"/>
+      <path d="M92 66q10 11 0 22M100 62q15 15 0 30M108 58q20 19 0 38" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+      <text x="26" y="128" fill="#fff" font-size="17" letter-spacing="3" opacity=".9" font-family="Plus Jakarta Sans,system-ui,sans-serif">••••  ••••  ••••  ••••</text>
+      <text x="26" y="166" fill="#fff" font-size="22" font-weight="700" font-family="Plus Jakarta Sans,system-ui,sans-serif">${esc(c.name)}</text></svg></div>`;
+  },
   cartoes() {
     const body = this.cards().map(c => {
       const used = this.used(c.id), lim = +c.limit || 0, cur = this.curInv(c), pct = lim ? Math.round(used / lim * 100) : 0;
-      return `<section class="card" style="border-top:5px solid ${esc(c.color)}"><h2>${esc(c.name)}</h2><p class="empty">${esc(c.inst)} · fecha dia ${c.closing || '—'} · vence dia ${c.due || '—'}</p>
+      return `<section class="card" style="border-top:5px solid ${esc(c.color)}">${this.art(c)}<h2>${esc(c.name)}</h2>${c.closing || c.due ? `<p class="empty">${c.closing ? 'Fecha dia ' + c.closing : ''}${c.closing && c.due ? ' · ' : ''}${c.due ? 'Vence dia ' + c.due : ''}</p>` : ''}
       <div class="money"><div><b>${brl(used)}</b><span>Utilizado</span></div><div><b>${lim ? brl(lim - used) : '—'}</b><span>Disponível</span></div><div><b>${lim ? brl(lim) : '—'}</b><span>Limite</span></div></div>
-      ${lim ? `<div class="bar big"><i style="width:${Math.min(100, pct)}%;background:${esc(c.color)}"></i></div><p class="empty">${pct}% do limite utilizado</p>` : '<p class="empty">Limite não informado. Use Editar para preencher.</p>'}
+      ${lim ? `<div class="bar big"><i style="width:${Math.min(100, pct)}%;background:${esc(c.color)}"></i></div><p class="empty">${pct}% usado</p>` : ''}
       <p>Fatura atual (${this.mname(cur.ym)}): <b>${brl(cur.total)}</b> · ${cur.status}</p>
       <div class="acts" style="margin-left:0"><button class="btn ghost sm" data-f="cardinv:${c.id}">Ver faturas</button>${this.acts('cartao', c.id)}</div></section>`;
     }).join('');
@@ -780,7 +1058,7 @@ const Fin = {
     const v = this.invoice(c.id, ym);
     return `<details class="inv" ${ym === this.S.ym ? 'open' : ''}><summary><b>${this.mname(ym)}</b> <span class="tag">${v.status}</span><span class="meta">${brl(v.total)}</span></summary>
     <p class="empty">Fechamento: ${v.close ? dm(v.close) : '—'} · Vencimento: ${v.due ? dm(v.due) : '—'} · Pago ${brl(v.paid)} · Restante ${brl(v.rest)}</p>
-    <ul class="list">${v.items.map(p => `<li><span>${esc(p.t.desc)}${p.n > 1 ? ` (${p.i}/${p.n})` : ''}</span><span class="meta">${dm(p.t.date)} · ${brl(p.amount)}</span></li>`).join('')}${v.pays.map(p => `<li><span>Pagamento da fatura</span><span class="meta">${dm(p.date)} · ${brl(p.amount)}</span><button class="btn ghost sm" data-f="delpay:${p.id}">Excluir</button></li>`).join('')}</ul>
+    <ul class="list">${v.items.map(p => `<li><span>${esc(p.t.desc)}${p.n > 1 ? ` (${p.i}/${p.n})` : ''}</span><span class="meta">${dm(p.t.date)} · ${brl(p.amount)}</span></li>`).join('')}${v.pays.map(p => `<li><span>Pagamento da fatura</span><span class="meta">${dm(p.date)} · ${brl(p.amount)}</span><button class="btn sm ghost" data-mini="payments:${p.id}">Editar</button><button class="btn ghost sm" data-f="delpay:${p.id}">Excluir</button></li>`).join('')}</ul>
     <button class="btn sm" data-f="pay:${c.id}:${ym}">Registrar pagamento</button></details>`;
   },
   faturas() {
@@ -792,7 +1070,7 @@ const Fin = {
   },
   fixas() {
     const T = Store.today(), a = this.bills().sort((x, y) => x.due.localeCompare(y.due));
-    return `<div class="toolbar"><button class="btn" data-f="new:conta">+ Nova conta fixa</button></div>${card('Contas fixas e recorrentes', a.length ? `<ul class="list">${a.map(b => { const done = b.status === 'pago', late = !done && b.due < T; return `<li><div class="grow"><b>${esc(b.name)}</b><small>${esc(b.cat)} · ${b.freq} · ${esc(b.method)} · ${done ? 'pago' : late ? 'atrasada' : 'pendente'}${done ? '' : ' · vence ' + dm(b.due)}</small></div><span class="meta">${brl(b.amount)}</span>${done ? '' : `<button class="btn sm" data-f="paybill:${b.id}">Marcar como paga</button>`}${this.acts('conta', b.id)}</li>`; }).join('')}</ul>` : empty('Nenhuma conta fixa cadastrada.'))}`;
+    return `<div class="toolbar"><button class="btn" data-f="new:conta">+ Nova conta fixa</button></div>${card('Contas fixas e recorrentes', a.length ? `<ul class="list">${a.map(b => { const done = b.status === 'pago', late = !done && b.due < T; return `<li><div class="grow"><b>${esc(b.name)}</b><small>${esc(b.cat)} · ${b.freq} · ${esc(b.method)} · ${done ? 'pago' : late ? 'atrasada' : 'pendente'}${done ? '' : ' · vence ' + dm(b.due)}</small></div><span class="meta">${brl(b.amount)}</span>${Fin.paidToday(b.id) ? `<button class="btn sm ghost" data-f="unpaybill:${b.id}">Desfazer</button>` : done ? '' : `<button class="btn sm" data-f="paybill:${b.id}">Marcar como paga</button>`}${this.acts('conta', b.id)}</li>`; }).join('')}</ul>` : empty('Nenhuma conta fixa cadastrada.'))}`;
   },
   plano() {
     const ym = this.S.ym, bud = Store.get('budgets', {}), by = this.summary(ym).byCat;
@@ -835,19 +1113,31 @@ const Fin = {
   form(kind, id) {
     const today = Store.today(), cs = [['', '— nenhum —'], ...this.cards().map(c => [c.id, c.name])];
     const def = { receita: { status: 'recebido', date: today, recur: 'não se repete', cat: 'Salário' }, despesa: { status: 'pago', date: today, method: 'Pix', inst: 1, cat: 'Alimentação' },
-      cartao: { color: '#6B0B0C' }, conta: { freq: 'mensal', method: 'Pix', cat: 'Casa', due: today } };
-    const col = { receita: 'transactions', despesa: 'transactions', cartao: 'cards', conta: 'bills' }[kind];
-    const v = id ? Store.list(col).find(x => x.id === id) : def[kind], pos = x => { x = parseFloat(x); return x > 0 ? x : 0; };
+      cartao: { color: '#6B0B0C' }, ajuste: { date: today, tipo: 'Somar ao saldo' }, conta: { freq: 'mensal', method: 'Pix', cat: 'Casa', due: today } };
+    const col = { receita: 'transactions', despesa: 'transactions', cartao: 'cards', conta: 'bills', ajuste: 'balAdj' }[kind];
+    let v = id ? Store.list(col).find(x => x.id === id) : def[kind];
+    if (kind === 'ajuste' && id && v) v = { ...v, tipo: v.amount < 0 ? 'Subtrair do saldo' : 'Somar ao saldo', amount: Math.abs(v.amount) };
+    const pos = x => { x = parseFloat(x); return x > 0 ? x : 0; };
     const day = x => { x = parseInt(x) || 0; return x >= 1 && x <= 31 ? x : 0; };
-    if (kind === 'receita') this.dlg(id ? 'Editar receita' : 'Nova receita', [['desc', 'Nome ou descrição', 'text', 0, 1], ['amount', 'Valor (R$)', 'number', 0, 1], ['date', 'Data de recebimento', 'date', 0, 1], ['cat', 'Categoria', 'select', this.INC], ['account', 'Conta ou forma de recebimento', 'text'], ['status', 'Status', 'select', ['recebido', 'previsto']], ['recur', 'Recorrência (apenas informativa)', 'select', ['não se repete', 'semanal', 'mensal', 'anual']], ['notes', 'Observações', 'area']], v,
+    if (kind === 'receita') this.dlg(id ? 'Editar entrada' : 'Nova entrada', [['desc', 'Nome ou descrição', 'text', 0, 1], ['amount', 'Valor (R$)', 'number', 0, 1], ['date', 'Data de recebimento', 'date', 0, 1], ['cat', 'Categoria', 'select', this.INC], ['account', 'Conta ou forma de recebimento', 'text'], ['status', 'Status', 'select', ['recebido', 'previsto']], ['recur', 'Recorrência (apenas informativa)', 'select', ['não se repete', 'semanal', 'mensal', 'anual']], ['notes', 'Observações', 'area']], v,
       d => { d.amount = pos(d.amount); if (!d.amount) return 'Informe um valor maior que zero.'; this.put('transactions', { ...d, type: 'receita', method: 'Conta' }, id); });
     if (kind === 'despesa') this.dlg(id ? 'Editar despesa' : 'Nova despesa', [['desc', 'Nome ou descrição', 'text', 0, 1], ['amount', 'Valor total (R$)', 'number', 0, 1], ['date', 'Data da compra', 'date', 0, 1], ['cat', 'Categoria', 'select', this.EXP], ['method', 'Forma de pagamento', 'select', this.PAY], ['cardId', 'Cartão (se for cartão de crédito)', 'select', cs], ['inst', 'Número de parcelas (1 = à vista)', 'number'], ['firstInv', 'Primeira fatura (opcional; senão, pelo fechamento)', 'month'], ['account', 'Conta utilizada (se não for cartão)', 'text'], ['status', 'Status (no cartão, o pagamento é feito na fatura)', 'select', ['pago', 'pendente']], ['notes', 'Observações', 'area']], v,
       d => { d.amount = pos(d.amount); if (!d.amount) return 'Informe um valor maior que zero.'; const isC = d.method === this.CARD; if (isC && !d.cardId) return 'Escolha o cartão utilizado.';
         d.inst = isC ? Math.max(1, parseInt(d.inst) || 1) : 1; if (!isC) { d.cardId = ''; d.firstInv = ''; } this.put('transactions', { ...d, type: 'despesa' }, id); });
+    if (kind === 'ajuste') this.dlg(id ? 'Editar ajuste de saldo' : 'Ajuste manual de saldo', [['desc', 'Motivo do ajuste', 'text', 0, 1], ['tipo', 'Tipo', 'select', ['Somar ao saldo', 'Subtrair do saldo']], ['amount', 'Valor (R$)', 'number', 0, 1], ['date', 'Data', 'date', 0, 1]], v,
+      d => { const a = pos(d.amount); if (!a) return 'Informe um valor maior que zero.'; const desc = (d.desc || '').trim(); if (!desc) return 'Informe o motivo do ajuste.'; this.put('balAdj', { desc, amount: this.R(d.tipo === 'Subtrair do saldo' ? -a : a), date: d.date }, id); });
     if (kind === 'cartao') this.dlg(id ? 'Editar cartão' : 'Novo cartão', [['name', 'Nome', 'text', 0, 1], ['inst', 'Instituição', 'text'], ['limit', 'Limite total (R$)', 'number'], ['closing', 'Dia de fechamento (1 a 31)', 'number'], ['due', 'Dia de vencimento (1 a 31)', 'number'], ['color', 'Cor de identificação', 'color']], v,
       d => { this.put('cards', { name: d.name.trim(), inst: d.inst, limit: pos(d.limit), closing: day(d.closing), due: day(d.due), color: d.color }, id); });
     if (kind === 'conta') this.dlg(id ? 'Editar conta fixa' : 'Nova conta fixa', [['name', 'Nome da conta', 'text', 0, 1], ['amount', 'Valor (R$)', 'number', 0, 1], ['cat', 'Categoria', 'select', this.EXP], ['due', 'Próximo vencimento', 'date', 0, 1], ['freq', 'Frequência', 'select', ['mensal', 'semanal', 'anual', 'personalizada', 'única']], ['every', 'Se personalizada: a cada quantos dias?', 'number'], ['method', 'Forma de pagamento', 'select', this.PAY]], v,
       d => { d.amount = pos(d.amount); if (!d.amount) return 'Informe um valor maior que zero.'; this.put('bills', { ...d, every: parseInt(d.every) || 1, day: +d.due.slice(8), status: 'pendente' }, id); });
+  },
+  setSaldo() {
+    const cur = this.saldo();
+    this.dlg('Informar saldo atual', [['amount', 'Quanto você tem disponível agora (R$)', 'number', 0, 1]], { amount: cur > 0 ? cur : '' }, d => {
+      const v = parseFloat(d.amount); if (isNaN(v) || v < 0) return 'Informe um valor igual ou maior que zero.';
+      const diff = this.R(v - this.saldo()); if (Math.abs(diff) < 0.005) return;
+      this.put('balAdj', { desc: 'Saldo informado manualmente', amount: diff, date: Store.today(), notes: 'Saldo anterior ' + brl(cur) });
+    });
   },
   pay(cid, ym) {
     const v = this.invoice(cid, ym);
@@ -864,7 +1154,7 @@ const Fin = {
       if (n) return this.ask(`Este cartão tem ${n} compra(s) registrada(s). Exclua ou mude essas compras antes de excluir o cartão.`, () => {});
       return this.ask('Excluir este cartão e seus pagamentos de fatura?', () => { this.rm('cards', id); Store.set('payments', Store.list('payments').filter(p => p.cardId !== id)); });
     }
-    this.ask('Este registro será removido de todas as páginas e dos cálculos.', () => this.rm({ receita: 'transactions', despesa: 'transactions', conta: 'bills' }[kind], id));
+    this.ask('Este registro será removido de todas as páginas e dos cálculos.', () => this.rm({ receita: 'transactions', despesa: 'transactions', conta: 'bills', ajuste: 'balAdj' }[kind], id));
   }
 };
 
@@ -877,9 +1167,12 @@ document.addEventListener('click', e => {
   else if (a === 'edit') Fin.form(x, y);
   else if (a === 'del') Fin.del(x, y);
   else if (a === 'pay') Fin.pay(x, y);
+  else if (a === 'unpaybill') { Fin.unpayBill(x); render(); }
   else if (a === 'paybill') { Fin.payBill(x); render(); }
   else if (a === 'delpay') Fin.ask('Excluir este pagamento? A fatura voltará a ficar com saldo em aberto.', () => Fin.rm('payments', x));
   else if (a === 'cardinv') { S.tab = 'faturas'; S.card = x; render(); }
+  else if (a === 'setsaldo') Fin.setSaldo();
+  else if (a === 'catmore') { S.catAll = !S.catAll; render_keep(); }
 });
 document.addEventListener('change', e => {
   const t = e.target, d = t.dataset;
@@ -1383,7 +1676,7 @@ const Study = {
     const W = Work, T = Store.today();
     return `<input type="file" id="sfile" hidden accept=".pdf,.doc,.docx">` + this.head('atividades', 'Nova atividade') + chipsSituacao(this.L('sacts'), this.S.sit.atividades, 'data-sit="atividades" data-v', x => x.status === 'Concluída') + W.list(porSituacao(this.L('sacts'), this.S.sit.atividades, x => x.status === 'Concluída').sort((a, b) => (a.status === 'Concluída') - (b.status === 'Concluída') || (a.prazo || '9').localeCompare(b.prazo || '9')).map(a => W.li(esc(a.nome) + ' ' + W.tag(a.status) + ' ' + W.tag(a.prio || 'média', 'p-' + (a.prio || 'média')) + (a.prazo && a.prazo < T && a.status !== 'Concluída' ? ' ' + W.tag('Atrasado', 'p-urgente') : ''),
       esc(a.tipo + ' · ' + this.dn(a.disc)) + (a.prazo ? ' · entrega ' + dm(a.prazo) : '') + (a.refs ? ' · ref.: ' + esc(a.refs.slice(0, 60)) : '') + this.fnote(a), '',
-      (a.status !== 'Concluída' ? Study.bt('set:' + a.id + ':Concluída', 'Concluir') : '') + this.fbtns('sacts', a) + Study.bt('edit:atividades:' + a.id, 'Editar') + Study.bt('del:atividades:' + a.id, 'Excluir'))), this.S.sit.atividades !== 'todos' ? 'Nenhum trabalho nesta lista.' : 'Nenhuma atividade cadastrada. Atividades com prazo aparecem nas Tarefas e no calendário.');
+      Study.bt('set:' + a.id + (a.status === 'Concluída' ? ':Em andamento' : ':Concluída'), a.status === 'Concluída' ? 'Desfazer' : 'Concluir') + this.fbtns('sacts', a) + Study.bt('edit:atividades:' + a.id, 'Editar') + Study.bt('del:atividades:' + a.id, 'Excluir'))), this.S.sit.atividades !== 'todos' ? 'Nenhum trabalho nesta lista.' : 'Nenhuma atividade cadastrada. Atividades com prazo aparecem nas Tarefas e no calendário.');
   },
   provasView() {
     const W = Work, ds = this.L('sdisc').filter(d => d.status !== 'Arquivada');
@@ -1650,7 +1943,7 @@ const Ideas = {
     const W = Work, buy = !['Comprado', 'Desistido'].includes(p.status), url = /^https?:\/\//i.test(p.link || '') ? p.link : '';
     return `<article class="card prod"><button class="favb ${p.fav ? 'on' : ''}" data-i="fav:ishop:${p.id}" aria-label="${p.fav ? 'Remover dos favoritos' : 'Favoritar'}">★</button><button class="imgb sq" data-i="${p.img ? 'lb:ishop:' + p.id + ':0' : 'img:ishop:' + p.id}" aria-label="${p.img ? 'Ampliar foto' : 'Adicionar foto'}">${p.img ? this.img(p.img, p.nome) : '<div class="ph sq"><span class="meta">Adicionar foto</span></div>'}</button>
     <div class="rb"><b>${esc(p.nome)}</b><div class="price">${p.preco ? brl(p.preco) : 'Sem preço'}</div><div>${W.tag(p.status)} ${W.tag(p.prio || 'média', 'p-' + (p.prio || 'média'))} ${W.tag(p.cat)}</div>${p.loja ? `<small>${esc(p.loja)}</small>` : ''}${p.desc ? `<small>${esc(p.desc.slice(0, 90))}</small>` : ''}${p.obs ? `<small>Obs.: ${esc(p.obs.slice(0, 80))}</small>` : ''}
-    <div class="acts" style="margin:6px 0 0">${url ? `<a class="btn sm" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Ir à loja</a>` : ''}${buy ? this.bt('pst:' + p.id + ':Comprado', 'Marcar comprado') : ''}${p.status === 'Comprado' ? (p.finId ? W.tag('No Financeiro') : this.bt('askfin:' + p.id, 'Cadastrar no Financeiro')) : ''}${this.bt('img:ishop:' + p.id, p.img ? 'Trocar foto' : 'Foto')}${this.bt('edit:compras:' + p.id, 'Editar')}${this.bt('del:ishop:' + p.id, 'Excluir')}</div></div></article>`;
+    <div class="acts" style="margin:6px 0 0">${url ? `<a class="btn sm" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Ir à loja</a>` : ''}${buy ? this.bt('pst:' + p.id + ':Comprado', 'Marcar comprado') : p.status === 'Comprado' ? this.bt('pst:' + p.id + ':Quero comprar', 'Desfazer') : ''}${p.status === 'Comprado' ? (p.finId ? W.tag('No Financeiro') : this.bt('askfin:' + p.id, 'Cadastrar no Financeiro')) : ''}${this.bt('img:ishop:' + p.id, p.img ? 'Trocar foto' : 'Foto')}${this.bt('edit:compras:' + p.id, 'Editar')}${this.bt('del:ishop:' + p.id, 'Excluir')}</div></div></article>`;
   },
   shopList() { const a = this.shopFilter(); return a.length ? `<div class="shopgrid">${a.map(p => this.shopCard(p)).join('')}</div>` : empty('Nenhum produto encontrado com esses filtros.'); },
   comprasView() {
@@ -1828,7 +2121,7 @@ const Agenda = {
   },
   showTask(id) {
     const t = Tasks.all().find(x => x.id === id); if (!t) return; const done = t.status === 'concluída';
-    this.dlg(`<div style="border-left:6px dashed var(--bean);padding-left:14px"><h2>${esc(t.title)}</h2><p class="meta" style="margin:0 0 8px">Tarefa — vem da seção Tarefas</p><ul class="list">${this.row('Vencimento', dm(t.due) + '/' + t.due.slice(0, 4) + (t.time ? ' · ' + t.time : ''))}${this.row('Prioridade', t.priority)}${this.row('Status', t.status)}${this.row('Observações', t.desc)}</ul>
+    this.dlg(`<div style="border-left:6px dashed var(--bean);padding-left:14px"><h2>${esc(t.title)}</h2><p class="meta" style="margin:0 0 8px">Tarefa</p><ul class="list">${this.row('Vencimento', dm(t.due) + '/' + t.due.slice(0, 4) + (t.time ? ' · ' + t.time : ''))}${this.row('Prioridade', t.priority)}${this.row('Status', t.status)}${this.row('Observações', t.desc)}</ul>
       <div class="row" style="flex-wrap:wrap">${done ? '' : `<button class="btn sm" data-ag="tdone:${id}">Concluir</button>`}<button class="btn sm ghost" data-ag="tedit:${id}">Editar tarefa</button><button class="btn sm ghost" data-ag="close">Fechar</button></div></div>`);
   },
   /* ---------- telas ---------- */
@@ -1883,11 +2176,11 @@ const Agenda = {
     return `<header class="page-head"><i class="ci lg">${ico(p[2])}</i><h1>${p[1]}</h1><p>${p[3]}</p></header>
     <div class="toolbar"><span>${nav} <b id="agt" style="margin-left:8px">${this.title()}</b></span><span><span class="seg">${V.map(v => `<button class="${S.view === v[0] ? 'on' : ''}" data-ag="view:${v[0]}">${v[1]}</button>`).join('')}</span> <button class="btn" data-ag="new">+ Novo compromisso</button></span></div>
     <div class="filters"><label class="f sr"><input type="search" id="aq" placeholder="Pesquisar compromissos e tarefas" value="${esc(S.q)}"></label><select id="acat"><option value="">Todas as categorias</option>${this.CAT.map(c => `<option ${S.cat === c ? 'selected' : ''}>${c}</option>`).join('')}</select><select id="atipo">${[['tudo', 'Compromissos e tarefas'], ['comp', 'Só compromissos'], ['tar', 'Só tarefas']].map(x => `<option value="${x[0]}" ${S.tipo === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></div>
-    <p class="meta" style="margin:-6px 0 14px"><span class="ag-key"><i></i> Compromisso</span> <span class="ag-key"><i class="tk"></i> Tarefa (vem da seção Tarefas)</span>${S.cat ? ' · filtro de categoria oculta as tarefas' : ''}</p>
+    <p class="meta" style="margin:-6px 0 14px"><span class="ag-key"><i></i> Compromisso</span> <span class="ag-key"><i class="tk"></i> Tarefa</span>${S.cat ? ' · filtro de categoria oculta as tarefas' : ''}</p>
     <div class="dash"><div id="agv">${this.viewHtml()}</div><aside class="stack">
     ${W.box('Próximos compromissos', up.length ? ul(up.map(o => this.row2(o))) : empty('Nenhum compromisso futuro.'), '', 'cal')}
-    ${W.box('Lembretes', `<p style="margin:0 0 10px;font-size:14px">Avisos na tela e, se você permitir, notificações do navegador — <b>enquanto o planner estiver aberto</b>.</p><p class="meta" style="margin:0 0 10px">Notificações do navegador: <b>${perm === 'granted' ? 'ativadas' : perm === 'denied' ? 'bloqueadas' : perm === 'default' ? 'ainda não permitidas' : 'indisponíveis aqui'}</b></p>${perm === 'default' ? '<button class="btn sm" data-ag="perm">Permitir notificações</button>' : ''}<p class="meta" style="margin:10px 0 0">Com o site fechado não é possível avisar: isso exige push (service worker + servidor) ou o Google Agenda conectado.</p>`, 'c-yel', 'bulb')}
-    ${W.box('Google Agenda', `<p style="margin:0 0 8px;font-size:14px"><b>Não conectado.</b> A estrutura está pronta; falta a autenticação.</p><ul class="meta" style="margin:0;padding-left:18px"><li>Importar eventos do Google</li><li>Enviar compromissos do planner</li><li>Editar e excluir de forma sincronizada</li><li>Evitar duplicados (por id e por vínculo)</li></ul><p class="meta" style="margin:10px 0 0">Falta: projeto no Google Cloud com a API do Calendar, tela de consentimento OAuth, e o planner publicado num endereço https próprio.</p>`, 'c-blue', 'cal')}
+    ${W.box('Lembretes', `<p class="meta" style="margin:0 0 10px">Notificações do navegador: <b>${perm === 'granted' ? 'ativadas' : perm === 'denied' ? 'bloqueadas' : perm === 'default' ? 'ainda não permitidas' : 'indisponíveis aqui'}</b></p>${perm === 'default' ? '<button class="btn sm" data-ag="perm">Permitir notificações</button>' : ''}`, 'c-yel', 'bulb')}
+    ${W.box('Google Agenda', `<p style="margin:0;font-size:14px"><b>Não conectado.</b></p>`, 'c-blue', 'cal')}
     </aside></div>`;
   },
   /* ---------- ações ---------- */
@@ -1966,38 +2259,26 @@ window.addEventListener('load', () => { Agenda.tick(); setInterval(() => Agenda.
 
 </script>
 <script>
-/* SAÚDE E ROTINA — coleções: htreinos, hrotina, hconsultas, hexames, hmeds, hbem. */
+/* SAÚDE — coleções: hconsultas, hexames, hmeds. */
 const Health = {
-  S: { tab: 'treinos', sit: { consultas: 'todos', exames: 'todos', meds: 'todos' } },
-  TABS: [['treinos', 'Treinos'], ['rotina', 'Rotina'], ['consultas', 'Consultas'], ['exames', 'Exames'], ['meds', 'Medicamentos'], ['bem', 'Bem-estar']],
+  S: { tab: 'consultas', sit: { consultas: 'todos', exames: 'todos', meds: 'todos' } },
+  TABS: [['consultas', 'Consultas'], ['exames', 'Exames'], ['meds', 'Medicamentos']],
   DIAS: ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'],
-  COL: { treinos: 'htreinos', rotina: 'hrotina', consultas: 'hconsultas', exames: 'hexames', meds: 'hmeds', bem: 'hbem' },
+  COL: { consultas: 'hconsultas', exames: 'hexames', meds: 'hmeds' },
   L(k) { return Store.list(this.COL[k]); },
   bt(a, l) { return `<button class="btn sm ghost" data-h="${a}">${l}</button>`; },
   acts(k, x) { return this.bt(`edit:${k}:${x.id}`, 'Editar') + this.bt(`del:${k}:${x.id}`, 'Excluir'); },
   date(d) { return d ? d.split('-').reverse().join('/') : ''; },
   head(k, label) { return `<div class="toolbar"><span></span><button class="btn" data-h="new:${k}">+ ${label}</button></div>`; },
-  week(k, vazio) {
-    const T = Store.today(), now = new Date(T + 'T12:00'), hoje = (now.getDay() + 6) % 7, all = this.L(k);
-    return `<div class="grid">${this.DIAS.map((dia, i) => {
-      const date = Tasks.addDays(T, i - hoje), a = all.filter(x => x.dia === dia).sort((x, y) => (x.hora || '').localeCompare(y.hora || ''));
-      return card(`${dia} · ${dm(date)}${i === hoje ? ' · hoje' : ''}`, (a.length ? ul(a.map(x => {
-        const ok = (x.feito || []).includes(date), ex = (x.exercicios || '').split('\n').filter(Boolean);
-        return `<li style="flex-wrap:wrap"><div class="grow"><b class="${ok ? 'done' : ''}">${esc(x.nome)}</b><small>${esc([x.hora, x.dur && x.dur + ' min', x.obs].filter(Boolean).join(' · '))}</small>${ex.map(e => `<small>• ${esc(e)}</small>`).join('')}</div>${this.bt(`feito:${k}:${x.id}:${date}`, ok ? 'Desfazer' : 'Feito')}${this.acts(k, x)}</li>`;
-      })) : empty(vazio)) + this.bt(`new:${k}:${dia}`, '+ Adicionar'), i === hoje ? 'c-blue' : '');
-    }).join('')}</div>`;
-  },
   filtrada(k, label, feito, fora, linha, vazio) {
     const all = this.L(k), sit = this.S.sit[k];
     const a = porSituacao(all, sit, feito, fora).sort((x, y) => (x.data || x.nome || '').localeCompare(y.data || y.nome || ''));
     return this.head(k, label) + chipsSituacao(all, sit, `data-hs="${k}" data-v`, feito, k !== 'meds' && k !== 'exames', fora) + (a.length ? ul(a.map(linha)) : empty(vazio));
   },
-  treinos() { return this.head('treinos', 'Novo treino') + this.week('treinos', 'Descanso ou nada cadastrado.'); },
-  rotina() { return this.head('rotina', 'Nova atividade') + this.week('rotina', 'Nada cadastrado.'); },
   consulta(k, label) {
     return this.filtrada(k, label, x => x.status === 'Realizada', x => x.status === 'Cancelada',
       x => Work.li(esc(x.nome) + ' ' + Work.tag(x.status), esc([x.prof, x.local, x.obs].filter(Boolean).join(' · ')), this.date(x.data) + (x.hora ? ' · ' + esc(x.hora) : ''),
-        (x.status === 'Agendada' ? this.bt(`ok:${k}:${x.id}`, 'Realizada') : '') + this.acts(k, x)), 'Nada nesta lista.');
+        (x.status !== 'Cancelada' ? this.bt(`ok:${k}:${x.id}`, x.status === 'Realizada' ? 'Desfazer' : 'Realizada') : '') + this.acts(k, x)), 'Nada nesta lista.');
   },
   consultas() { return this.consulta('consultas', 'Nova consulta'); },
   exames() { return this.consulta('exames', 'Novo exame'); },
@@ -2009,10 +2290,6 @@ const Health = {
         (ativo ? this.bt(`feito:meds:${x.id}:${T}`, ok ? 'Desfazer' : 'Tomei hoje') : '') + this.acts('meds', x));
     }, 'Nenhum medicamento nesta lista.');
   },
-  bem() {
-    const a = this.L('bem').sort((x, y) => y.data.localeCompare(x.data));
-    return this.head('bem', 'Novo registro') + (a.length ? ul(a.map(x => Work.li(this.date(x.data) + ' ' + Work.tag(x.humor), esc([x.sono && 'sono ' + x.sono + ' h', x.agua && x.agua + ' copos de água', x.obs].filter(Boolean).join(' · ')), '', this.acts('bem', x)))) : empty('Nenhum registro ainda.'));
-  },
   page(p) {
     return `<header class="page-head"><i class="ci lg">${ico(p[2])}</i><h1>${p[1]}</h1><p>${p[3]}</p></header><div class="chips">${this.TABS.map(([k, l]) => `<button class="${this.S.tab === k ? 'on' : ''}" data-h="tab:${k}">${l}</button>`).join('')}</div>${this[this.S.tab]()}`;
   },
@@ -2023,17 +2300,13 @@ const Health = {
     const o = { title: x.nome, date: x.data, time: x.hora || '', cat: 'Saúde', hid: x.id };
     old ? Store.update('events', old.id, o) : Store.add('events', o);
   },
-  form(k, id, dia) {
+  form(k, id) {
     const v = id ? this.L(k).find(x => x.id === id) : {}, T = Store.today();
-    const semana = [['dia', 'Dia da semana', 'select', this.DIAS], ['hora', 'Horário', 'time']];
     const med = nome => [['nome', nome, 'text', 0, 1], ['data', 'Data', 'date', 0, 1], ['hora', 'Horário', 'time'], ['prof', 'Profissional ou clínica', 'text'], ['local', 'Local', 'text'], ['status', 'Status', 'select', ['Agendada', 'Realizada', 'Cancelada']], ['obs', 'Observações', 'area']];
     const [titulo, campos, def] = {
-      treinos: ['treino', [['nome', 'Treino (ex.: Pernas)', 'text', 0, 1], ...semana, ['dur', 'Duração (minutos)', 'number'], ['exercicios', 'Exercícios (um por linha, com séries e repetições)', 'area'], ['obs', 'Observações', 'text']], { dia: dia || 'Segunda' }],
-      rotina: ['atividade da rotina', [['nome', 'Atividade', 'text', 0, 1], ...semana, ['obs', 'Observações', 'text']], { dia: dia || 'Segunda' }],
       consultas: ['consulta', med('Especialidade ou motivo'), { data: T, status: 'Agendada' }],
       exames: ['exame', med('Nome do exame'), { data: T, status: 'Agendada' }],
-      meds: ['medicamento', [['nome', 'Nome', 'text', 0, 1], ['dose', 'Dose (como na receita)', 'text'], ['horarios', 'Horários', 'text'], ['freq', 'Frequência', 'text'], ['inicio', 'Início', 'date'], ['fim', 'Término (se houver)', 'date'], ['obs', 'Observações', 'area']], {}],
-      bem: ['registro de bem-estar', [['data', 'Data', 'date', 0, 1], ['humor', 'Como você está', 'select', ['Bem', 'Mais ou menos', 'Mal']], ['sono', 'Horas de sono', 'number'], ['agua', 'Copos de água', 'number'], ['obs', 'Observações', 'area']], { data: T }]
+      meds: ['medicamento', [['nome', 'Nome', 'text', 0, 1], ['dose', 'Dose (como na receita)', 'text'], ['horarios', 'Horários', 'text'], ['freq', 'Frequência', 'text'], ['inicio', 'Início', 'date'], ['fim', 'Término (se houver)', 'date'], ['obs', 'Observações', 'area']], {}]
     }[k];
     Fin.dlg((id ? 'Editar ' : 'Adicionar ') + titulo, campos, { ...def, ...v }, d => {
       if ('nome' in d && !(d.nome = d.nome.trim())) return 'Informe o nome.';
@@ -2044,18 +2317,578 @@ const Health = {
   },
   act(a, k, id, date) {
     if (a === 'tab') this.S.tab = k;
-    else if (a === 'new') return this.form(k, null, id);
+    else if (a === 'new') return this.form(k);
     else if (a === 'edit') return this.form(k, id);
     else if (a === 'del') return ask('Excluir este item?', () => { Store.set(this.COL[k], this.L(k).filter(x => x.id !== id)); this.agenda({ id }, true); render(); });
-    else if (a === 'ok') Store.update(this.COL[k], id, { status: 'Realizada' });
+    else if (a === 'ok') Store.update(this.COL[k], id, { status: this.L(k).find(x => x.id === id).status === 'Realizada' ? 'Agendada' : 'Realizada' });
     else if (a === 'feito') { const f = this.L(k).find(x => x.id === id).feito || []; Store.update(this.COL[k], id, { feito: f.includes(date) ? f.filter(d => d !== date) : [...f, date] }); }
     render();
   }
 };
+/* TREINOS — fichas: 'htreinos' (mesmos registros de antes; conclusões em 'feito'). Programação: 'hplano'
+   (versões recorrentes {desde, dias} e trocas pontuais {data, ids}). Nada é gravado só por abrir a aba. */
+const Treinos = {
+  S: { area: 'plano', sem: 0, dia: null, todas: false },
+  all() { return Store.list('htreinos'); }, plano() { return Store.list('hplano'); },
+  wd: d => (new Date(d + 'T12:00').getDay() + 6) % 7,
+  seg(d) { return Tasks.addDays(d, -this.wd(d)); },
+  ex(x) {
+    if (x.ex) return x.ex;
+    return (x.exercicios || '').split('\n').map(l => l.replace(/^\s*[-•*]\s*/, '').trim()).filter(Boolean).map(l => {
+      const m = l.match(/^(.*?)[\s—–:-]+(\d+)\s*[x×]\s*(.+)$/i);
+      return m ? { nome: m[1].trim(), series: m[2], reps: m[3].trim() } : { nome: l };
+    });
+  },
+  padrao(date) {
+    const v = this.plano().filter(p => p.dias && p.desde <= date).sort((a, b) => a.desde.localeCompare(b.desde)).pop();
+    if (v) return v.dias[this.wd(date)] || [];
+    return this.all().filter(x => x.dia === Health.DIAS[this.wd(date)]).sort((a, b) => (a.hora || '').localeCompare(b.hora || '')).map(x => x.id);
+  },
+  doDia(date) {
+    const all = this.all(), o = this.plano().find(p => p.data === date);
+    const l = (o ? o.ids : this.padrao(date)).map(id => all.find(x => x.id === id)).filter(x => x && !x.arq);
+    all.forEach(x => { if ((x.feito || []).includes(date) && !l.some(y => y.id === x.id)) l.push(x); });
+    return l;
+  },
+  feitos() { return this.all().flatMap(x => (x.feito || []).map(data => ({ data, nome: x.nome }))).sort((a, b) => b.data.localeCompare(a.data)); },
+  bt(a, l, c = 'ghost') { return `<button type="button" class="btn sm ${c}" data-t="${a}">${l}</button>`; },
+  page() {
+    const s = this.S, b = (k, l) => `<button type="button" class="${s.area === k ? 'on' : ''}" data-t="area:${k}">${l}</button>`;
+    return `<div class="toolbar"><div class="seg">${b('plano', 'Plano semanal')}${b('acomp', 'Acompanhamento')}</div>${s.area === 'plano' ? `<div class="tr-acts"><button type="button" class="btn" data-t="ficha">+ Novo treino</button></div>` : ''}</div>${s.area === 'plano' ? this.semana() : this.acomp()}`;
+  },
+  semana() {
+    const T = Store.today(), ini = Tasks.addDays(this.seg(T), this.S.sem * 7), datas = Health.DIAS.map((_, i) => Tasks.addDays(ini, i));
+    const sel = datas.includes(this.S.dia) ? this.S.dia : datas.includes(T) ? T : ini;
+    const dias = datas.map((d, i) => {
+      const l = this.doDia(d), ok = l.length && l.every(x => (x.feito || []).includes(d));
+      return `<button type="button" class="tr-dia${d === sel ? ' on' : ''}" aria-pressed="${d === sel}" data-t="dia:${d}"><b>${Health.DIAS[i].slice(0, 3)}</b><small>${dm(d)}${d === T ? ' · hoje' : ''}</small><span>${l.length ? esc(l.map(x => x.nome).join(' + ')) : 'Descanso'}</span><i>${ok ? '✓' : l.length ? '•' : ''}</i></button>`;
+    }).join('');
+    const l = this.doDia(sel), troca = this.plano().some(p => p.data === sel);
+    const det = l.map(x => {
+      const ok = (x.feito || []).includes(sel), ex = this.ex(x);
+      return `<div class="tr-treino"><div class="tr-top"><div class="grow"><h3 class="${ok ? 'done' : ''}">${esc(x.nome)}</h3><small>${esc([x.hora, x.dur && x.dur + ' min', x.arq && 'ficha excluída'].filter(Boolean).join(' · '))}</small></div>${x.arq ? '' : this.bt('ficha:' + x.id, 'Editar')}<button type="button" class="tr-check${ok ? ' on' : ''}" data-t="feito:${x.id}:${sel}" aria-pressed="${ok}" aria-label="${ok ? 'Desmarcar conclusão' : 'Marcar como concluído'}" title="${sel > T ? 'Disponível no dia do treino' : ok ? 'Desmarcar conclusão' : 'Marcar como concluído'}" ${sel > T ? 'disabled' : ''}>✓</button></div>${ex.length ? `<ul class="tr-ex">${ex.map((e, n) => `<li><div class="grow">${esc(e.nome)}${e.obs ? `<small>${esc(e.obs)}</small>` : ''}</div><b>${esc([e.series, e.reps].filter(Boolean).join('×'))}</b>${x.arq ? '' : this.bt('ficha:' + x.id + ':' + n, 'Editar')}</li>`).join('')}</ul>` : empty('Nenhum exercício nesta ficha.')}${x.obs ? `<p class="tr-obs">${esc(x.obs)}</p>` : ''}</div>`;
+    }).join('') || empty('Dia de descanso.');
+    const fichas = this.all().filter(x => !x.arq);
+    return `${card('Plano da semana', `<div class="tr-nav">${this.bt('sem:-1', '‹ Anterior')}<b>${dm(ini)} a ${dm(datas[6])}</b>${this.bt('sem:1', 'Próxima ›')}${this.S.sem ? this.bt('sem:0', 'Semana atual') : ''}</div><div class="tr-dias">${dias}</div>`, '', '', this.bt('plano', 'Editar plano'))}<div class="tr-det">${card(`${Health.DIAS[this.wd(sel)]} · ${dm(sel)}`, det + `<div class="tr-acts tr-pe">${this.bt('troca:' + sel, 'Trocar treino deste dia')}${troca ? '<small class="empty-inline">Alterado só nesta data</small>' : ''}</div>`)}</div>
+    <div class="tr-fichas">${card('Minhas fichas', fichas.length ? `<ul class="tr-ex">${fichas.map(x => `<li><div class="grow">${esc(x.nome)}<small>${this.ex(x).length} exercício(s)</small></div>${this.bt('ficha:' + x.id, 'Editar')}</li>`).join('')}</ul>` : empty('Crie sua primeira ficha em “+ Novo treino”.'))}</div>`;
+  },
+  acomp() {
+    const f = this.feitos(), ini = this.seg(Store.today()), semanaDe = d => this.seg(d), na = s => f.filter(x => semanaDe(x.data) === s);
+    const oito = Array.from({ length: 8 }, (_, i) => Tasks.addDays(ini, -7 * i)), max = Math.max(1, ...oito.map(s => na(s).length));
+    const atual = na(ini), sems = [...new Set(f.map(x => semanaDe(x.data)))], ver = this.S.todas ? sems : sems.slice(0, 6);
+    return `<div class="grid">${card('Nesta semana', `<p class="tr-num"><b>${atual.length}</b> treino(s) concluído(s)</p><div class="tr-marcas">${Health.DIAS.map((d, i) => `<span class="${atual.some(x => this.wd(x.data) === i) ? 'on' : ''}">${d.slice(0, 3)}</span>`).join('')}</div>`)}
+    ${card('Frequência nas últimas 8 semanas', oito.slice().reverse().map(s => { const l = na(s), dias = new Set(l.map(x => x.data)).size; return `<div class="tr-barra"><small>${dm(s)}</small><span><i style="width:${l.length / max * 100}%"></i></span><small>${dias} dia(s)</small></div>`; }).join(''))}
+    <div class="span2">${card('Histórico', ver.map(s => `<h3 class="tr-sh">Semana de ${s.split('-').reverse().join('/')} · ${na(s).length} treino(s)</h3><ul class="tr-ex">${na(s).map(x => `<li><div class="grow">${esc(x.nome)}<small>${Health.DIAS[this.wd(x.data)]}, ${x.data.split('-').reverse().join('/')}</small></div>${this.bt('ver:' + x.data, 'Ver')}</li>`).join('')}</ul>`).join('') + (sems.length > ver.length ? this.bt('todas', 'Ver semanas anteriores') : '') || empty('Os treinos marcados com ✓ aparecem aqui.'))}</div></div>`;
+  },
+  dlg(html) {
+    let d = document.getElementById('trdlg'); if (!d) { d = document.createElement('dialog'); d.id = 'trdlg'; document.body.appendChild(d); }
+    d.innerHTML = `<form>${html}<p class="tr-erro" role="alert"></p><div class="row"><button type="button" class="btn ghost" data-t="fechar">Cancelar</button><button class="btn">Salvar</button></div></form>`;
+    if (!d.open) d.showModal(); return d;
+  },
+  linha(e = {}) {
+    const i = (n, l) => `<label class="f tr-${n}">${l}<input name="${n}" value="${esc(e[n])}"></label>`;
+    return `<div class="tr-linha">${i('nome', 'Exercício')}${i('series', 'Séries')}${i('reps', 'Repetições')}${i('obs', 'Observação')}<div class="tr-acts">${this.bt('sobe', '↑ Subir')}${this.bt('tira', 'Remover')}</div></div>`;
+  },
+  ficha(id) {
+    const v = id ? this.all().find(x => x.id === id) : {}, f = (n, l, t = 'text') => `<label class="f">${l}<input name="${n}" type="${t}" value="${esc(v[n])}"></label>`;
+    const d = this.dlg(`<h2>${id ? 'Editar' : 'Novo'} treino</h2>${f('nome', 'Nome do treino')}<div class="two">${f('hora', 'Horário (opcional)', 'time')}${f('dur', 'Duração em minutos', 'number')}</div>${f('obs', 'Observações')}<h3 class="tr-sh">Exercícios</h3><div id="tr-linhas">${(id ? this.ex(v) : [{}]).map(e => this.linha(e)).join('')}</div>${this.bt('mais', '+ Adicionar exercício')}${id ? `<div class="tr-pe">${this.bt('apaga:' + id, 'Excluir treino')}</div>` : ''}`);
+    const form = d.querySelector('form');
+    form.onsubmit = ev => {
+      ev.preventDefault(); const q = (el, n) => el.querySelector(`[name="${n}"]`).value.trim();
+      const o = { nome: q(form.querySelector(':scope > label'), 'nome'), hora: form.elements.hora.value, dur: form.elements.dur.value, obs: [...form.querySelectorAll(':scope > label [name=obs]')][0].value.trim() };
+      if (!o.nome) { d.querySelector('.tr-erro').textContent = 'Informe o nome do treino.'; return; }
+      o.ex = [...form.querySelectorAll('.tr-linha')].map(l => ({ nome: q(l, 'nome'), series: q(l, 'series'), reps: q(l, 'reps'), obs: q(l, 'obs') })).filter(e => e.nome);
+      o.exercicios = undefined;
+      if (id) Store.update('htreinos', id, o); else Store.add('htreinos', o);
+      d.close(); render_keep(); if (!id) notify('Ficha salva. Use “Editar plano” ou “Trocar treino deste dia” para programá-la.');
+    };
+  },
+  selects(nome, ids) {
+    const op = this.all().filter(x => !x.arq);
+    return (ids.filter(i => op.some(x => x.id === i)).concat('')).map(i => `<select name="${nome}"><option value="">${i ? 'Descanso / remover' : '—'}</option>${op.map(x => `<option value="${x.id}" ${x.id === i ? 'selected' : ''}>${esc(x.nome)}</option>`).join('')}</select>`).join('');
+  },
+  editarPlano() {
+    const T = Store.today(), seg = this.seg(T);
+    const d = this.dlg(`<h2>Plano semanal</h2><p class="tr-obs">Escolha o treino de cada dia. O campo “—” vazio significa descanso ou permite somar outro treino.</p>${Health.DIAS.map((n, i) => `<label class="f">${n}${this.selects('d' + i, this.padrao(Tasks.addDays(seg, i)))}</label>`).join('')}<label class="f">Vale a partir de<select name="desde"><option value="${T}">Hoje</option><option value="${seg}">Início desta semana</option><option value="${Tasks.addDays(seg, 7)}">Próxima segunda</option></select></label>`);
+    d.querySelector('form').onsubmit = ev => {
+      ev.preventDefault(); const fd = new FormData(ev.target), desde = fd.get('desde');
+      let p = this.plano();
+      if (!p.some(x => x.dias)) p.push({ id: 'base', desde: '0000-00-00', dias: Health.DIAS.map((_, i) => this.padrao(Tasks.addDays(seg, i))) });
+      p = p.filter(x => !x.dias || x.desde < desde);
+      p.push({ id: 'v' + Date.now().toString(36), desde, dias: Health.DIAS.map((_, i) => [...new Set(fd.getAll('d' + i).filter(Boolean))]) });
+      Store.set('hplano', p); d.close(); render_keep();
+    };
+  },
+  troca(data) {
+    const tem = this.plano().some(p => p.data === data);
+    const d = this.dlg(`<h2>Treino de ${dm(data)}</h2><p class="tr-obs">Muda somente esta data. A programação semanal continua igual.</p><label class="f">Treino${this.selects('t', this.doDia(data).map(x => x.id))}</label>${tem ? this.bt('padrao:' + data, 'Voltar à programação padrão') : ''}`);
+    d.querySelector('form').onsubmit = ev => {
+      ev.preventDefault();
+      Store.set('hplano', [...this.plano().filter(p => p.data !== data), { id: 'd' + data, data, ids: [...new Set(new FormData(ev.target).getAll('t').filter(Boolean))] }]);
+      d.close(); render_keep();
+    };
+  },
+  act(a, v, date, btn) {
+    const s = this.S, d = document.getElementById('trdlg');
+    if (a === 'fechar') return d.close();
+    if (a === 'mais') return d.querySelector('#tr-linhas').insertAdjacentHTML('beforeend', this.linha());
+    if (a === 'tira') { const l = btn.closest('.tr-linha'); return l.querySelector('input').value ? ask('Excluir este exercício?', () => l.remove()) : l.remove(); }
+    if (a === 'sobe') { const l = btn.closest('.tr-linha'); if (l.previousElementSibling) l.parentNode.insertBefore(l, l.previousElementSibling); return; }
+    if (a === 'ficha') { this.ficha(v); if (date) document.querySelectorAll('#trdlg [name=nome]')[+date + 1]?.focus(); return; }
+    if (a === 'plano') return this.editarPlano();
+    if (a === 'troca') return this.troca(v);
+    if (a === 'apaga') return ask('Excluir este treino?\nO histórico de treinos já concluídos será mantido.', () => {
+      const x = this.all().find(y => y.id === v);
+      if ((x.feito || []).length) Store.update('htreinos', v, { arq: true }); else Store.set('htreinos', this.all().filter(y => y.id !== v));
+      d.close(); render_keep();
+    });
+    if (a === 'padrao') { Store.set('hplano', this.plano().filter(p => p.data !== v)); d.close(); }
+    else if (a === 'area') s.area = v;
+    else if (a === 'dia') s.dia = v;
+    else if (a === 'sem') { s.sem = +v ? s.sem + +v : 0; s.dia = null; }
+    else if (a === 'ver') { s.area = 'plano'; s.dia = v; s.sem = Math.round((new Date(this.seg(v) + 'T12:00') - new Date(this.seg(Store.today()) + 'T12:00')) / 6048e5); }
+    else if (a === 'todas') s.todas = true;
+    else if (a === 'feito') { const f = this.all().find(x => x.id === v).feito || []; Store.update('htreinos', v, { feito: f.includes(date) ? f.filter(x => x !== date) : [...f, date] }); }
+    render_keep();
+    if (a === 'dia' && matchMedia('(max-width:700px)').matches) document.querySelector('.tr-det').scrollIntoView({ block: 'nearest' });
+  }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-t]'); if (!b) return; e.preventDefault();
+  const [a, v, date] = b.dataset.t.split(':'); Treinos.act(a, v, date, b);
+});
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-h],[data-hs]'); if (!b) return; e.preventDefault();
   if (b.dataset.hs) { Health.S.sit[b.dataset.hs] = b.dataset.v; render(); } else Health.act(...b.dataset.h.split(':'));
 });
+</script>
+<style>
+.al-per{padding:8px 0;border-top:1px dashed var(--line)}.al-per:first-of-type{border-top:0;padding-top:0}
+.al-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:14px}
+.al-i{display:inline-flex;color:var(--rose)}.al-i svg{width:1.2em;height:1.2em;vertical-align:-.25em}.chips button .al-i,.btn .al-i{color:inherit}.chips button .al-i{margin-right:4px}
+.al-pk{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 10px}.al-pk button{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);background:#fff;border-radius:12px;color:var(--rose);cursor:pointer}.al-pk button svg{width:20px;height:20px}.al-pk button.on{background:var(--rose);color:var(--chiffon);border-color:var(--rose)}
+.al-sr{position:relative;flex:1;max-width:340px;min-width:200px}.al-sr .al-i{position:absolute;left:14px;top:50%;transform:translateY(-50%)}.al-sr #rq{padding-left:40px;width:100%;box-sizing:border-box}
+.al-bar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;flex:1}.al-bar i{display:block;height:100%;background:var(--rose);border-radius:99px}
+.al-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.al-stat b{display:block;font-size:28px;color:var(--rose)}.al-stat small{color:var(--muted)}
+.al-row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:14px}.al-row>span:first-child{min-width:96px}.al-row>span:last-child{min-width:34px;text-align:right;color:var(--muted)}
+.al-rc[hidden]{display:none}.al-rc details{margin:10px 0}.al-rc summary{cursor:pointer;color:var(--rose);font-weight:600}.al-rc ul.pl{margin:8px 0;padding-left:20px}
+#rq{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:#fff}
+</style>
+<script>
+/* ALIMENTAÇÃO — coleções: amenu (cardápio), arec (receitas), acompras (lista), afoods (meus alimentos). */
+const Alim = {
+  IC: {"apple": "M12 7.5C10 6 5 6.500 5 12.500c0 4 2.500 8 5 8 1 0 1.500-.5 2-.5s1 .5 2 .5c2.500 0 5-4 5-8 0-6-5-6.500-7-5zM12 7.500c0-2 1-3.500 3-4.500", "strawberry": "M12 7C8 6 4 8 5 13c1 4 4 8 7 9 3-1 6-5 7-9 1-5-3-7-7-6zM12 7V3.500M8.500 4.500L12 7l3.500-2.500M9.500 12v.01M14.500 12v.01M12 16v.01", "avocado": "M12 3c-2 0-3 2-3.500 4C7 10.500 5 12 5 15.500a7 7 0 0 0 14 0c0-3.500-2-5-3.500-8.500C15 5 14 3 12 3zM12 12.500a2.600 2.600 0 1 0 0 5.200 2.600 2.600 0 0 0 0-5.200z", "egg": "M4.500 12c0-4.500 3.500-7.500 7.500-7.500 2.800 0 4 1.500 6 2.500 2.200 1.100 2.200 3.800 1 6s-1.500 4.500-4.500 5.500-6.500.5-8.500-1C5.500 16.500 4.500 14.500 4.500 12zM11 10.500a2.600 2.600 0 1 0 0 5.200 2.600 2.600 0 0 0 0-5.200z", "bread": "M5 11C2.500 9.500 3 5.500 6.500 4.500 8.500 4 10 3.800 12 3.800s3.500.2 5.500.7C21 5.500 21.500 9.500 19 11v8.500a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM9 12v4M12 12v4M15 12v4", "broccoli": "M8 14.500c-3.500 0-4.500-4.500-2-6.500 0-3.500 4.500-5 6-2.500 1.500-2.500 6-1 6 2.500 2.500 2 1.500 6.500-2 6.500zM10 14.500L9 21h6l-1-6.500M12 10v4.500", "carrot": "M15.500 8.500a3.500 3.500 0 0 0-5-1.500L3.500 20.500 17 13.500a3.500 3.500 0 0 0-1.500-5zM16 8c.5-2 1.500-3.500 4-4.500M16 8c2-.5 3.500 0 5 1.500M16 8l.5-4.500M9 13l2 .5M7 16.500l2 .5", "leaf": "M4 20C4 10.500 10 4 20 4c0 10-5.500 16-16 16zM4 20l9.500-9.500", "drumstick": "M15.500 3.500a5.500 5.500 0 1 0 0 11 5.500 5.500 0 0 0 0-11zM11.600 12.900L6 18.500M6 18.500l-2.200-.3.300 2.200 2.200.3zM6 18.500l.5 2.500 2.500-.5", "fish": "M3 12c2.500-4 6-6 10-5 2 .5 3.500 2.500 5 5-1.500 2.500-3 4.500-5 5-4 1-7.500-1-10-5zM18 12l3-3.500v7zM8 11v.01", "milk": "M7 8l2-5h6l2 5v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1zM7 8h10M7 13h10", "cheese": "M3 18V9l18-4v5a2.500 2.500 0 0 0 0 5v3zM8 13.500v.01M13 12v.01M16 15.500v.01", "wheat": "M12 21V9M12 9c-3 0-4-2-4-4 3 0 4 2 4 4zM12 9c3 0 4-2 4-4-3 0-4 2-4 4zM12 14.500c-3 0-4-2-4-4M12 14.500c3 0 4-2 4-4M12 19c-2.500 0-3.500-1.500-3.500-3.500M12 19c2.500 0 3.500-1.500 3.500-3.500", "drink": "M6 6h12l-1.500 14a1 1 0 0 1-1 .9H8.500a1 1 0 0 1-1-.9zM7 11.500h10M13 6l1.500-3.500 2.500-.5", "coffee": "M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10h1.500a2.500 2.500 0 0 1 0 5H16M8 3v3M12 3v3", "bowl": "M3 12h18a9 8 0 0 1-18 0zM8 8.500c0-1.500 1-1.500 1-3M12 8.500c0-1.500 1-1.500 1-3M16 8.500c0-1.500 1-1.500 1-3", "cake": "M4 20h16v-6H4zM4 14c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2M12 12V8.500M12 5.500v.01", "cookie": "M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5zM8.500 10v.01M9.500 15.500v.01M15 15v.01M13 10.500v.01", "bag": "M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2", "sun": "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.500V5M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800", "moon": "M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z", "fork": "M6 3v8M10 3v8M6 8h4M8 11v10M17 3c-2 2-2 8 0 9v9", "book": "M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 1h13v-3M8 7h7", "cart": "M3 4h2.500l2 11h10.500l2-8H6.500M9.500 20v.01M17 20v.01", "chart": "M4 20V4M4 20h16M8 16v-5M12 16V7M16 16v-3", "star": "M12 3l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.800 6.600 19.700l1.100-6.100L3.200 9.400l6.100-.8z", "clock": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2", "users": "M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.500 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM21 20v-1a4 4 0 0 0-3-3.900M16 3.100a4 4 0 0 1 0 7.800", "search": "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.300-4.300", "cal": "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4", "check": "M5 12.500l4.500 4.500L19 7", "list": "M9 6h11M9 12h11M9 18h11M4.500 6v.01M4.500 12v.01M4.500 18v.01"},
+  FOODIC: ['apple','strawberry','avocado','leaf','broccoli','carrot','drumstick','fish','egg','bread','milk','cheese','wheat','drink','coffee','bowl','cake','cookie','bag'],
+  _r: 0,
+  ai(k) { const d = this.IC[k] || this.IC.bowl; return `<span class="al-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></span>`; },
+  reg() { if (!this._r) { this._r = 1; Object.keys(this.IC).forEach(k => { ICON['al_' + k] = this.IC[k]; }); } },
+  catIc(c) { return (this.CATS.find(x => x[0] === c) || this.CATS[7])[1]; },
+  S: { tab: 'cardapio', week: null, rc: 'todas', q: '' },
+  TABS: [['cardapio', 'Cardápio', 'fork'], ['receitas', 'Receitas', 'book'], ['compras', 'Lista de compras', 'cart'], ['alimentos', 'Meus alimentos', 'avocado'], ['resumo', 'Resumo', 'chart']],
+  PER: [['cafe', 'sun', 'Café da manhã'], ['almoco', 'bowl', 'Almoço'], ['lanche', 'cookie', 'Lanche da tarde'], ['jantar', 'moon', 'Jantar']],
+  CATS: [['Frutas', 'apple'], ['Verduras', 'leaf'], ['Legumes', 'carrot'], ['Carnes', 'drumstick'], ['Laticínios', 'milk'], ['Grãos', 'wheat'], ['Bebidas', 'drink'], ['Outros', 'bag']],
+  RC: ['Café da manhã', 'Almoço', 'Jantar', 'Lanches', 'Sobremesas'],
+  DIAS: ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'],
+  COL: { menu: 'amenu', rec: 'arec', buy: 'acompras', food: 'afoods' },
+  L(k) { return Store.list(this.COL[k]); },
+  wk() { return this.S.week || (this.S.week = Tasks.monday(Store.today())); },
+  b(a, l, c = '') { return `<button class="btn sm ghost ${c}" data-al="${a}">${l}</button>`; },
+  ed(k, x) { return this.b(`edit:${k}:${x.id}`, 'Editar') + this.b(`del:${k}:${x.id}`, 'Excluir'); },
+  nav() {
+    const w = this.wk();
+    return `<div class="toolbar"><div style="display:flex;gap:8px">${this.b('wk:-1', '‹')}${this.b('wk:0', 'Esta semana')}${this.b('wk:1', '›')}</div><span class="meta">${dm(w)} a ${dm(Tasks.addDays(w, 6))}</span></div>`;
+  },
+  cardapio() {
+    const w = this.wk(), T = Store.today(), all = this.L('menu');
+    return this.nav() + `<div class="grid">${this.DIAS.map((dia, i) => {
+      const date = Tasks.addDays(w, i), it = all.filter(x => x.date === date);
+      return card(`${dia} · ${dm(date)}`, this.PER.map(([k, e, n]) => {
+        const a = it.filter(x => x.per === k);
+        return `<div class="al-per"><div class="al-h"><b>${this.ai(e)} ${n}</b>${this.b(`nm:${date}:${k}`, '+')}</div>${a.length ? ul(a.map(x => `<li><input type="checkbox" ${x.feito ? 'checked' : ''} data-al="tog:${x.id}" aria-label="Realizada"><div class="grow"><b class="${x.feito ? 'done' : ''}">${this.ai(x.icon || 'bowl')} ${esc(x.nome)}</b>${x.obs ? `<small>${esc(x.obs)}</small>` : ''}</div>${this.ed('menu', x)}</li>`)) : '<small class="meta">Nada planejado</small>'}</div>`;
+      }).join(''), date === T ? 'c-blue' : '');
+    }).join('')}</div>`;
+  },
+  receitas() {
+    const S = this.S, all = this.L('rec'), q = S.q.toLowerCase();
+    const a = all.filter(r => (S.rc === 'fav' ? r.fav : S.rc === 'todas' || r.cat === S.rc)).sort((x, y) => x.nome.localeCompare(y.nome));
+    const chip = (k, l) => `<button class="${S.rc === k ? 'on' : ''}" data-al="rc:${k}">${l}</button>`;
+    return `<div class="toolbar"><label class="al-sr">${this.ai('search')}<input id="rq" type="search" placeholder="Pesquisar receitas…" value="${esc(S.q)}"></label><button class="btn" data-al="new:rec">+ Nova receita</button></div>
+      <div class="chips">${chip('todas', 'Todas')}${chip('fav', 'Favoritas')}${this.RC.map(c => chip(c, c)).join('')}</div>
+      ${a.length ? `<div class="grid">${a.map(r => {
+        const ing = (r.ingr || '').split('\n').map(s => s.trim()).filter(Boolean), t = `${r.nome} ${r.ingr || ''} ${r.cat}`.toLowerCase();
+        return `<section class="card al-rc" data-t="${esc(t)}" ${q && !t.includes(q) ? 'hidden' : ''}><div class="ch"><i class="ci">${ico('al_' + (r.icon || 'bowl'))}</i><h2>${esc(r.nome)}</h2><button class="btn ac" data-al="fav:${r.id}" ${r.fav ? 'data-ac="on"' : ''} title="Favoritar" aria-label="Favoritar">${ico('al_star')}</button></div>
+          <p class="meta" style="margin:0">${esc(r.cat)}${r.tempo ? ' · ' + this.ai('clock') + ' ' + r.tempo + ' min' : ''}${r.porcoes ? ' · ' + this.ai('users') + ' ' + r.porcoes + ' porções' : ''}</p>
+          <details><summary>Ver receita</summary><b>Ingredientes</b>${ing.length ? `<ul class="pl">${ing.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : '<p class="meta">Nenhum ingrediente cadastrado.</p>'}<b>Modo de preparo</b><p style="white-space:pre-line;margin:6px 0">${esc(r.prep || 'Não informado.')}</p></details>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">${ing.length ? this.b('tolist:' + r.id, this.ai('cart') + ' Ingredientes na lista') : ''}${this.ed('rec', r)}</div></section>`;
+      }).join('')}</div><p class="empty" id="rq-empty" hidden>Nenhuma receita encontrada.</p>` : empty(all.length ? 'Nenhuma receita nesta categoria.' : 'Nenhuma receita cadastrada. Use “+ Nova receita”.')}`;
+  },
+  compras() {
+    const all = this.L('buy'), pend = all.filter(x => !x.comprado).length;
+    const groups = this.CATS.map(([c, e]) => {
+      const a = all.filter(x => (x.cat || 'Outros') === c).sort((x, y) => (x.comprado ? 1 : 0) - (y.comprado ? 1 : 0) || x.nome.localeCompare(y.nome));
+      return a.length ? card(c, ul(a.map(x => `<li><input type="checkbox" ${x.comprado ? 'checked' : ''} data-al="buy:${x.id}" aria-label="Comprado"><div class="grow"><b class="${x.comprado ? 'done' : ''}">${this.ai(x.icon || e)} ${esc(x.nome)}</b>${x.qtd || x.obs ? `<small>${esc([x.qtd, x.obs].filter(Boolean).join(' · '))}</small>` : ''}</div>${this.ed('buy', x)}</li>`)), '', 'al_' + e) : '';
+    }).join('');
+    return `<div class="toolbar"><span class="meta">${pend} para comprar · ${all.length - pend} comprados</span><div style="display:flex;gap:8px">${all.length > pend ? this.b('clear', 'Limpar comprados') : ''}<button class="btn" data-al="new:buy">+ Novo item</button></div></div>${groups ? `<div class="grid">${groups}</div>` : empty('Lista vazia. Adicione itens, ingredientes de receitas ou alimentos de “Meus alimentos”.')}`;
+  },
+  alimentos() {
+    const all = this.L('food');
+    const groups = this.CATS.map(([c, e]) => {
+      const a = all.filter(x => x.cat === c).sort((x, y) => x.nome.localeCompare(y.nome));
+      return a.length ? card(c, ul(a.map(x => `<li><div class="grow"><b>${this.ai(x.icon || e)} ${esc(x.nome)}</b></div>${this.b('usemenu:' + x.id, 'Cardápio')}${this.b('uselist:' + x.id, 'Lista')}${this.ed('food', x)}</li>`)), '', 'al_' + e) : '';
+    }).join('');
+    return `<div class="toolbar"><span class="meta">${all.length} alimentos salvos</span><button class="btn" data-al="new:food">+ Novo alimento</button></div>${groups ? `<div class="grid">${groups}</div>` : empty('Cadastre os alimentos que você mais usa para montar o cardápio e a lista mais rápido.')}`;
+  },
+  resumo() {
+    const w = this.wk(), days = this.DIAS.map((d, i) => Tasks.addDays(w, i)), it = this.L('menu').filter(x => days.includes(x.date));
+    const tot = it.length, ok = it.filter(x => x.feito).length, pct = n => tot ? Math.round(100 * n / tot) : 0;
+    const bar = (a, b) => `<div class="al-bar"><i style="width:${b ? Math.round(100 * a / b) : 0}%"></i></div>`;
+    const completos = days.filter(d => this.PER.every(p => it.some(x => x.date === d && x.per === p[0]))).length;
+    const buy = this.L('buy'), pend = buy.filter(x => !x.comprado).length, rec = this.L('rec');
+    return this.nav() + `<div class="grid">
+      ${card('Semana', `<div class="al-stat"><div><b>${tot}</b><small>planejadas</small></div><div><b>${ok}</b><small>realizadas</small></div><div><b>${pct(ok)}%</b><small>concluído</small></div></div>`, '', '', '')}
+      ${card('Por dia', days.map((d, i) => { const a = it.filter(x => x.date === d); return `<div class="al-row"><span>${this.DIAS[i]}</span>${bar(a.filter(x => x.feito).length, a.length)}<span>${a.filter(x => x.feito).length}/${a.length}</span></div>`; }).join(''))}
+      ${card('Por período', this.PER.map(([k, e, n]) => { const a = it.filter(x => x.per === k); return `<div class="al-row"><span>${this.ai(e)} ${n}</span>${bar(a.filter(x => x.feito).length, a.length)}<span>${a.filter(x => x.feito).length}/${a.length}</span></div>`; }).join(''))}
+      ${card('Organização', ul([
+        Work.li(this.ai('cal') + ' Dias com as 4 refeições planejadas', '', `${completos} de 7`),
+        Work.li(this.ai('clock') + ' Refeições ainda por fazer', '', String(tot - ok)),
+        Work.li(this.ai('book') + ' Receitas · favoritas', '', `${rec.length} · ${rec.filter(r => r.fav).length}`),
+        Work.li(this.ai('cart') + ' Itens para comprar', '', `${pend} de ${buy.length}`),
+        Work.li(this.ai('avocado') + ' Alimentos salvos', '', String(this.L('food').length))]))}
+    </div>${tot ? '' : empty('Nenhuma refeição planejada nesta semana. Monte o cardápio na aba “Cardápio”.')}`;
+  },
+  page(p) {
+    this.reg();
+    return `<header class="page-head"><i class="ci lg">${ico(p[2])}</i><h1>${p[1]}</h1><p>${p[3]}</p></header><div class="chips">${this.TABS.map(([k, l, i]) => `<button class="${this.S.tab === k ? 'on' : ''}" data-al="tab:${k}">${this.ai(i)}${l}</button>`).join('')}</div>${this[this.S.tab]()}`;
+  },
+  form(k, id, pre = {}) {
+    const v = id ? this.L(k).find(x => x.id === id) : {}, T = Store.today(), cats = this.CATS.map(c => c[0]);
+    const op = a => [['', '— escolher —'], ...a.map(x => [x.id, `${x.emoji || ''} ${x.nome}`])];
+    const FD = {
+      menu: ['refeição', [['fav', 'Usar de Meus alimentos', 'select', op(this.L('food'))], ['rec', 'Ou usar uma receita', 'select', op(this.L('rec'))], ['icon', 'Ícone', 'text'], ['nome', 'Alimento ou refeição', 'text'], ['per', 'Período', 'select', this.PER.map(p => [p[0], p[2]])], ['date', 'Dia', 'date', 0, 1], ['obs', 'Observações', 'text']], { date: T, per: 'cafe', icon: 'bowl' }],
+      rec: ['receita', [['icon', 'Ícone', 'text'], ['nome', 'Nome da receita', 'text', 0, 1], ['cat', 'Categoria', 'select', this.RC], ['tempo', 'Tempo de preparo (minutos)', 'number'], ['porcoes', 'Porções', 'number'], ['ingr', 'Ingredientes (um por linha)', 'area'], ['prep', 'Modo de preparo', 'area']], { icon: 'bowl', cat: 'Almoço', porcoes: 2 }],
+      buy: ['item', [['fav', 'Usar de Meus alimentos', 'select', op(this.L('food'))], ['icon', 'Ícone', 'text'], ['nome', 'Produto', 'text'], ['cat', 'Categoria', 'select', cats], ['qtd', 'Quantidade', 'text'], ['obs', 'Observações', 'text']], { cat: 'Outros' }],
+      food: ['alimento', [['icon', 'Ícone', 'text'], ['nome', 'Nome', 'text', 0, 1], ['cat', 'Categoria', 'select', cats]], { icon: 'apple', cat: 'Frutas' }]
+    }[k];
+    Fin.dlg((id ? 'Editar ' : 'Novo(a) ') + FD[0], FD[1], { ...FD[2], ...pre, ...v }, d => {
+      const f = this.L('food').find(x => x.id === d.fav), r = this.L('rec').find(x => x.id === d.rec), src = f || r;
+      if (!(d.nome || '').trim() && src) { d.nome = src.nome; d.icon = src.icon || (f ? this.catIc(f.cat) : 'bowl'); if (k === 'buy' && f && f.cat) d.cat = f.cat; }
+      delete d.fav; delete d.rec; d.nome = (d.nome || '').trim(); d.icon = d.icon || (k === 'buy' ? this.catIc(d.cat) : k === 'food' ? this.catIc(d.cat) : 'bowl');
+      if (!d.nome) return 'Informe o nome.';
+      if (k === 'rec') { d.tempo = +d.tempo || 0; d.porcoes = +d.porcoes || 0; }
+      const ini = { menu: { feito: false }, buy: { comprado: false }, rec: { fav: false }, food: {} }[k];
+      id ? Store.update(this.COL[k], id, d) : Store.add(this.COL[k], { ...ini, ...d });
+    });
+    const dl = $('#dlg');
+    [['fav', 'food'], ['rec', 'rec']].forEach(([n, c]) => { const s = dl.querySelector(`[name=${n}]`); if (!s) return; s.onchange = () => { const x = this.L(c).find(y => y.id === s.value); if (!x) return; dl.querySelector('[name=nome]').value = x.nome; (dl.querySelector('[name=icon]')._set || (() => {}))(x.icon || (x.cat ? this.catIc(x.cat) : 'bowl')); const ct = dl.querySelector('[name=cat]'); if (k === 'buy' && ct && x.cat) ct.value = x.cat; }; });
+    const em = dl.querySelector('[name=icon]');
+    if (em) {
+      const lab = em.closest('label'), bar = document.createElement('div'); bar.className = 'al-pk';
+      const mark = () => bar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.k === em.value));
+      bar.innerHTML = this.FOODIC.map(i => `<button type="button" data-k="${i}" title="${i}">${this.ai(i)}</button>`).join('');
+      bar.onclick = ev => { const t = ev.target.closest('button'); if (t) { em.value = t.dataset.k; mark(); } };
+      em._set = v => { em.value = v; mark(); };
+      lab.hidden = true; lab.after(bar); lab.insertAdjacentHTML('beforebegin', '<p style="margin:10px 0 6px;font-size:13px;color:var(--muted)">Ícone</p>'); mark();
+    }
+  },
+  addBuy(nome, extra = {}) {
+    if (this.L('buy').some(x => !x.comprado && x.nome.toLowerCase() === nome.toLowerCase())) return false;
+    Store.add('acompras', { nome, cat: 'Outros', qtd: '', obs: '', icon: '', comprado: false, ...extra }); return true;
+  },
+  act(a, k, id) {
+    const C = this.COL, S = this.S;
+    if (a === 'tab') S.tab = k;
+    else if (a === 'wk') S.week = +k ? Tasks.addDays(this.wk(), 7 * +k) : Tasks.monday(Store.today());
+    else if (a === 'rc') S.rc = k;
+    else if (a === 'nm') return this.form('menu', null, { date: k, per: id });
+    else if (a === 'new') return this.form(k);
+    else if (a === 'edit') return this.form(k, id);
+    else if (a === 'del') return ask('Excluir este item?', () => { Store.set(C[k], this.L(k).filter(x => x.id !== id)); render(); });
+    else if (a === 'tog') { const x = this.L('menu').find(y => y.id === k); Store.update('amenu', k, { feito: !x.feito }); }
+    else if (a === 'buy') { const x = this.L('buy').find(y => y.id === k); Store.update('acompras', k, { comprado: !x.comprado }); }
+    else if (a === 'fav') { const x = this.L('rec').find(y => y.id === k); Store.update('arec', k, { fav: !x.fav }); }
+    else if (a === 'clear') return ask('Remover os itens já comprados da lista?', () => { Store.set('acompras', this.L('buy').filter(x => !x.comprado)); render(); }, 'Remover');
+    else if (a === 'usemenu') { const f = this.L('food').find(x => x.id === k); return this.form('menu', null, { nome: f.nome, icon: f.icon || this.catIc(f.cat) }); }
+    else if (a === 'uselist') { const f = this.L('food').find(x => x.id === k); notify(this.addBuy(f.nome, { cat: f.cat, icon: f.icon || this.catIc(f.cat) }) ? `${f.nome} entrou na lista de compras.` : `${f.nome} já está na lista.`); }
+    else if (a === 'tolist') {
+      const r = this.L('rec').find(x => x.id === k), n = (r.ingr || '').split('\n').map(s => s.trim()).filter(Boolean).filter(i => this.addBuy(i, { obs: 'Receita: ' + r.nome })).length;
+      notify(n ? `${n} ingrediente(s) adicionado(s) à lista de compras.` : 'Os ingredientes já estão na lista.');
+    }
+    render();
+  }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-al]'); if (b) Alim.act(...b.dataset.al.split(':')); });
+document.addEventListener('input', e => {
+  if (e.target.id !== 'rq') return;
+  const q = (Alim.S.q = e.target.value).toLowerCase().trim(); let n = 0;
+  document.querySelectorAll('.al-rc').forEach(el => { const ok = !q || el.dataset.t.includes(q); el.hidden = !ok; if (ok) n++; });
+  const m = document.getElementById('rq-empty'); if (m) m.hidden = n > 0;
+});
+</script>
+<style>
+.tv-cv{height:128px;border-radius:14px;overflow:hidden;background:var(--soft);display:grid;place-items:center;margin-bottom:10px}.tv-cv img{width:100%;height:100%;object-fit:cover;display:block}.tv-cv .al-i svg{width:38px;height:38px}
+.tv-hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.tv-hero .tv-cv{width:160px;height:100px;margin:0;flex:none}.tv-hero h2{margin:0 0 4px}.tv-hero .grow{flex:1;min-width:200px}.tv-hero .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tv-ph{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tv-th{width:84px;height:84px;object-fit:cover;border-radius:12px;cursor:pointer;background:var(--soft)}
+.tv-c{position:relative}.tv-c>.ac-top{position:absolute;top:22px;right:22px;z-index:2;background:#fff;border-radius:50%}
+.tv-t{white-space:pre-line;margin:6px 0 0;line-height:1.5}
+</style>
+<script>
+/* VIAGENS — coleções: vtrips, vres (reservas), vrot (roteiro), vgas (despesas), vchk (checklist), vlug (lugares), vdia (diário).
+   Tudo que não é a viagem em si guarda o id dela em "trip": nada se mistura entre viagens. Fotos ficam em Files (IndexedDB). */
+const Trips = {
+  S: { view: 'lista', fil: 'todas', id: null, tab: 'detalhes', lug: 'todos' },
+  IC: {
+    plane: 'M3 12l18-8-6 16-3-7z', bed: 'M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-8v6M6.500 12.500a1.500 1.500 0 1 0 0 .01',
+    bus: 'M5 4h14a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM4 11h16M7.500 20v-3M16.500 20v-3M8 14v.01M16 14v.01',
+    ticket: 'M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v2M14 11v2M14 15v2',
+    pin: 'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 7.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z',
+    compass: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.500 8.500l-2 5-5 2 2-5z',
+    case: 'M5 8h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM9 8V5.500A1.500 1.500 0 0 1 10.500 4h3A1.500 1.500 0 0 1 15 5.500V8M8 8v12M16 8v12',
+    doc: 'M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5', camera: 'M4 8h3l1.500-2.500h7L17 8h3v11H4zM12 11a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z',
+    note: 'M6 3h12v18H6zM9 3v18M12 8h3M12 12h3', wallet: 'M3 7a2 2 0 0 1 2-2h13v3H5a2 2 0 0 0-2 2zM3 8v10a2 2 0 0 0 2 2h15V8H5M16 14v.01',
+    cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
+    fork: 'M6 3v8M10 3v8M6 8h4M8 11v10M17 3c-2 2-2 8 0 9v9', bag: 'M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2',
+    map: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14', check: 'M5 12.500l4.500 4.500L19 7', list: 'M9 6h11M9 12h11M9 18h11M4.500 6v.01M4.500 12v.01M4.500 18v.01',
+    chart: 'M4 20V4M4 20h16M8 16v-5M12 16V7M16 16v-3', search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.300-4.300', star: 'M12 3l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.800 6.600 19.700l1.100-6.100L3.200 9.400l6.100-.8z'
+  },
+  COL: { trip: 'vtrips', res: 'vres', rot: 'vrot', gas: 'vgas', chk: 'vchk', lug: 'vlug', dia: 'vdia' },
+  TABS: [['detalhes', 'Detalhes', 'doc'], ['roteiro', 'Roteiro', 'map'], ['financas', 'Finanças', 'wallet'], ['checklist', 'Checklist', 'check'], ['lugares', 'Lugares', 'pin'], ['diario', 'Diário', 'note']],
+  RT: [['Hospedagem', 'bed'], ['Transporte', 'bus'], ['Passeio', 'ticket'], ['Restaurante', 'fork'], ['Outro', 'doc']],
+  GC: [['Hospedagem', 'bed'], ['Transporte', 'bus'], ['Alimentação', 'fork'], ['Passeios', 'ticket'], ['Compras', 'bag'], ['Outros', 'wallet']],
+  CG: [['Levar', 'case'], ['Documentos', 'doc'], ['Antes da viagem', 'clock']],
+  LT: [['Restaurante', 'fork'], ['Ponto turístico', 'camera'], ['Loja', 'bag'], ['Outro', 'pin']],
+  DOW: ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'],
+  _r: 0,
+  ai(k) { return `<span class="al-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${this.IC[k] || this.IC.pin}"/></svg></span>`; },
+  reg() { if (!this._r) { this._r = 1; Object.keys(this.IC).forEach(k => { ICON['tv_' + k] = this.IC[k]; }); } },
+  L(k) { return Store.list(this.COL[k]); },
+  cur() { return this.L('trip').find(t => t.id === this.S.id); },
+  mine(k) { return this.L(k).filter(x => x.trip === this.S.id); },
+  ic(list, k) { return (list.find(x => x[0] === k) || list[list.length - 1])[1]; },
+  brl(v) { return (+v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); },
+  fd(d) { return d ? d.split('-').reverse().join('/') : ''; },
+  dt(s) { return new Date(s + 'T12:00'); },
+  diff(a, b) { return Math.round((this.dt(b) - this.dt(a)) / 864e5); },
+  dow(d) { return this.DOW[this.dt(d).getDay()]; },
+  range(t) { return t.ini && t.fim ? `${this.fd(t.ini)} a ${this.fd(t.fim)}` : t.ini ? 'a partir de ' + this.fd(t.ini) : 'Datas a definir'; },
+  nd(t) { return t.ini && t.fim && t.fim >= t.ini ? this.diff(t.ini, t.fim) + 1 : 0; },
+  status(t) {
+    if (t.status && t.status !== 'auto') return t.status;
+    const T = Store.today();
+    if (t.fim && T > t.fim) return 'Concluída';
+    if (t.ini && T >= t.ini) return 'Em andamento';
+    return 'Planejada';
+  },
+  quando(t) {
+    const T = Store.today(), s = this.status(t);
+    if (s === 'Concluída') return '';
+    if (s === 'Em andamento') return t.ini && t.fim && T >= t.ini ? `dia ${this.diff(t.ini, T) + 1} de ${this.nd(t)}` : 'em andamento';
+    if (!t.ini) return '';
+    const n = this.diff(T, t.ini); return n <= 0 ? 'hoje' : n === 1 ? 'amanhã' : `em ${n} dias`;
+  },
+  gasto(id) { return this.L('gas').filter(x => x.trip === id).reduce((a, x) => a + (+x.valor || 0), 0); },
+  b(a, l, c = '') { return `<button class="btn sm ghost ${c}" data-tv="${a}">${l}</button>`; },
+  ed(k, x) { return this.b(`edit:${k}:${x.id}`, 'Editar') + this.b(`del:${k}:${x.id}`, 'Excluir'); },
+  bar(a, b) { return `<div class="al-bar"><i style="width:${b > 0 ? Math.min(100, Math.round(100 * a / b)) : 0}%"></i></div>`; },
+  bar2(a, b, c) { return `<div class="al-bar"><i style="width:${b > 0 ? Math.min(100, Math.round(100 * a / b)) : 0}%${c ? ';background:var(--bean)' : ''}"></i></div>`; },
+  tool(txt, btn) { return `<div class="toolbar"><span class="meta">${txt}</span>${btn}</div>`; },
+  capa(t, cls = '') { return `<div class="tv-cv ${cls}">${t.capa ? `<img data-fid="${t.capa.id}" alt="${esc(t.nome)}">` : this.ai('plane')}</div>`; },
+  tag(t) { return Work.tag(this.status(t)); },
+  /* ---------------- telas ---------------- */
+  page(p) {
+    this.reg();
+    const S = this.S, head = `<header class="page-head"><i class="ci lg">${ico(p[2])}</i><h1>${p[1]}</h1><p>${p[3]}</p></header>`;
+    if (S.view === 'trip') { const t = this.cur(); if (t) return head + this.trip(t); S.view = 'lista'; }
+    const top = [['lista', 'Minhas viagens', 'plane'], ['resumo', 'Resumo', 'chart']];
+    return head + `<div class="chips">${top.map(([k, l, i]) => `<button class="${S.view === k ? 'on' : ''}" data-tv="view:${k}">${this.ai(i)}${l}</button>`).join('')}</div>` + (S.view === 'resumo' ? this.resumo() : this.lista());
+  },
+  lista() {
+    const S = this.S, all = this.L('trip'), F = [['todas', 'Todas'], ['Planejada', 'Planejadas'], ['Em andamento', 'Em andamento'], ['Concluída', 'Concluídas']];
+    const a = all.filter(t => S.fil === 'todas' || this.status(t) === S.fil).sort((x, y) => (x.ini || '9999').localeCompare(y.ini || '9999'));
+    const n = f => f === 'todas' ? all.length : all.filter(t => this.status(t) === f).length;
+    return `<div class="toolbar"><span></span><button class="btn" data-tv="new:trip">+ Nova viagem</button></div>
+      <div class="chips">${F.map(([k, l]) => `<button class="${S.fil === k ? 'on' : ''}" data-tv="fil:${k}">${l} <small>${n(k)}</small></button>`).join('')}</div>
+      ${a.length ? `<div class="grid">${a.map(t => {
+        const g = this.gasto(t.id), orc = +t.orc || 0, q = this.quando(t), ck = this.L('chk').filter(x => x.trip === t.id), ok = ck.filter(x => x.feito).length;
+        return `<section class="card tv-c">${this.capa(t)}<div class="al-h"><h2 style="margin:0">${esc(t.nome)}</h2>${this.tag(t)}</div>
+          <p class="meta" style="margin:0 0 8px">${this.ai('cal')} ${this.range(t)}${this.nd(t) ? ' · ' + this.nd(t) + ' dias' : ''}${q ? ' · ' + q : ''}</p>
+          ${orc ? `<div class="al-row"><span>${this.ai('wallet')} ${this.brl(g)}</span>${this.bar2(g, orc, g > orc)}<span>${this.brl(orc)}</span></div>` : ''}
+          ${ck.length ? `<div class="al-row"><span>${this.ai('check')} Checklist</span>${this.bar(ok, ck.length)}<span>${ok}/${ck.length}</span></div>` : ''}
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><button class="btn sm" data-tv="open:${t.id}">Abrir</button>${this.ed('trip', t)}</div></section>`;
+      }).join('')}</div>` : empty(all.length ? 'Nenhuma viagem nesta situação.' : 'Nenhuma viagem cadastrada. Use “+ Nova viagem” para começar.')}`;
+  },
+  trip(t) {
+    const S = this.S, q = this.quando(t);
+    return `<div class="tv-hero"><button class="btn ghost sm" data-tv="back">‹ Voltar</button></div>
+      <div class="tv-hero">${this.capa(t)}<div class="grow"><h2>${esc(t.nome)}</h2><p class="meta" style="margin:0 0 6px">${this.range(t)}${this.nd(t) ? ' · ' + this.nd(t) + ' dias' : ''}${q ? ' · ' + q : ''}</p>${this.tag(t)}</div><div class="acts">${this.b('edit:trip:' + t.id, 'Editar')}${this.b('del:trip:' + t.id, 'Excluir viagem')}</div></div>
+      <div class="chips">${this.TABS.map(([k, l, i]) => `<button class="${S.tab === k ? 'on' : ''}" data-tv="tab:${k}">${this.ai(i)}${l}</button>`).join('')}</div>${this[S.tab](t)}`;
+  },
+  detalhes(t) {
+    const R = this.mine('res'), g = this.gasto(t.id), orc = +t.orc || 0;
+    const row = (l, v) => v ? Work.li(l, '', esc(v)) : '';
+    const sobre = card('Sobre a viagem', ul([row('Destino', t.nome), row('Período', this.range(t) + (this.nd(t) ? ` (${this.nd(t)} dias)` : '')), row('Orçamento previsto', orc ? this.brl(orc) : ''), row('Situação', this.status(t)), t.obs ? Work.li('Observações', esc(t.obs)) : ''].filter(Boolean)), '', 'tv_pin');
+    const grp = [['Hospedagem', 'bed', x => x.tipo === 'Hospedagem'], ['Transporte', 'bus', x => x.tipo === 'Transporte'], ['Reservas e ingressos', 'ticket', x => !['Hospedagem', 'Transporte'].includes(x.tipo)]];
+    const sec = grp.map(([n, i, f]) => {
+      const a = R.filter(f).sort((x, y) => (x.data || '').localeCompare(y.data || '') || (x.hora || '').localeCompare(y.hora || ''));
+      return a.length ? card(n, ul(a.map(x => Work.li(this.ai(this.ic(this.RT, x.tipo)) + ' ' + esc(x.titulo), esc([x.local, x.cod && 'Código ' + x.cod, x.obs].filter(Boolean).join(' · ')), [this.fd(x.data) + (x.data2 ? ' → ' + this.fd(x.data2) : ''), x.hora, x.valor ? this.brl(x.valor) : ''].filter(Boolean).join(' · '), this.ed('res', x)))), '', 'tv_' + i) : '';
+    }).join('');
+    return this.tool(R.length + ' reserva(s)', '<button class="btn" data-tv="new:res">+ Nova reserva</button>') + `<div class="grid">${sobre}${sec}${Docs.box('viagem', t.nome, 'Documentos')}</div>` + (R.length ? '' : '');
+  },
+  roteiro(t) {
+    const it = this.mine('rot'); let days = [];
+    if (t.ini && t.fim && t.fim >= t.ini && this.nd(t) <= 120) days = [...Array(this.nd(t))].map((_, i) => Tasks.addDays(t.ini, i));
+    const all = [...new Set([...days, ...it.map(x => x.date)])].sort(), feitos = it.filter(x => x.feito).length;
+    return this.tool(`${it.length} atividade(s) · ${feitos} feita(s)`, '<button class="btn" data-tv="new:rot">+ Nova atividade</button>') + (all.length ? `<div class="grid">${all.map(d => {
+      const a = it.filter(x => x.date === d).sort((x, y) => (x.hora || '99').localeCompare(y.hora || '99')), n = days.indexOf(d) + 1;
+      return card(`${n ? 'Dia ' + n + ' · ' : ''}${this.dow(d)}, ${dm(d)}`, (a.length ? ul(a.map(x => `<li><input type="checkbox" ${x.feito ? 'checked' : ''} data-tv="tg:rot:${x.id}" aria-label="Feito"><div class="grow"><b class="${x.feito ? 'done' : ''}">${x.hora ? esc(x.hora) + ' · ' : ''}${esc(x.nome)}</b><small>${esc([x.local, x.obs].filter(Boolean).join(' · '))}</small></div>${this.ed('rot', x)}</li>`)) : '<p class="meta" style="margin:0 0 8px">Nada planejado</p>') + this.b('nrot:' + d, '+ Atividade'), d === Store.today() ? 'c-blue' : '');
+    }).join('')}</div>` : empty('Defina as datas da viagem para montar o roteiro dia a dia, ou adicione uma atividade.'));
+  },
+  financas(t) {
+    const g = this.mine('gas'), orc = +t.orc || 0, tot = g.reduce((a, x) => a + (+x.valor || 0), 0), saldo = orc - tot;
+    const stat = `${ul([Work.li('Previsto', '', orc ? this.brl(orc) : '—'), Work.li('Gasto', '', this.brl(tot)), Work.li('Saldo disponível', '', orc ? this.brl(saldo) : '—')])}${orc ? `<div class="al-row" style="margin-top:6px">${this.bar2(tot, orc, tot > orc)}<span>${Math.round(100 * tot / orc)}%</span></div>` : `<p class="meta" style="margin:10px 0 0">Defina o orçamento previsto para acompanhar o saldo. ${this.b('edit:trip:' + t.id, 'Editar')}</p>`}`;
+    const cats = this.GC.map(([c, i]) => [c, i, g.filter(x => x.cat === c).reduce((a, x) => a + (+x.valor || 0), 0)]).filter(x => x[2] > 0);
+    const catC = cats.length ? card('Por categoria', cats.map(([c, i, v]) => `<div class="al-row"><span>${this.ai(i)} ${c}</span>${this.bar(v, tot)}<span style="min-width:90px">${this.brl(v)}</span></div>`).join(''), '', 'tv_chart') : '';
+    const lista = g.length ? card('Despesas', ul(g.sort((x, y) => (y.date || '').localeCompare(x.date || '')).map(x => Work.li(this.ai(this.ic(this.GC, x.cat)) + ' ' + esc(x.desc), esc([x.cat, this.fd(x.date)].filter(Boolean).join(' · ')), this.brl(x.valor), this.ed('gas', x)))), '', 'tv_wallet') : '';
+    return this.tool(`${g.length} despesa(s)`, '<button class="btn" data-tv="new:gas">+ Nova despesa</button>') + `<div class="grid">${card('Orçamento', stat, '', 'tv_wallet')}${catC}${lista}</div>`;
+  },
+  checklist(t) {
+    const c = this.mine('chk'), ok = c.filter(x => x.feito).length;
+    const grupos = this.CG.map(([n, i]) => {
+      const a = c.filter(x => x.grupo === n).sort((x, y) => (x.feito ? 1 : 0) - (y.feito ? 1 : 0) || x.nome.localeCompare(y.nome));
+      return a.length ? card(n, ul(a.map(x => `<li><input type="checkbox" ${x.feito ? 'checked' : ''} data-tv="tg:chk:${x.id}" aria-label="Feito"><div class="grow"><b class="${x.feito ? 'done' : ''}">${esc(x.nome)}</b></div>${this.ed('chk', x)}</li>`)), '', 'tv_' + i, `<span class="meta" style="margin-left:auto">${a.filter(x => x.feito).length}/${a.length}</span>`) : '';
+    }).join('');
+    return this.tool(`${ok} de ${c.length} concluído(s)`, '<button class="btn" data-tv="new:chk">+ Novo item</button>') + (c.length ? `<div class="al-row" style="margin-bottom:14px">${this.bar(ok, c.length)}<span>${Math.round(100 * ok / c.length)}%</span></div><div class="grid">${grupos}</div>` : empty('Monte suas listas: o que levar, documentos necessários e tarefas antes da viagem.'));
+  },
+  lugares(t) {
+    const S = this.S, all = this.mine('lug'), f = S.lug;
+    const chip = (k, l, n) => `<button class="${f === k ? 'on' : ''}" data-tv="lug:${k}">${l} <small>${n}</small></button>`;
+    const grupos = this.LT.filter(([n]) => f === 'todos' || f === n).map(([n, i]) => {
+      const a = all.filter(x => x.tipo === n).sort((x, y) => (x.visitado ? 1 : 0) - (y.visitado ? 1 : 0) || x.nome.localeCompare(y.nome));
+      return a.length ? card(n, ul(a.map(x => `<li><input type="checkbox" ${x.visitado ? 'checked' : ''} data-tv="tg:lug:${x.id}" aria-label="Visitado"><div class="grow"><b class="${x.visitado ? 'done' : ''}">${esc(x.nome)}</b><small>${esc([x.end, x.obs].filter(Boolean).join(' · '))}</small></div>${x.link ? `<a class="btn sm ghost" href="${esc(x.link)}" target="_blank" rel="noopener">Abrir link</a>` : ''}${this.ed('lug', x)}</li>`)), '', 'tv_' + i) : '';
+    }).join('');
+    return this.tool(`${all.filter(x => x.visitado).length} de ${all.length} visitado(s)`, '<button class="btn" data-tv="new:lug">+ Novo lugar</button>') + `<div class="chips">${chip('todos', 'Todos', all.length)}${this.LT.map(([n]) => chip(n, n, all.filter(x => x.tipo === n).length)).join('')}</div>` + (grupos ? `<div class="grid">${grupos}</div>` : empty(all.length ? 'Nenhum lugar neste tipo.' : 'Salve restaurantes, pontos turísticos, lojas e outros lugares que quer conhecer.'));
+  },
+  diario(t) {
+    const a = this.mine('dia').sort((x, y) => (y.date || '').localeCompare(x.date || ''));
+    return this.tool(`${a.length} registro(s)`, '<button class="btn" data-tv="new:dia">+ Novo registro</button>') + (a.length ? `<div class="grid">${a.map(x => card(`${dm(x.date)}${x.titulo ? ' · ' + esc(x.titulo) : ''}`, `${x.texto ? `<p class="tv-t">${esc(x.texto)}</p>` : ''}${(x.fotos || []).length ? `<div class="tv-ph">${x.fotos.map(f => `<img class="tv-th" data-fid="${f.id}" data-tv="foto:${x.id}:${f.id}" alt="Foto">`).join('')}</div>` : ''}<div style="display:flex;gap:6px;margin-top:10px">${this.ed('dia', x)}</div>`, '', 'tv_note')).join('')}</div>` : empty('Registre experiências, observações e fotos de cada dia da viagem.'));
+  },
+  resumo() {
+    const all = this.L('trip'), T = Store.today(), st = s => all.filter(t => this.status(t) === s).sort((x, y) => (x.ini || '9999').localeCompare(y.ini || '9999'));
+    const pl = st('Planejada'), an = st('Em andamento'), co = st('Concluída').reverse();
+    if (!all.length) return empty('Cadastre sua primeira viagem em “Minhas viagens”.');
+    const f = an[0] || pl[0];
+    let dest = '';
+    if (f) {
+      const ck = this.L('chk').filter(x => x.trip === f.id), pend = ck.filter(x => !x.feito).length, orc = +f.orc || 0, g = this.gasto(f.id);
+      const rs = this.L('res').filter(x => x.trip === f.id && (!x.data || x.data >= T || (x.data2 && x.data2 >= T))).sort((x, y) => (x.data || '9999').localeCompare(y.data || '9999')).slice(0, 4);
+      dest = card(`${an[0] ? 'Em andamento' : 'Próxima viagem'} · ${esc(f.nome)}`, `<p class="meta" style="margin:0 0 10px">${this.range(f)}${this.quando(f) ? ' · ' + this.quando(f) : ''}</p>` + ul([
+        Work.li(this.ai('check') + ' Checklist', '', pend ? pend + ' pendente(s)' : ck.length ? 'Tudo pronto' : 'Sem itens'),
+        Work.li(this.ai('wallet') + ' Orçamento', '', orc ? `${this.brl(orc - g)} de saldo` : 'Não definido'),
+        ...rs.map(x => Work.li(this.ai(this.ic(this.RT, x.tipo)) + ' ' + esc(x.titulo), esc(x.local || ''), [this.fd(x.data), x.hora].filter(Boolean).join(' · ')))]) + `<div style="margin-top:10px">${this.b('open:' + f.id, 'Abrir viagem')}</div>`, 'c-blue', 'tv_compass');
+    }
+    const lst = (t, a, vazio, fn) => card(t, a.length ? ul(a.map(fn)) : empty(vazio), '', 'tv_plane');
+    return `<div class="grid">${card('Visão geral', `<div class="al-stat"><div><b>${pl.length}</b><small>planejadas</small></div><div><b>${an.length}</b><small>em andamento</small></div><div><b>${co.length}</b><small>concluídas</small></div></div>`, '', 'tv_chart')}${dest}
+      ${lst('Próximas viagens', pl, 'Nenhuma viagem planejada.', t => Work.li(esc(t.nome), this.range(t), this.quando(t), this.b('open:' + t.id, 'Abrir')))}
+      ${lst('Viagens concluídas', co, 'Nenhuma viagem concluída.', t => Work.li(esc(t.nome), this.range(t), this.gasto(t.id) ? this.brl(this.gasto(t.id)) : '', this.b('open:' + t.id, 'Abrir')))}</div>`;
+  },
+  /* ---------------- formulários ---------------- */
+  async photo(f) {
+    if (!/^image\//.test(f.type)) throw new Error(f.name + ': não é uma imagem');
+    if (f.size > 20 * 1048576) throw new Error(f.name + ': maior que 20 MB');
+    const p = await Ideas.prep(f), id = 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    await Files.put(id, p.blob); const back = await Files.get(id); if (!back || back.size !== p.blob.size) throw new Error(f.name + ': o navegador não confirmou o armazenamento');
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+    return { id, name: f.name, w: p.w, h: p.h, size: p.blob.size };
+  },
+  async setCapa(id, f) {
+    try { const o = await this.photo(f), old = (this.L('trip').find(t => t.id === id) || {}).capa; Store.update('vtrips', id, { capa: o }); if (old) Files.del(old.id).catch(() => { }); } catch (e) { notify('Não foi possível guardar a foto: ' + (e.message || e)); }
+    render();
+  },
+  async addFotos(id, files) {
+    const add = [], er = [];
+    for (const f of files) { try { add.push(await this.photo(f)); } catch (e) { er.push(e.message || String(e)); } }
+    const d = this.L('dia').find(x => x.id === id); if (d && add.length) Store.update('vdia', id, { fotos: [...(d.fotos || []), ...add] });
+    if (er.length) notify('Algumas fotos não foram adicionadas:\n' + er.join('\n')); render();
+  },
+  pos(x) { x = parseFloat(x); return x > 0 ? x : 0; },
+  form(k, id, pre = {}) {
+    const t = this.cur(), v = id ? this.L(k).find(x => x.id === id) : {}, T = Store.today(), nv = !id;
+    const base = t ? (t.ini || T) : T, opt = a => a.map(x => x[0]);
+    const FD = {
+      trip: ['viagem', [['nome', 'Destino', 'text', 0, 1], ['ini', 'Data de ida', 'date'], ['fim', 'Data de volta', 'date'], ['orc', 'Orçamento previsto (R$)', 'number'], ['status', 'Situação', 'select', [['auto', 'Automática (pelas datas)'], 'Planejada', 'Em andamento', 'Concluída']], ...(v.capa ? [['rmcapa', 'Foto de capa atual', 'select', [['', 'Manter'], ['1', 'Remover']]]] : []), ['obs', 'Observações', 'area']], { status: 'auto' }],
+      res: ['reserva', [['tipo', 'Tipo', 'select', opt(this.RT)], ['titulo', 'Nome', 'text', 0, 1], ['data', 'Data (entrada ou ida)', 'date'], ['data2', 'Data (saída ou volta)', 'date'], ['hora', 'Horário', 'time'], ['local', 'Local ou endereço', 'text'], ['cod', 'Código da reserva', 'text'], ['valor', 'Valor (R$)', 'number'], ['obs', 'Observações', 'area']], { tipo: 'Hospedagem', data: base }],
+      rot: ['atividade', [['nome', 'Atividade', 'text', 0, 1], ['date', 'Dia', 'date', 0, 1], ['hora', 'Horário', 'time'], ['local', 'Local', 'text'], ['obs', 'Anotações', 'area']], { date: base }],
+      gas: ['despesa', [['desc', 'Descrição', 'text', 0, 1], ['cat', 'Categoria', 'select', opt(this.GC)], ['valor', 'Valor (R$)', 'number', 0, 1], ['date', 'Data', 'date']], { cat: 'Alimentação', date: T }],
+      chk: ['item', [['grupo', 'Lista', 'select', opt(this.CG)], nv ? ['nomes', 'Itens (um por linha)', 'area'] : ['nome', 'Item', 'text', 0, 1]], { grupo: 'Levar' }],
+      lug: ['lugar', [['nome', 'Nome do lugar', 'text', 0, 1], ['tipo', 'Tipo', 'select', opt(this.LT)], ['end', 'Endereço ou região', 'text'], ['link', 'Link (opcional)', 'text'], ['obs', 'Observações', 'area']], { tipo: 'Ponto turístico' }],
+      dia: ['registro', [['date', 'Dia', 'date', 0, 1], ['titulo', 'Título', 'text'], ['texto', 'O que aconteceu', 'area']], { date: T }]
+    }[k];
+    Fin.dlg((id ? 'Editar ' : 'Novo(a) ') + FD[0], FD[1], { ...FD[2], ...pre, ...v }, d => {
+      const inp = $('#dlg input[type=file]'), files = inp ? [...inp.files] : [];
+      ['nome', 'titulo', 'desc'].forEach(x => { if (typeof d[x] === 'string') d[x] = d[x].trim(); });
+      if (k === 'trip') { if (!d.nome) return 'Informe o destino.'; if (d.ini && d.fim && d.fim < d.ini) return 'A volta não pode ser antes da ida.'; d.orc = this.pos(d.orc); }
+      if (k === 'res') { if (!d.titulo) return 'Informe o nome da reserva.'; if (d.data && d.data2 && d.data2 < d.data) return 'A saída não pode ser antes da entrada.'; d.valor = this.pos(d.valor); }
+      if (k === 'rot' && !d.nome) return 'Informe a atividade.';
+      if (k === 'gas') { if (!d.desc) return 'Informe a descrição.'; d.valor = this.pos(d.valor); if (!d.valor) return 'Informe um valor maior que zero.'; }
+      if (k === 'lug') { if (!d.nome) return 'Informe o nome do lugar.'; d.link = (d.link || '').trim(); if (d.link) { if (!/^[a-z][a-z0-9+.-]*:/i.test(d.link)) d.link = 'https://' + d.link; if (!/^https?:\/\//i.test(d.link)) return 'Use um link que comece com http:// ou https://'; } }
+      if (k === 'dia' && !d.titulo && !(d.texto || '').trim() && !files.length && !(v.fotos || []).length) return 'Escreva algo ou adicione uma foto.';
+      if (k === 'chk' && nv) {
+        const nomes = (d.nomes || '').split('\n').map(s => s.trim()).filter(Boolean); if (!nomes.length) return 'Informe ao menos um item.';
+        nomes.forEach(n => Store.add('vchk', { trip: t.id, grupo: d.grupo, nome: n, feito: false })); return;
+      }
+      if (k === 'chk' && !d.nome) return 'Informe o item.';
+      if (k !== 'trip') d.trip = t.id;
+      const rm = d.rmcapa === '1'; delete d.rmcapa;
+      const col = this.COL[k], rec = id ? (Store.update(col, id, d), { ...v, ...d, id }) : Store.add(col, { ...(k === 'rot' || k === 'chk' ? { feito: false } : k === 'lug' ? { visitado: false } : {}), ...d });
+      if (k === 'trip') {
+        if (id && v.nome && v.nome !== d.nome) Store.set('docs', Store.list('docs').map(x => ({ ...x, links: (x.links || []).map(l => l.k === 'viagem' && l.id === v.nome ? { ...l, id: d.nome } : l) })));
+        if (rm && v.capa) { Files.del(v.capa.id).catch(() => { }); Store.update('vtrips', id, { capa: null }); }
+        if (files[0]) this.setCapa(rec.id, files[0]);
+      }
+      if (k === 'dia' && files.length) this.addFotos(rec.id, files);
+    });
+    if (k === 'trip' || k === 'dia') {
+      const dl = $('#dlg'), lab = document.createElement('label'); lab.className = 'f';
+      lab.innerHTML = (k === 'trip' ? 'Foto de capa' : 'Fotos') + `<input type="file" accept="image/*" ${k === 'dia' ? 'multiple' : ''}>`; dl.querySelector('#ferr').before(lab);
+    }
+  },
+  foto(did, fid) {
+    const d = this.L('dia').find(x => x.id === did); if (!d) return;
+    const dl = $('#dlg'); dl.innerHTML = `<div class="lb"><div class="lbh"><b>${esc(d.titulo || dm(d.date))}</b><button class="btn sm ghost" id="lbx">Fechar</button></div><div class="lbi"><img data-fid="${fid}" alt="Foto"></div><div class="row"><button class="btn ghost" data-tv="rmfoto:${did}:${fid}">Remover foto</button></div></div>`;
+    dl.classList.add('wide'); dl.addEventListener('close', () => dl.classList.remove('wide'), { once: true }); dl.showModal(); $('#lbx').onclick = () => dl.close(); Ideas.hydrate();
+  },
+  del(k, id) {
+    const t = this.L('trip').find(x => x.id === id);
+    if (k === 'trip') return ask(`Excluir a viagem “${t.nome}” e tudo o que está nela?\nReservas, roteiro, despesas, checklist, lugares e diário serão apagados.`, () => {
+      ['res', 'rot', 'gas', 'chk', 'lug'].forEach(c => Store.set(this.COL[c], this.L(c).filter(x => x.trip !== id)));
+      this.L('dia').filter(x => x.trip === id).forEach(x => (x.fotos || []).forEach(f => Files.del(f.id).catch(() => { }))); Store.set('vdia', this.L('dia').filter(x => x.trip !== id));
+      if (t.capa) Files.del(t.capa.id).catch(() => { });
+      Store.set('docs', Store.list('docs').map(x => ({ ...x, links: (x.links || []).filter(l => !(l.k === 'viagem' && l.id === t.nome)) })));
+      Store.set('vtrips', this.L('trip').filter(x => x.id !== id)); this.S.view = 'lista'; render();
+    });
+    ask('Excluir este item?', () => {
+      if (k === 'dia') { const d = this.L('dia').find(x => x.id === id); (d.fotos || []).forEach(f => Files.del(f.id).catch(() => { })); }
+      Store.set(this.COL[k], this.L(k).filter(x => x.id !== id)); render();
+    });
+  },
+  act(a, k, id) {
+    const S = this.S;
+    if (a === 'view') { S.view = k; S.id = null; }
+    else if (a === 'fil') S.fil = k;
+    else if (a === 'open') { S.view = 'trip'; S.id = k; S.tab = 'detalhes'; S.lug = 'todos'; scrollTo(0, 0); }
+    else if (a === 'back') { S.view = 'lista'; S.id = null; }
+    else if (a === 'tab') S.tab = k;
+    else if (a === 'lug') S.lug = k;
+    else if (a === 'new') return this.form(k);
+    else if (a === 'nrot') return this.form('rot', null, { date: k });
+    else if (a === 'edit') return this.form(k, id);
+    else if (a === 'del') return this.del(k, id);
+    else if (a === 'foto') return this.foto(k, id);
+    else if (a === 'rmfoto') { $('#dlg').close(); return ask('Remover esta foto?', () => { const d = this.L('dia').find(x => x.id === k); Files.del(id).catch(() => { }); Store.update('vdia', k, { fotos: (d.fotos || []).filter(f => f.id !== id) }); render(); }, 'Remover'); }
+    else if (a === 'tg') { const f = k === 'lug' ? 'visitado' : 'feito', x = this.L(k).find(y => y.id === id); Store.update(this.COL[k], id, { [f]: !x[f] }); }
+    render();
+  }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-tv]'); if (b) Trips.act(...b.dataset.tv.split(':')); });
 </script>
 <script>
 /* HÁBITOS E ROTINA — coleções: 'habits' (hábitos; compatível com os já existentes) e 'hlog' (registros por dia, um por hábito/data).
@@ -2161,8 +2994,8 @@ const Hab = {
     <label class="f">Incremento rápido (opcional)<input name="passo" type="number" step="any" min="0" value="${v.passo || ''}"></label>
     <div class="two"><label class="f">Horário (opcional)<input name="hora" type="time" value="${v.hora || ''}"></label><label class="f">Período da rotina<select name="periodo">${o(this.PO.map(k => [k, this.PER[k]]), v.periodo || 'dia')}</select></label></div>
     <label class="f">Data de início<input name="inicio" type="date" value="${v.inicio}"></label>
-    <p class="empty" id="herr" hidden></p><div class="row"><button type="button" class="btn ghost" id="cancel">Cancelar</button><button class="btn">Salvar</button></div></form>`;
-    const F = $('#hfrm'), upd = () => d.querySelectorAll('[data-f]').forEach(x => x.hidden = x.dataset.f !== F.freq.value); upd(); F.freq.onchange = upd; d.showModal(); $('#cancel').onclick = () => d.close();
+    <p class="empty" id="herr" hidden></p><div class="row">${id ? '<button type="button" class="btn ghost" id="hdel">Excluir hábito</button>' : ''}<button type="button" class="btn ghost" id="cancel">Cancelar</button><button class="btn">Salvar</button></div></form>`;
+    const F = $('#hfrm'), upd = () => d.querySelectorAll('[data-f]').forEach(x => x.hidden = x.dataset.f !== F.freq.value); upd(); F.freq.onchange = upd; d.showModal(); $('#cancel').onclick = () => d.close(); if ($('#hdel')) $('#hdel').onclick = () => { d.close(); this.remove(this.G(id)); };
     F.onsubmit = e => {
       e.preventDefault(); const f = new FormData(F), err = m => { const x = $('#herr'); x.textContent = m; x.hidden = false; }, g = k => (f.get(k) || '').trim(), t = g('title'), fr = g('freq'), dias = f.getAll('dias').map(Number);
       if (!t) return err('Informe o nome do hábito.'); if (fr === 'dias' && !dias.length) return err('Escolha pelo menos um dia da semana.'); if (!g('inicio')) return err('Informe a data de início.');
@@ -2180,7 +3013,7 @@ const Hab = {
     return `<li class="hb ${s}"><button class="hchk ${s}" data-hab="tgl:${h.id}:${d}" aria-label="${s === 'f' ? 'Desmarcar' : 'Concluir'} ${esc(h.title)}">${this.sym(s)}</button>
       <div class="grow"><b class="${s === 'f' ? 'done' : ''}">${esc(h.title)}</b><small>${[h.hora, h.freq === 'semanal' ? `${this.wdone(h, d)}/${h.vezes || 1} nesta semana` : '', s === 'n' ? 'não realizado' : ''].filter(Boolean).join(' · ')}</small>
       ${num ? `<div class="bar big"><i style="width:${pc}%"></i></div><small>${+v.toFixed(2)} de ${h.meta} ${esc(h.unidade)} · ${pc}%${v >= h.meta ? ' · meta atingida' : ''}</small><div class="acts" style="margin:6px 0 0">${b(`add:${h.id}:${d}:${this.step(h)}`, `+ ${this.step(h)} ${esc(h.unidade)}`)}${b(`adj:${h.id}:${d}`, 'Ajustar')}${(r.parts || []).length ? b(`undo:${h.id}:${d}`, 'Desfazer') : ''}</div>` : ''}</div>
-      ${b(`no:${h.id}:${d}`, s === 'n' ? 'Desfazer' : 'Não fiz')}${b('edit:' + h.id, 'Editar')}</li>`;
+      ${b(`no:${h.id}:${d}`, s === 'n' ? 'Desfazer' : 'Não fiz')}${b('edit:' + h.id, 'Editar')}${b('del:' + h.id, 'Excluir')}</li>`;
   },
   head(p) { return `<header class="page-head"><i class="ci lg">${ico(p[2])}</i><h1>${p[1]}</h1><p>${p[3]}</p></header>`; },
   page(p) {
@@ -2260,7 +3093,7 @@ document.addEventListener('visibilitychange', () => { const t = Store.today(); i
    de um aparelho a outro sem nuvem. Os ids dos registros e dos anexos são preservados, então todos os vínculos continuam valendo. */
 const Backup = {
   FORMATO: 1, enc: new TextEncoder(),
-  NOMES: { htreinos: 'Treinos', hrotina: 'Rotina', hconsultas: 'Consultas', hexames: 'Exames', hmeds: 'Medicamentos', hbem: 'Bem-estar', tasks: 'Tarefas', events: 'Compromissos', habits: 'Hábitos', hlog: 'Registros de hábitos', transactions: 'Lançamentos', projects: 'Projetos', wclients: 'Clientes', wjobs: 'Projetos profissionais', wprops: 'Propostas', wcontracts: 'Contratos', wpays: 'Pagamentos', wmeets: 'Reuniões', sdisc: 'Disciplinas', sacts: 'Trabalhos acadêmicos', sexams: 'Provas', ssess: 'Estudos', smats: 'Materiais', sread: 'Leituras', imural: 'Referências', iideas: 'Ideias', icolls: 'Coleções', iwish: 'Desejos', ishop: 'Produtos', ishopcat: 'Categorias de compras' },
+  NOMES: { vtrips: 'Viagens', vres: 'Reservas de viagem', vrot: 'Roteiro de viagem', vgas: 'Despesas de viagem', vchk: 'Checklist de viagem', vlug: 'Lugares salvos', vdia: 'Diário de viagem', amenu: 'Cardápio', arec: 'Receitas', acompras: 'Lista de compras', afoods: 'Meus alimentos', htreinos: 'Treinos', hrotina: 'Rotina', hconsultas: 'Consultas', hexames: 'Exames', hmeds: 'Medicamentos', hbem: 'Bem-estar', balAdj: 'Ajustes de saldo', hplano: 'Programação de treinos', tasks: 'Tarefas', events: 'Compromissos', habits: 'Hábitos', hlog: 'Registros de hábitos', transactions: 'Lançamentos', projects: 'Projetos', wclients: 'Clientes', wjobs: 'Projetos profissionais', wprops: 'Propostas', wcontracts: 'Contratos', wpays: 'Pagamentos', wmeets: 'Reuniões', sdisc: 'Disciplinas', sacts: 'Trabalhos acadêmicos', sexams: 'Provas', ssess: 'Estudos', smats: 'Materiais', sread: 'Leituras', imural: 'Referências', iideas: 'Ideias', icolls: 'Coleções', iwish: 'Desejos', ishop: 'Produtos', ishopcat: 'Categorias de compras' },
   mb(n) { return n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(1) + ' MB'; },
   atuais() { const o = {}; Object.keys(localStorage).filter(k => k.startsWith('planner:')).sort().forEach(k => o[k] = localStorage.getItem(k)); return o; },
   contar(ch) { const o = []; Object.keys(ch).forEach(k => { const n = k.slice(8); if (n === 'ag_fired') return; try { const v = JSON.parse(ch[k]); if (Array.isArray(v) && v.length) o.push([this.NOMES[n] || n, v.length]); } catch (e) { } }); return o; },
@@ -2356,9 +3189,9 @@ const Backup = {
   },
   card() {
     setTimeout(() => this.fillInfo(), 0); const m = Store.get('backup_meta', null);
-    return card('Backup e transferência', `<p style="margin:0 0 10px;font-size:14px">Seus dados ficam <b>só neste aparelho</b>. Para levar do computador para o celular: <b>exporte</b> um backup aqui, passe o arquivo para o outro aparelho e <b>importe</b> lá.</p><p class="meta" id="bkinfo" style="margin:0 0 12px">Calculando…</p>
+    return card('Backup e transferência', `<p class="meta" id="bkinfo" style="margin:0 0 12px">Calculando…</p>
       <div class="row" style="justify-content:flex-start;margin-top:0;flex-wrap:wrap"><button class="btn" data-bk="export">Exportar backup</button><button class="btn ghost" data-bk="import">Importar backup</button></div><input type="file" id="bkfile" hidden accept=".json,application/json">
-      <p class="meta" style="margin:12px 0 0;white-space:normal">${m && m.ultimo ? 'Último backup feito aqui: ' + new Date(m.ultimo).toLocaleString('pt-BR') + '. ' : 'Nenhum backup feito neste aparelho ainda. '}Importar substitui os dados do aparelho. O arquivo contém seus dados pessoais: guarde-o com cuidado.</p>`, '', 'folder');
+      <p class="meta" style="margin:12px 0 0;white-space:normal">${m && m.ultimo ? 'Último backup: ' + new Date(m.ultimo).toLocaleString('pt-BR') + '. ' : ''}Importar substitui os dados deste aparelho.</p>`, '', 'folder');
   }
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-bk]'); if (!b) return; if (b.dataset.bk === 'export') Backup.onExport(b); else document.getElementById('bkfile').click(); });
@@ -2851,7 +3684,7 @@ const PLANOS = {
 /* ESPIRITUALIDADE — parte 3: núcleo e Lei da Atração. Coleções: la_*, fe_* (Store). Imagens do mural: Files (IndexedDB). */
 const Esp = {
   S: { area: (Store.get('esp_ui', {}) || {}).area || 'fe', fe: 'liturgia', la: 'mural', d: Store.today(), painel: '', lcat: '', vtipo: '', gfav: false, orcat: '', advY: null, advSel: '', calM: '', bib: 'hoje', int: 'abertos', abrir: {} },
-  FE: [['liturgia', 'Liturgia diária'], ['homilia', 'Homilia'], ['calendario', 'Calendário litúrgico'], ['advento', 'Advento'], ['oracoes', 'Orações'], ['biblia', 'Leitura bíblica'], ['intencoes', 'Pedidos e gratidão']],
+  FE: [['liturgia', 'Liturgia diária'], ['homilia', 'Homilia'], ['advento', 'Advento'], ['oracoes', 'Orações'], ['biblia', 'Leitura bíblica'], ['intencoes', 'Pedidos e gratidão']],
   LA: [['mural', 'Mural de sonhos'], ['afirmacoes', 'Afirmações'], ['visualizacao', 'Visualização'], ['gratidao', 'Gratidão'], ['metas', 'Metas e desejos'], ['rotina', 'Rotina diária']],
   _u: {},
   L(c) { return Store.list(c); }, G(c, id) { return this.L(c).find(x => x.id === id); },
@@ -2899,7 +3732,7 @@ const Esp = {
   /* ---------- página ---------- */
   page(p) {
     const S = this.S, fe = S.area === 'fe', tabs = fe ? this.FE : this.LA, cur = fe ? S.fe : S.la;
-    const sw = `<div class="espareas"><button class="${fe ? 'on' : ''}" data-e="area:fe"><i class="ci">${ico('cross')}</i><span><b>Fé Católica</b><small>Liturgia, calendário, orações e Bíblia</small></span></button><button class="${!fe ? 'on' : ''}" data-e="area:la"><i class="ci">${ico('target')}</i><span><b>Lei da Atração</b><small>Sonhos, afirmações, gratidão e metas</small></span></button></div>`;
+    const sw = `<div class="espareas"><button class="${fe ? 'on' : ''}" data-e="area:fe"><i class="ci">${ico('cross')}</i><span><b>Fé Católica</b></span></button><button class="${!fe ? 'on' : ''}" data-e="area:la"><i class="ci">${ico('target')}</i><span><b>Lei da Atração</b></span></button></div>`;
     const ch = `<div class="chips">${tabs.map(t => `<button class="${cur === t[0] ? 'on' : ''}" data-e="tab:${t[0]}">${t[1]}</button>`).join('')}</div>`;
     let body;
     try { body = this[cur](); } catch (e) { body = card('Não foi possível exibir esta aba', empty('Ocorreu um erro: ' + esc(e.message || e)), '', 'cross'); }
@@ -2978,7 +3811,7 @@ const Esp = {
     const S = this.S, arr = this.L('la_grat').filter(x => !S.gfav || x.fav).sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id));
     const dias = [...new Set(arr.map(x => x.date))];
     const bar = `<div class="toolbar"><span class="meta">${this.L('la_grat').length} registro(s) no histórico</span><span style="display:flex;gap:8px"><button class="btn ghost" data-e="togfav">${S.gfav ? '★ Só favoritos' : '☆ Favoritos'}</button><button class="btn" data-e="newgrat">+ Registrar gratidão</button></span></div>`;
-    const lst = dias.length ? dias.map(d => card(`${WD[ddow(d)]}, ${this.fmt(d)}`, ul(arr.filter(x => x.date === d).map(x => `<li><div class="grow"><b>${esc(x.texto)}</b></div><button class="btn sm ghost" data-e="star:la_grat:${x.id}">${x.fav ? '★' : '☆'}</button><button class="btn sm ghost" data-e="delc:la_grat:${x.id}">Excluir</button></li>`)), '', 'check')).join('') : card('Diário de gratidão', empty('Registre diariamente motivos pelos quais você é grata. Pequenos motivos contam.'), '', 'check');
+    const lst = dias.length ? dias.map(d => card(`${WD[ddow(d)]}, ${this.fmt(d)}`, ul(arr.filter(x => x.date === d).map(x => `<li><div class="grow"><b>${esc(x.texto)}</b></div><button class="btn sm ghost" data-e="star:la_grat:${x.id}">${x.fav ? '★' : '☆'}</button><button class="btn sm ghost" data-mini="la_grat:${x.id}">Editar</button><button class="btn sm ghost" data-e="delc:la_grat:${x.id}">Excluir</button></li>`)), '', 'check')).join('') : card('Diário de gratidão', empty('Registre diariamente motivos pelos quais você é grata. Pequenos motivos contam.'), '', 'check');
     return bar + `<div class="grid">${lst}</div>`;
   },
   gratForm() { this.form({ t: 'Registrar gratidão', intro: 'Escreva um motivo por linha.', f: [['date', 'Data', 'date'], ['textos', 'Hoje sou grata por…', 'area', 5]], v: { date: this.hoje() }, ok: v => { const ls = v.textos.split('\n').map(s => s.trim()).filter(Boolean); if (!ls.length) return 'Escreva ao menos um motivo.'; ls.forEach(t => Store.add('la_grat', { texto: t, date: v.date || this.hoje(), fav: false })); if (this._after) { this._after(); this._after = null; } else if ((v.date || this.hoje()) === this.hoje()) this.la_set(this.hoje(), { grat: true }); } }); },
@@ -2987,8 +3820,8 @@ const Esp = {
   acaoOk(m, a) { if (a.taskId) { const t = this.tarefas().find(x => x.id === a.taskId); if (t) return t.status === 'concluída'; } return !!a.done; },
   metas() {
     const arr = this.L('la_metas').sort((a, b) => (a.status === 'realizado') - (b.status === 'realizado') || (a.prazo || '9').localeCompare(b.prazo || '9')), hj = this.hoje();
-    const bar = `<div class="toolbar"><span class="meta">As ações enviadas para Tarefas aparecem também na seção Tarefas e no resumo “Metas” do Início.</span><button class="btn" data-e="newmeta">+ Nova meta ou desejo</button></div>`;
-    const lst = arr.length ? arr.map(m => { const ac = m.acoes || [], n = ac.filter(a => this.acaoOk(m, a)).length, pct = ac.length ? Math.round(n / ac.length * 100) : (m.status === 'realizado' ? 100 : 0), dl = m.prazo ? ddiff(m.prazo, hj) : null; return `<section class="card ${m.status === 'realizado' ? 'c-yel' : ''}"><div class="ch"><h2>${esc(m.titulo)}</h2><span class="tag" style="margin-left:auto">${esc(m.cat)}</span></div>${m.desc ? `<p>${esc(m.desc)}</p>` : ''}<p class="meta" style="white-space:normal">${m.prazo ? `Prazo: ${this.fmt(m.prazo)} · ${dl < 0 ? 'prazo vencido' : dl === 0 ? 'é hoje' : `faltam ${dl} dia(s)`}` : 'Sem prazo definido'} · ${m.status === 'realizado' ? 'Realizado ✓' : 'Em andamento'}</p><div class="bar big"><i style="width:${pct}%"></i></div><small>${n} de ${ac.length} pequenas ações · ${pct}%</small>${ac.length ? ul(ac.map((a, i) => { const t = a.taskId ? this.tarefas().find(x => x.id === a.taskId) : null; return `<li><input type="checkbox" ${this.acaoOk(m, a) ? 'checked' : ''} ${t ? 'disabled' : ''} data-e="acao:${m.id}:${i}" aria-label="Concluir ação"><div class="grow"><b>${esc(a.t)}</b>${t ? `<small>Em Tarefas: ${esc(t.status)}</small>` : ''}</div>${t ? '' : `<button class="btn sm ghost" data-e="acaotask:${m.id}:${i}">Enviar para Tarefas</button>`}<button class="btn sm ghost" data-e="acaodel:${m.id}:${i}">✕</button></li>`; })) : ''}<div class="acts"><button class="btn sm ghost" data-e="newacao:${m.id}">+ Pequena ação</button><button class="btn sm ghost" data-e="metaok:${m.id}">${m.status === 'realizado' ? 'Reabrir' : 'Marcar como realizado'}</button><button class="btn sm ghost" data-e="editmeta:${m.id}">Editar</button><button class="btn sm ghost" data-e="delc:la_metas:${m.id}">Excluir</button></div></section>`; }).join('') : card('Metas e desejos', empty('Registre um objetivo, defina um prazo e quebre-o em pequenas ações.'), '', 'target');
+    const bar = `<div class="toolbar"><span class="meta">As ações enviadas para Tarefas aparecem também na seção Tarefas </span><button class="btn" data-e="newmeta">+ Nova meta ou desejo</button></div>`;
+    const lst = arr.length ? arr.map(m => { const ac = m.acoes || [], n = ac.filter(a => this.acaoOk(m, a)).length, pct = ac.length ? Math.round(n / ac.length * 100) : (m.status === 'realizado' ? 100 : 0), dl = m.prazo ? ddiff(m.prazo, hj) : null; return `<section class="card ${m.status === 'realizado' ? 'c-yel' : ''}"><div class="ch"><h2>${esc(m.titulo)}</h2><span class="tag" style="margin-left:auto">${esc(m.cat)}</span></div>${m.desc ? `<p>${esc(m.desc)}</p>` : ''}<p class="meta" style="white-space:normal">${m.prazo ? `Prazo: ${this.fmt(m.prazo)} · ${dl < 0 ? 'prazo vencido' : dl === 0 ? 'é hoje' : `faltam ${dl} dia(s)`}` : 'Sem prazo definido'} · ${m.status === 'realizado' ? 'Realizado ✓' : 'Em andamento'}</p><div class="bar big"><i style="width:${pct}%"></i></div><small>${n} de ${ac.length} pequenas ações · ${pct}%</small>${ac.length ? ul(ac.map((a, i) => { const t = a.taskId ? this.tarefas().find(x => x.id === a.taskId) : null; return `<li><input type="checkbox" ${this.acaoOk(m, a) ? 'checked' : ''} ${t ? 'disabled' : ''} data-e="acao:${m.id}:${i}" aria-label="Concluir ação"><div class="grow"><b>${esc(a.t)}</b>${t ? `<small>Em Tarefas: ${esc(t.status)}</small>` : ''}</div>${t ? '' : `<button class="btn sm ghost" data-e="acaotask:${m.id}:${i}">Enviar para Tarefas</button>`}<button class="btn sm ghost" data-mini="acao:${m.id}:${i}">Editar</button><button class="btn sm ghost" data-e="acaodel:${m.id}:${i}">✕</button></li>`; })) : ''}<div class="acts"><button class="btn sm ghost" data-e="newacao:${m.id}">+ Pequena ação</button><button class="btn sm ghost" data-e="metaok:${m.id}">${m.status === 'realizado' ? 'Reabrir' : 'Marcar como realizado'}</button><button class="btn sm ghost" data-e="editmeta:${m.id}">Editar</button><button class="btn sm ghost" data-e="delc:la_metas:${m.id}">Excluir</button></div></section>`; }).join('') : card('Metas e desejos', empty('Registre um objetivo, defina um prazo e quebre-o em pequenas ações.'), '', 'target');
     return bar + `<div class="grid">${lst}</div>`;
   },
   metaForm(id) { const x = id ? this.G('la_metas', id) : { cat: LA_CATS[0] }; this.form({ t: id ? 'Editar meta ou desejo' : 'Nova meta ou desejo', v: x, f: [['titulo', 'Meta ou desejo', 'text'], ['cat', 'Categoria', 'sel', LA_CATS], ['prazo', 'Prazo (opcional)', 'date'], ['desc', 'Descrição', 'area', 2]], ok: v => { if (!v.titulo) return 'Informe a meta.'; const r = { titulo: v.titulo, cat: v.cat, prazo: v.prazo, desc: v.desc }; id ? Store.update('la_metas', id, r) : Store.add('la_metas', { ...r, status: 'ativo', acoes: [], date: this.hoje() }); } }); },
@@ -3051,11 +3884,10 @@ Object.assign(Esp, {
     const warn = I.br ? `<p class="empty" style="white-space:normal">No Brasil celebra-se hoje <b>${esc(I.nome)}</b>, data própria do calendário brasileiro. A fonte usada segue o calendário dos EUA e as leituras abaixo podem não corresponder: confirme na CNBB.</p>` : '';
     const rd = c && c.r ? ul([this.rr('Primeira leitura', c.r.firstReading), this.rr('Salmo', c.r.psalm), this.rr('Segunda leitura', c.r.secondReading), this.rr('Evangelho', c.r.gospel)]) : '';
     const links = `<div class="acts"><a class="btn sm" href="https://www.cnbb.org.br/liturgia-diaria/" target="_blank" rel="noopener">Ler os textos completos (CNBB)</a>${c && c.link ? `<a class="btn sm ghost" href="${esc(c.link)}" target="_blank" rel="noopener">USCCB (inglês)</a>` : ''}<button class="btn sm ghost" data-e="agenda:lit">Adicionar à Agenda</button></div>`;
-    const read = card('Leituras do dia', warn + rd + this.status(d) + `<p class="meta" style="white-space:normal">Referências com a numeração da fonte; os textos completos em português estão na CNBB.</p>` + links, '', 'cross');
-    const refl = card('Reflexão sobre as leituras', `<p class="meta" style="white-space:normal">Comentários de fontes católicas: <a href="https://www.cnbb.org.br/liturgia-diaria/" target="_blank" rel="noopener">liturgia diária da CNBB</a>. Escreva abaixo a sua própria reflexão.</p><label class="f">Minha reflexão<textarea rows="4" data-dia="reflexao" placeholder="O que esta Palavra diz à minha vida hoje?">${esc(dia.reflexao || '')}</textarea></label>`, '', 'check');
+    const read = card('Leituras do dia', warn + rd + this.status(d) + `` + links, '', 'cross');
+    const refl = card('Reflexão sobre as leituras', `<label class="f">Minha reflexão<textarea rows="4" data-dia="reflexao" placeholder="O que esta Palavra diz à minha vida hoje?">${esc(dia.reflexao || '')}</textarea></label>`, '', 'check');
     const reg = card('Meu registro do dia', `<ul class="list"><li><input type="checkbox" ${dia.lido ? 'checked' : ''} data-e="dchk:lido" aria-label="Li as leituras"><div class="grow"><b>Li as leituras do dia</b></div></li><li><input type="checkbox" ${dia.terco ? 'checked' : ''} data-e="dchk:terco" aria-label="Rezei o terço"><div class="grow"><b>Rezei o terço</b></div></li><li><input type="checkbox" ${dia.missa ? 'checked' : ''} data-e="dchk:missa" aria-label="Participei da Missa"><div class="grow"><b>Participei da Santa Missa</b></div></li></ul>`, '', 'check');
-    const hab = card('Hábitos e lembretes', `<div class="acts"><button class="btn sm ghost" data-e="habito:liturgia">Hábito: liturgia diária</button><button class="btn sm ghost" data-e="habito:terco">Hábito: rezar o terço</button><button class="btn sm ghost" data-e="habito:biblia">Hábito: leitura bíblica</button><button class="btn sm ghost" data-e="habito:manha">Hábito: oração da manhã</button><button class="btn sm ghost" data-e="habito:noite">Hábito: oração da noite</button></div><div class="acts"><button class="btn sm ghost" data-e="agenda:lembrete">Lembrete diário na Agenda</button></div>`, '', 'target');
-    return this.nav() + hero + `<div style="height:14px"></div><div class="grid">${read}${refl}${reg}${hab}</div>`;
+    return this.nav() + hero + `<div style="height:14px"></div><div class="grid">${read}${refl}${reg}</div><details class="card lit-cal" ${this.S.calOpen ? 'open' : ''}><summary>Calendário litúrgico · ${esc(I.s)}</summary>${this.calendario()}</details>`;
   },
   homilia() {
     const d = this.S.d, I = Lit.info(d), c = this.cache()[d], dia = this.dia(d), ev = c && c.r && c.r.gospel ? Lit.pt(c.r.gospel) : '';
@@ -3083,7 +3915,7 @@ Object.assign(Esp, {
     const ls = card('Celebrações do mês', ul([...lista, ...dom].sort((a, b) => a.d.localeCompare(b.d)).map(f => `<li class="clk" data-e="godia:${f.d}"><div class="grow"><b>${esc(f.santo || f.nome)}</b><small>${f.wd}, ${P2(+f.d.slice(8))}/${f.d.slice(5, 7)} · ${RANK[f.rank] || ''}${f.preceito ? ' · dia de preceito' : ''}</small></div>${this.dot(f.cor)}</li>`)) || empty('Sem celebrações.'), '', 'check');
     const nat0 = `${y - 1}-12-25`, P = Lit.K(y - 1), ts = [['Natal (do ano anterior)', nat0, K.bat], ['Tempo Comum', dadd(K.bat, 1), dadd(K.cinzas, -1)], ['Quaresma', K.cinzas, dadd(K.quinta, -1)], ['Tríduo Pascal', K.quinta, K.sabado], ['Páscoa até Pentecostes', K.E, K.pent], ['Tempo Comum', dadd(K.pent, 1), dadd(K.adv, -1)], ['Advento', K.adv, `${y}-12-24`], ['Natal', `${y}-12-25`, `${y}-12-31 (…)`]];
     const fx = card(`Tempos e celebrações móveis de ${y}`, ul([...ts.map(t => `<li><div class="grow"><b>${t[0]}</b><small>${this.fmt(t[1])} a ${t[2].includes('(') ? 'Batismo do Senhor do ano seguinte' : this.fmt(t[2])}</small></div></li>`), ...[['Quarta-feira de Cinzas', K.cinzas], ['Domingo de Ramos', K.ramos], ['Quinta-feira Santa', K.quinta], ['Sexta-feira Santa', K.sexta], ['Páscoa', K.E], ['Ascensão (Brasil: domingo)', K.asc], ['Pentecostes', K.pent], ['Santíssima Trindade', K.trind], ['Corpus Christi (Brasil: quinta-feira)', K.corpus], ['Sagrado Coração de Jesus', K.sc], ['Cristo Rei', K.rei], ['1º Domingo do Advento', K.adv], ['Epifania (Brasil: domingo)', K.ep], ['Batismo do Senhor', K.bat]].sort((a, b) => a[1].localeCompare(b[1])).map(t => `<li class="clk" data-e="godia:${t[1]}"><div class="grow"><b>${t[0]}</b></div><span class="meta">${this.fmt(t[1])}</span></li>`)]) + `<p class="meta" style="white-space:normal">Dias de preceito no Brasil: domingos, 25 de dezembro, 1º de janeiro, Corpus Christi e 8 de dezembro (CNBB). Datas calculadas pela regra da Páscoa e pelo calendário do Brasil; memórias próprias de dioceses e facultativas não estão todas incluídas. Calendário completo: <a href="https://gcatholic.org/calendar/${y}/BR-pt" target="_blank" rel="noopener">GCatholic (Brasil)</a>.</p>`, '', 'cross');
-    return `<div class="grid">${atual}${prox}${mc}${ls}${fx}</div>`;
+    return `<div class="grid">${prox}${mc}${ls}${fx}</div>`;
   },
   /* ---- Advento ---- */
   advento() {
@@ -3170,7 +4002,7 @@ Object.assign(Esp, {
       case 'newmeta': this.metaForm(); break; case 'editmeta': this.metaForm(x); break; case 'newacao': this.acaoForm(x); break; case 'acaotask': this.acaoTask(x, +y); break;
       case 'metaok': { const m = this.G('la_metas', x); Store.update('la_metas', x, { status: m.status === 'realizado' ? 'ativo' : 'realizado' }); render_keep(); break; }
       case 'acao': { const m = this.G('la_metas', x); Store.update('la_metas', x, { acoes: m.acoes.map((q, i) => i === +y ? { ...q, done: !q.done } : q) }); render_keep(); break; }
-      case 'acaodel': { const m = this.G('la_metas', x); Store.update('la_metas', x, { acoes: m.acoes.filter((q, i) => i !== +y) }); render_keep(); break; }
+      case 'acaodel': ask('Excluir esta ação?', () => { const m = this.G('la_metas', x); Store.update('la_metas', x, { acoes: m.acoes.filter((q, i) => i !== +y) }); render_keep(); }); break;
       case 'rotonoff': Store.set('la_rot', { on: !(Store.get('la_rot', {}) || {}).on }); render_keep(); break;
       case 'dia': S.d = +x ? dadd(S.d, +x) : this.hoje(); render_keep(); break;
       case 'godia': S.d = x; S.fe = 'liturgia'; S.area = 'fe'; render_keep(); scrollTo(0, 0); break;
@@ -3225,22 +4057,23 @@ window.Esp = Esp;
 /* Páginas do menu: [id, título, ícone, descrição, o que virá nas próximas etapas] */
 const PAGES = [
   ['inicio','Início','home','Sua visão geral do dia e da vida.',[]],
-  ['organizacao','Minha organização','grid','O centro das suas áreas de vida e rotinas.',['Áreas da vida e prioridades','Revisão semanal','Notas rápidas']],
   ['agenda','Agenda e calendário','cal','Compromissos do dia, da semana e do mês.',['Calendário mensal e semanal','Compromissos recorrentes','Conexão com o Google Agenda']],
-  ['tarefas','Tarefas e pendências','check','Tudo o que precisa ser feito, com prazos e prioridades.',['Lista completa com filtros','Prazos e prioridades','Pendências atrasadas']],
+  ['tarefas','Tarefas','check','Tudo o que precisa ser feito, com prazos e prioridades.',['Calendário semanal','Prazos e prioridades','Tarefas atrasadas']],
   ['financeiro','Financeiro','wallet','Receitas, despesas e contas, cadastradas por você.',['Receitas e despesas do mês','Contas a pagar','Categorias e resumo mensal']],
   ['habitos','Hábitos e rotina','loop','Hábitos diários e rotinas de manhã e noite.',['Cadastro de hábitos','Marcação diária','Sequência de dias']],
-  ['saude','Saúde e rotina','heart','Treinos, rotina, consultas, exames, medicamentos e bem-estar.',['Consultas e exames','Medicamentos','Registro de bem-estar']],
-  ['alimentacao','Alimentação','fork','Cardápio da semana, receitas e lista de compras.',['Cardápio semanal','Receitas','Lista de compras']],
+  ['alimentacao','Alimentação','fork','Cardápio da semana, receitas, lista de compras e resumo alimentar.',['Cardápio semanal','Receitas','Lista de compras','Meus alimentos','Resumo alimentar']],
+  ['treinos','Treinos','dumbbell','Plano semanal, fichas de exercícios e acompanhamento.',[]],
+  ['saude','Saúde','heart','Consultas, exames e medicamentos.',['Consultas e exames','Medicamentos']],
   ['espiritualidade','Espiritualidade','cross','Fé católica e Lei da Atração, cada uma com sua própria organização.',[]],
   ['estudos','Estudos e faculdade','cap','Disciplinas, trabalhos, provas e horários.',['Disciplinas e horários','Trabalhos e provas','Plano de estudo']],
   ['trabalho','Trabalho e clientes','case','Clientes, entregas e rotina profissional.',['Cadastro de clientes','Entregas e prazos','Anotações de reuniões']],
   ['ideias','Ideias e inspirações','bulb','Um lugar para guardar o que inspira você.',['Ideias soltas','Coleções de inspirações','Links e referências']],
-  ['viagens','Viagens','plane','Roteiros, reservas e lista de itens.',['Roteiros','Reservas e datas','Lista de mala']],
+  ['viagens','Viagens','plane','Roteiros, reservas, finanças, checklist e diário de cada viagem.',['Roteiros','Reservas e datas','Lista de mala']],
   ['documentos','Documentos','doc','Biblioteca digital de arquivos: guarde, organize, abra, baixe e reutilize.',[]],
   ['configuracoes','Configurações','sliders','Ajustes do seu planner.',[]]
 ];
 const ICON = {
+  dumbbell:'M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12',
   home:'M3 11l9-8 9 8M5 10v10h14V10', grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', check:'M5 12l4 4 10-10', folder:'M3 7h6l2 2h10v10H3z',
   target:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z', wallet:'M3 7h18v12H3zM3 11h18M16 15h2',
@@ -3310,9 +4143,9 @@ function timeline() {
 /* Cabeçalho */
 function topbar() {
   const nome = Store.get('settings', {}).nome || '', hoje = Store.today();
-  const late = Tasks.open().filter(t => t.due && t.due < hoje).length + Fin.upcoming(7).length;
+  const foto = Store.get('settings', {}).foto;
   return `<div class="top"><div class="search"><label><span class="sb">${ico('search')}</span><input id="q" type="search" placeholder="Buscar tarefas e compromissos" autocomplete="off" aria-label="Buscar"></label><div id="qres" hidden></div></div>
-  <div class="topr"><a class="ib" href="#tarefas" title="Pendências e contas a vencer" aria-label="Notificações">${ico('bell')}${late ? `<b>${late}</b>` : ''}</a><a class="ib hide-m" href="#configuracoes" aria-label="Configurações">${ico('sliders')}</a><a class="ib" href="#configuracoes" aria-label="Perfil">${nome ? esc(nome[0].toUpperCase()) : ico('user')}</a></div></div>`;
+  <div class="topr"><a class="ib hide-m" href="#configuracoes" aria-label="Configurações">${ico('sliders')}</a><a class="ib ibp" href="#configuracoes" aria-label="Perfil" title="Perfil">${foto ? `<img src="${foto}" alt="Foto do perfil">` : nome ? esc(nome[0].toUpperCase()) : ico('user')}</a></div></div>`;
 }
 
 /* Página inicial */
@@ -3339,14 +4172,13 @@ function home() {
   ${card(selD === hoje ? 'Meu dia' : `Meu dia · ${dm(selD)}`, timeline(), 'c-yel', 'cal', more('agenda'))}
   ${card('Tarefas', prior.length ? ul(prior.map(taskLi)) : empty('Nenhuma tarefa pendente. Adicione uma para começar.'), 'c-rose', 'check', more('tarefas'))}
   ${card('Hábitos', Hab.homeCard(), 'c-blue', 'loop', more('habitos'))}
-  ${card('Metas', `<div class="row2">${ring(pct)}<p>${doneN} de ${allT.length} tarefas concluídas</p></div>`, 'c-dark', 'target')}
-  ${card('Resumo financeiro', `<div class="money"><div><b>${brl(fs.rec)}</b><span>Receitas</span></div><div><b>${brl(fs.des)}</b><span>Despesas</span></div><div><b>${brl(fs.saved)}</b><span>Economia</span></div></div><h3 style="font-size:14px;margin:16px 0 8px">Contas a vencer</h3>${bills.length ? ul(bills.map(b => `<li><span>${esc(b.desc)}</span><span class="meta">${brl(b.amount)} · ${dm(b.due)}</span></li>`)) : empty('Nenhuma conta vencendo ou atrasada nos próximos 7 dias.')}`, 'c-yel span2', 'wallet', more('financeiro'))}
   ${card('Próximos compromissos', next.length ? ul(next.map(e => `<li class="clk" data-ag="open:${e.id}:${e.date}"><span>${esc(e.title)}</span><span class="meta">${dm(e.date)}${e.time ? ' · ' + esc(e.time) : ''}</span></li>`)) : empty('Nenhum compromisso futuro.'), '', 'cal')}
+  ${card('Resumo financeiro', `<div class="money"><div><b>${brl(fs.rec)}</b><span>Receitas</span></div><div><b>${brl(fs.des)}</b><span>Despesas</span></div><div><b>${brl(fs.saved)}</b><span>Economia</span></div></div><h3 style="font-size:14px;margin:16px 0 8px">Contas a vencer</h3>${bills.length ? ul(bills.map(b => `<li><span>${esc(b.desc)}</span><span class="meta">${brl(b.amount)} · ${dm(b.due)}</span></li>`)) : empty('Nenhuma conta vencendo ou atrasada nos próximos 7 dias.')}`, 'c-yel span2', 'wallet', more('financeiro'))}
   ${card('Estudos e faculdade', Study.homeList(), '', PAGES.find(p => p[0] === 'estudos')[2], more('estudos'))}
-  ${card('Pendências atrasadas', late.length ? ul(late.map(taskLi)) : empty('Nenhuma pendência atrasada.'), late.length ? 'warn' : '', 'check')}
-  ${card('Pendências sem data', undated.length ? ul(undated.map(taskLi)) : empty('Nenhuma tarefa sem data.'), '', 'check')}
+  ${card('Tarefas atrasadas', late.length ? ul(late.map(taskLi)) : empty('Nenhuma tarefa atrasada.'), late.length ? 'warn' : '', 'check')}
+  ${card('Tarefas sem data', undated.length ? ul(undated.map(taskLi)) : empty('Nenhuma tarefa sem data.'), '', 'check')}
+  ${card('Anotações rápidas', `<textarea id="notes" class="notes" placeholder="Escreva aqui...">${esc(Store.get('notes', ''))}</textarea>`, 'c-rose', 'doc')}
   ${card('Resumo semanal', `<div class="stats"><div><b>${doneN}</b><span>Tarefas concluídas</span></div><div><b>${evWeek}</b><span>Compromissos nos últimos 7 dias</span></div><div><b>${habDone}</b><span>Hábitos cumpridos</span></div></div>`, 'c-blue span2', 'grid')}
-  ${card('Anotações rápidas', `<textarea id="notes" class="notes" placeholder="Escreva aqui...">${esc(Store.get('notes', ''))}</textarea>`, 'c-rose span2', 'doc')}
   </div></div>
   <aside class="stack">${card('Calendário', calendar(), '', 'cal')}</aside></div>`;
 }
@@ -3361,6 +4193,9 @@ function page(p) {
   if (id === 'ideias') return topbar() + Ideas.page(p);
   if (id === 'agenda') return topbar() + Agenda.page(p);
   if (id === 'saude') return topbar() + Health.page(p);
+  if (id === 'treinos') return topbar() + `<header class="page-head"><i class="ci lg">${ico(icon)}</i><h1>${title}</h1><p>${desc}</p></header>` + Treinos.page();
+  if (id === 'viagens') return topbar() + Trips.page(p);
+  if (id === 'alimentacao') return topbar() + Alim.page(p);
   if (id === 'habitos') return topbar() + Hab.page(p);
   if (id === 'documentos') return topbar() + Docs.page(p);
   if (id === 'espiritualidade') return topbar() + Esp.page(p);
@@ -3404,7 +4239,7 @@ function render() {
   document.body.classList.toggle('mini', !!mini);
   const grp = (t, a) => `<div class="glabel">${t}</div>` + a.map(p => link(p, p === cur)).join('');
   $('#side').innerHTML = `<div class="brand"><button type="button" class="logo" id="logo" title="Trocar foto" aria-label="Trocar foto do perfil">${logoInner()}</button><input type="file" id="logofile" accept="image/*" hidden><div>Meu Planner<small>Organização pessoal</small></div><button class="collapse" id="collapse" aria-label="Recolher menu">${ico('chevL')}</button></div>` +
-    grp('Geral', PAGES.slice(0, 5)) + grp('Vida', PAGES.slice(5, 14)) + `<div class="foot">${link(PAGES[14], PAGES[14] === cur)}</div>`;
+    grp('Geral', PAGES.slice(0, 4)) + grp('Vida', PAGES.slice(4, 14)) + `<div class="foot">${link(PAGES[14], PAGES[14] === cur)}</div>`;
   const main = ['inicio', 'agenda', 'tarefas', 'financeiro', 'documentos'].map(id => PAGES.find(p => p[0] === id));
   $('#tabs').innerHTML = main.map(p => link(p, p === cur)).join('') + `<button id="more">${ico('more')}<span>Mais</span></button>`;
   $('#sheet').innerHTML = `<div class="panel">${PAGES.map(p => link(p, p === cur)).join('')}</div>`;
@@ -3601,6 +4436,146 @@ window.addEventListener('hashchange',()=>{if(Cloud.ready||Cloud.localMode){rende
 Cloud.init();
 
 
+</script>
+
+<script>
+/* AÇÕES PADRÃO em todo o planner: ✓ concluir, lápis editar, excluir só dentro da edição.
+   Os botões originais continuam fazendo o trabalho; aqui muda só a apresentação. */
+(() => {
+  const EDIT = /^(Editar( tarefa)?|Lançar nota \/ editar|Renomear \/ excluir painel)$/;
+  const DONE = /^(Feito|Fiz|Tomei hoje|Realizada|Concluir|Marcar como paga|Marcar recebido|Marcar como atendido|Marcar comprado)$/;
+  const UNDO = /^(Desfazer|Reabrir|Desmarcar)$/;
+  const DEL = /^(Excluir( painel| pasta)?|Remover (anexo|arquivo|capa))$/;
+  const BOX = 'li,.tr-top,.card,section,details';
+  const lapis = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg>';
+  let pend = null;
+  const dono = b => b.parentElement.closest(BOX);
+  function icone(b, tipo, rotulo) {
+    b.dataset.ac = tipo; b.classList.add('ac'); if (tipo === 'on') b.classList.add('on');
+    b.title = rotulo; b.setAttribute('aria-label', rotulo); b.innerHTML = tipo === 'edit' ? lapis : '✓';
+  }
+  function padronizar() {
+    const novos = [];
+    document.querySelectorAll('button:not([data-ac])').forEach(b => {
+      if (b.closest('#trdlg,#askdlg,#side,#tabs,#sheet')) return;
+      const t = b.textContent.trim();
+      if (EDIT.test(t)) { icone(b, 'edit', t); novos.push(b); }
+      else if (DONE.test(t)) { icone(b, 'off', t); novos.push(b); }
+      else if (UNDO.test(t)) { icone(b, 'on', t); novos.push(b); }
+    });
+    // excluir some do card quando o mesmo card tem lápis
+    document.querySelectorAll('button:not([data-ac])').forEach(b => {
+      const t = b.textContent.trim(), x = t === '✕' && (b.dataset.e || '').startsWith('acaodel');
+      if (!(DEL.test(t) || x) || (b.closest('dialog') && !b.closest('li'))) return;
+      const box = dono(b); if (!box) return;
+      const par = [...box.querySelectorAll('[data-ac=edit]')].find(e => dono(e) === box); if (!par) return;
+      b.dataset.ac = 'del'; b.classList.add('ac-off'); (par.acDel ||= []).push(b);
+    });
+    // no topo do card, à direita
+    novos.forEach(b => {
+      const box = dono(b); if (!box || b.closest('dialog,.tr-top,.ch') || !box.matches('.card,section')) return;
+      let a = box.querySelector(':scope>.ac-top,:scope>.ch>.ac-top');
+      if (!a) { a = document.createElement('span'); a.className = 'ac-top'; const h = box.querySelector(':scope>.ch'); h ? h.append(a) : box.prepend(a); }
+      a.append(b);
+    });
+    const d = [...document.querySelectorAll('dialog[open]:not(#askdlg)')].pop();
+    if (pend && d) {
+      const lista = pend; pend = null;
+      if ([...d.querySelectorAll('button')].some(b => /^Excluir/.test(b.textContent.trim()))) return;
+      const row = document.createElement('div'); row.className = 'row ac-del';
+      lista.forEach(o => {
+        const n = document.createElement('button'); n.type = 'button'; n.className = 'btn sm ghost'; n.dataset.ac = 'del'; n.textContent = o.textContent.trim() === '✕' ? 'Excluir' : o.textContent.trim();
+        n.onclick = () => { d.close(); if (o.isConnected) return o.click(); const c = o.cloneNode(true); document.body.append(c); c.click(); c.remove(); };
+        row.append(n);
+      });
+      (d.querySelector('form') || d).append(row);
+    }
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-ac=edit]'); pend = b?.acDel || null; if (pend) setTimeout(padronizar, 60); }, true);
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-mini]'); if (!b) return;
+    const [k, id, i] = b.dataset.mini.split(':');
+    if (k === 'acao') {
+      const m = Store.list('la_metas').find(x => x.id === id);
+      Fin.dlg('Editar ação', [['t', 'Ação', 'text', 0, 1]], m.acoes[i], v => Store.update('la_metas', id, { acoes: m.acoes.map((a, n) => n === +i ? { ...a, t: v.t } : a) }));
+    } else {
+      const campos = k === 'payments' ? [['amount', 'Valor (R$)', 'number', 0, 1], ['date', 'Data', 'date', 0, 1]] : [['texto', 'Motivo', 'area'], ['date', 'Data', 'date', 0, 1]];
+      Fin.dlg(k === 'payments' ? 'Editar pagamento' : 'Editar gratidão', campos, Store.list(k).find(x => x.id === id), v => { if (k === 'payments') v.amount = +v.amount; Store.update(k, id, v); });
+    }
+  });
+  new MutationObserver(padronizar).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['open'] });
+  padronizar();
+})();
+</script>
+
+<script>
+/* NAVEGAÇÃO AGRUPADA: seções relacionadas viram um seletor. Os botões originais continuam
+   na página (ocultos) e fazem o trabalho; para reagrupar, basta editar esta lista. */
+(() => {
+  const G = {
+    habitos: [['Hábitos', 'Hoje', 'Semana'], ['Progresso', 'Histórico', 'Estatísticas']],
+    espiritualidade: [['Liturgia', 'Liturgia diária', 'Calendário litúrgico', 'Advento'], ['Oração e Bíblia', 'Orações', 'Leitura bíblica'],
+      ['Sonhos e metas', 'Mural de sonhos', 'Metas e desejos'], ['Práticas', 'Afirmações', 'Visualização', 'Rotina diária']],
+    trabalho: [['Gestão de trabalhos', 'Projetos', 'Propostas', 'Contratos', 'Pagamentos', 'Reuniões']],
+    financeiro: [['Movimentações', 'Saldo disponível', 'Despesas'], ['Cartões e contas', 'Cartões', 'Faturas', 'Contas fixas'], ['Análises', 'Planejamento', 'Relatórios']],
+    estudos: [['Atividades', 'Trabalhos', 'Provas e notas', 'Cronograma'], ['Biblioteca', 'Materiais', 'Leituras']],
+    ideias: [['Inspirações', 'Mural', 'Banco de ideias', 'Coleções'], ['Desejos e compras', 'Lista de desejos', 'Minhas compras']],
+    documentos: [['Categorias', '*']]
+  };
+  const nome = b => b.textContent.trim().replace(/\s+\d+$/, '');
+  function agrupar() {
+    const regras = G[current()[0]] || [];
+    document.querySelectorAll('#main .chips:not([data-nav])').forEach(bar => {
+      bar.dataset.nav = '1';
+      const todos = [...bar.querySelectorAll(':scope>button')], extra = current()[0] !== 'documentos' && todos.length > 4 && /^Tod[ao]s/.test(todos[0].textContent.trim()) ? [['Categorias', '*']] : [];
+      [...extra, ...regras].forEach(([grupo, ...itens]) => {
+        if (extra.length && grupo !== 'Categorias') return;
+        const bs = [...bar.querySelectorAll(':scope>button')].filter(b => itens[0] === '*' ? !/^(Todas\b|\+)/.test(b.textContent.trim()) : itens.includes(nome(b)));
+        if (bs.length < 2) return;
+        const sel = document.createElement('select'), on = bs.findIndex(b => b.classList.contains('on'));
+        sel.className = 'nav-g' + (on < 0 ? '' : ' on'); sel.setAttribute('aria-label', grupo);
+        if (on < 0) sel.add(new Option(grupo, '', true, true));
+        bs.forEach((b, i) => sel.add(new Option(i === on ? `${grupo}: ${b.textContent.trim()}` : b.textContent.trim(), i, false, i === on)));
+        if (on < 0) sel.options[0].disabled = true;
+        sel.onchange = () => bs[+sel.value].click();
+        bs[0].before(sel); bs.forEach(b => b.hidden = true);
+      });
+    });
+  }
+  new MutationObserver(agrupar).observe(document.getElementById('main'), { childList: true, subtree: true });
+  agrupar();
+})();
+</script>
+
+<script>
+/* UM SÓ "+": os botões de criação da página viram um menu no canto superior direito.
+   Botões que acrescentam algo dentro de um registro (etapa, pequena ação) continuam no registro. */
+(() => {
+  const main = document.getElementById('main');
+  function juntar() {
+    main.querySelectorAll('button:not([data-add])').forEach(b => {
+      const t = b.textContent.trim(), rapido = b.closest('.quick') && (b.dataset.new || (b.dataset.i || '').startsWith('new:'));
+      if (!(t.startsWith('+') || rapido)) return;
+      if (b.closest('dialog,li,.add-box') || (b.closest('.card,details') && b.dataset.hab !== 'new')) return;
+      let box = main.querySelector('.add-box');
+      if (!box) {
+        box = document.createElement('details'); box.className = 'add-box';
+        box.innerHTML = '<summary aria-label="Adicionar" title="Adicionar">+</summary><div></div>';
+        let ref = b.closest('.toolbar,.quick,.card') || b; while (ref.parentElement !== main && ref.parentElement.closest('.tr-acts,.toolbar')) ref = ref.parentElement;
+        ref.before(box);
+      }
+      const item = document.createElement('button'); item.type = 'button'; item.dataset.add = '1';
+      item.textContent = t.replace(/^\+\s*/, '');
+      item.onclick = () => { box.open = false; b.click(); };
+      box.lastChild.append(item); b.dataset.add = '0'; b.classList.add('ac-off');
+    });
+  }
+  document.addEventListener('click', e => document.querySelectorAll('.add-box[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.add-box[open]').forEach(d => d.open = false); });
+  document.addEventListener('toggle', e => { if (e.target.classList?.contains('lit-cal') && typeof Esp !== 'undefined') Esp.S.calOpen = e.target.open; }, true);
+  new MutationObserver(juntar).observe(main, { childList: true, subtree: true });
+  juntar();
+})();
 </script>
 </body>
 </html>
