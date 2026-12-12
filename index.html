@@ -287,6 +287,7 @@ textarea{font:inherit}
 .fin-pair>.card{display:flex;flex-direction:column}
 .ffill{flex:1;display:flex;flex-direction:column;min-height:0}
 .money.six{grid-template-columns:repeat(6,minmax(0,1fr))}.money.six b{font-size:16px}
+.money.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .fbars{flex:1;display:flex;gap:10px;min-height:210px}
 .fb{flex:1;display:flex;flex-direction:column;min-width:0}
 .fbc{position:relative;flex:1;border-bottom:1px solid var(--line)}
@@ -302,7 +303,7 @@ textarea{font:inherit}
 .saldo-big .big{font-size:38px}
 .cardart{margin:2px 0 14px}.cardart svg{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;border-radius:18px;box-shadow:0 8px 20px rgba(45,18,13,.18)}
 @media (max-width:1100px){.money.six{grid-template-columns:repeat(3,minmax(0,1fr))}.fin-pair{grid-template-columns:1fr}}
-@media (max-width:560px){.money.six{grid-template-columns:repeat(2,minmax(0,1fr))}.list li .cn{min-width:0}}
+@media (max-width:560px){.money.six{grid-template-columns:repeat(2,minmax(0,1fr))}.money.three{grid-template-columns:repeat(3,minmax(0,1fr))}.money.three b{font-size:14px}.list li .cn{min-width:0}}
 
 /* Celular */
 #tabs,#sheet{display:none}
@@ -848,6 +849,7 @@ document.addEventListener('change', e => {
 });
 
 </script>
+<style>.fi-i{display:inline-flex;color:var(--rose)}.fi-i svg{width:1.2em;height:1.2em;vertical-align:-.25em}</style>
 <script>
 /* FINANCEIRO — todos os valores são calculados a partir de poucos registros únicos:
    transactions (receitas e despesas), cards, payments (pagamentos de fatura), bills (contas fixas), budgets.
@@ -925,14 +927,17 @@ const Fin = {
     const des = this.sum(items, i => i.amount);
     return { rec, prevRec, des, saved: this.R(rec - des), byCat };
   },
-  saldo() {
-    const T = this.tx();
-    return this.R((+Store.get('settings', {}).saldoInicial || 0)
-      + this.sum(Store.list('balAdj'), a => a.amount)
-      + this.sum(T.filter(t => t.type === 'receita' && t.status === 'recebido' && t.cat !== 'Transferências'), t => t.amount)
-      - this.sum(T.filter(t => t.type === 'despesa' && t.method !== this.CARD && t.status === 'pago'), t => t.amount)
-      - this.sum(Store.list('payments'), p => p.amount));
+  /* Saldo disponível = resultado REAL do mês: receitas recebidas no mês − despesas pagas no mês (à vista + faturas pagas no mês).
+     Não inclui receitas previstas, nem meses anteriores, nem o "Saldo anterior" (campo manual separado, por mês). */
+  saldo(ym) {
+    ym = ym || this.S.ym;
+    const T = this.tx(), inM = d => this.ymOf(d) === ym;
+    return this.R(this.sum(T.filter(t => t.type === 'receita' && t.status === 'recebido' && t.cat !== 'Transferências' && inM(t.date)), t => t.amount)
+      - this.sum(T.filter(t => t.type === 'despesa' && t.method !== this.CARD && t.status === 'pago' && inM(t.date)), t => t.amount)
+      - this.sum(Store.list('payments').filter(p => inM(p.date || p.month)), p => p.amount));
   },
+  /* Saldo anterior: valor manual guardado por mês (planner:balPrev = { 'AAAA-MM': valor }). Nunca é herdado nem somado como receita. */
+  prev(ym) { const o = Store.get('balPrev', {}); return this.R(+(o && o[ym || this.S.ym]) || 0); },
 
   /* Contas fixas */
   stepBill(b, d) {
@@ -971,7 +976,7 @@ const Fin = {
   },
   catBars(by) {
     const e = Object.entries(by).sort((a, b) => b[1] - a[1]), mx = e.length ? e[0][1] : 1;
-    return e.length ? `<ul class="list">${e.map(([c, v]) => `<li><span>${esc(c)}</span><div class="bar"><i style="width:${v / mx * 100}%"></i></div><span class="meta">${brl(v)}</span></li>`).join('')}</ul>` : empty('Sem despesas neste mês.');
+    return e.length ? `<ul class="list">${e.map(([c, v]) => `<li><span>${this.ci(c)} ${esc(c)}</span><div class="bar"><i style="width:${v / mx * 100}%"></i></div><span class="meta">${brl(v)}</span></li>`).join('')}</ul>` : empty('Sem despesas neste mês.');
   },
   diff(a, b) { return b ? `${a >= b ? '+' : ''}${Math.round((a - b) / Math.abs(b) * 100)}%` : '—'; },
   cmp(ym) {
@@ -999,7 +1004,27 @@ const Fin = {
     <div class="toolbar"><span class="mpick"><button data-f="m:-1" aria-label="Mês anterior">‹</button><input type="month" data-f-ym value="${S.ym}" aria-label="Mês de referência"><button data-f="m:1" aria-label="Próximo mês">›</button></span></div>
     <div class="chips">${this.TABS.map(([k, l]) => `<button data-f="tab:${k}" class="${S.tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>${this[S.tab]()}`;
   },
-  EMO: { 'Alimentação': '🍽️', Mercado: '🛒', Beleza: '💄', 'Saúde': '🩺', Transporte: '🚌', Estudos: '📚', Compras: '🛍️', Lazer: '🎉', Casa: '🏠', 'Assinaturas': '🔁', Viagens: '✈️', Outros: '📦' },
+  /* Ícones de categoria: desenhos outline em bordô (mesmo estilo do garfo e faca da Alimentação) */
+  CI: {
+    'Alimentação': 'M6 3v8M10 3v8M6 8h4M8 11v10M17 3c-2 2-2 8 0 9v9',
+    Mercado: 'M3 4h2.500l2 11h10.500l2-8H6.500M9.500 20v.01M17 20v.01',
+    Beleza: 'M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800zM19 16v4M17 18h4',
+    'Saúde': 'M9 4h6v5h5v6h-5v5H9v-5H4V9h5z',
+    Transporte: 'M5 4h14a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM4 11h16M7.500 20v-3M16.500 20v-3M8 14v.01M16 14v.01',
+    Estudos: 'M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 1h13v-3M8 7h7',
+    Compras: 'M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2',
+    Lazer: 'M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v2M14 11v2M14 15v2',
+    Casa: 'M4 11l8-7 8 7M6 10v10h12V10M10 20v-5h4v5',
+    Assinaturas: 'M4 12a8 8 0 0 1 14-5.200L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.200L4 15M4 20v-5h5',
+    Viagens: 'M3 12l18-8-6 16-3-7z',
+    Outros: 'M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9',
+    'Salário': 'M3 7h18v10H3zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM6.500 12v.01M17.500 12v.01',
+    'Projetos e trabalhos': 'M5 8h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM9 8V5.500A1.500 1.500 0 0 1 10.500 4h3A1.500 1.500 0 0 1 15 5.500V8M4 13h16',
+    'Recebimentos de clientes': 'M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.500 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM21 20v-1a4 4 0 0 0-3-3.900M16 3.100a4 4 0 0 1 0 7.800',
+    'Transferências': 'M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4'
+  },
+  CITAG: 'M3 12V4h8l10 10-8 8zM7.500 8v.01',
+  ci(c) { return `<span class="fi-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${this.CI[c] || this.CITAG}"/></svg></span>`; },
   chartFlex(months) {
     const data = months.map(m => { const s = this.summary(m); return [m, s.rec, s.des]; }), mx = Math.max(1, ...data.flatMap(d => [d[1], d[2]]));
     return `<div class="ffill"><div class="fbars" role="img" aria-label="Receitas e despesas por mês">${data.map(d => `<div class="fb"><div class="fbc"><i class="r" style="height:${d[1] / mx * 100}%" title="Receitas ${brl(d[1])}"></i><i class="d" style="height:${d[2] / mx * 100}%" title="Despesas ${brl(d[2])}"></i></div><span>${this.mname(d[0]).slice(0, 3)}</span></div>`).join('')}</div><p class="legend"><i style="background:#CDE3E8"></i>Receitas <i style="background:#6B0B0C"></i>Despesas</p></div>`;
@@ -1007,30 +1032,32 @@ const Fin = {
   catEmoji(by) {
     const e = Object.entries(by).sort((a, b) => b[1] - a[1]); if (!e.length) return empty('Sem despesas neste mês.');
     const mx = e[0][1], all = this.S.catAll, shown = all ? e : e.slice(0, 4);
-    return `<div class="ffill"><ul class="list">${shown.map(([c, v]) => `<li><span class="cn">${this.EMO[c] || '🏷️'} ${esc(c)}</span><div class="bar"><i style="width:${v / mx * 100}%"></i></div><span class="meta">${brl(v)}</span></li>`).join('')}</ul>${e.length > 4 ? `<button class="btn sm ghost" data-f="catmore" style="align-self:flex-start;margin-top:12px">${all ? 'Mostrar menos' : `Ver mais ${e.length - 4} categoria(s)`}</button>` : ''}</div>`;
+    return `<div class="ffill"><ul class="list">${shown.map(([c, v]) => `<li><span class="cn">${this.ci(c)} ${esc(c)}</span><div class="bar"><i style="width:${v / mx * 100}%"></i></div><span class="meta">${brl(v)}</span></li>`).join('')}</ul>${e.length > 4 ? `<button class="btn sm ghost" data-f="catmore" style="align-self:flex-start;margin-top:12px">${all ? 'Mostrar menos' : `Ver mais ${e.length - 4} categoria(s)`}</button>` : ''}</div>`;
   },
   geral() {
     const ym = this.S.ym, s = this.summary(ym), k = (v, l) => `<div><b>${brl(v)}</b><span>${l}</span></div>`;
-    const inv = f => this.sum(this.cards().flatMap(c => this.invoices(c.id).filter(f)), v => v.rest);
     const up = this.upcoming(30);
     const months = Array.from({ length: 6 }, (_, i) => this.addM(ym, i - 5));
     const venc = up.length ? `<div class="venc">${up.map(b => `<div class="vi ${b.late ? 'late' : ''}"><span class="vd">${b.late ? 'atrasada · ' : ''}${dm(b.due)}</span><b>${esc(b.desc)}</b><span class="meta">${brl(b.amount)}</span></div>`).join('')}</div>` : empty('Nada a vencer nos próximos 30 dias.');
     return `<div class="fin-g">
-    ${card('Resumo de ' + this.mname(ym), `<div class="money six">${k(this.saldo(), 'Saldo disponível')}${k(s.rec, 'Receitas')}${k(s.des, 'Despesas')}${k(s.saved, 'Economia do mês')}${k(inv(v => v.ym <= ym), 'Faturas em aberto')}${k(inv(v => v.ym > ym), 'Parcelas futuras')}</div>${s.prevRec ? `<p class="empty" style="margin-top:10px">Receitas previstas neste mês: ${brl(s.prevRec)}</p>` : ''}`)}
+    ${card('Resumo de ' + this.mname(ym), `<div class="money three">${k(this.saldo(ym), 'Saldo disponível')}${k(s.des, 'Despesas')}${k(s.rec, 'Faturamento')}</div>`)}
     <div class="fin-pair">${card('Receitas x despesas', this.chartFlex(months))}${card('Despesas por categoria', this.catEmoji(s.byCat))}</div>
     ${card('Próximos vencimentos (30 dias)', venc)}
     </div>`;
   },
   saldoDisp() {
-    const T = this.tx(), st = Store.get('settings', {}), adjs = Store.list('balAdj').slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-    const ent = this.sum(T.filter(t => t.type === 'receita' && t.status === 'recebido' && t.cat !== 'Transferências'), t => t.amount);
-    const sai = this.R(this.sum(T.filter(t => t.type === 'despesa' && t.method !== this.CARD && t.status === 'pago'), t => t.amount) + this.sum(Store.list('payments'), p => p.amount));
+    const ym = this.S.ym, T = this.tx(), inM = d => this.ymOf(d) === ym, pv = this.prev(ym), pm = this.mname(this.addM(ym, -1));
+    const ent = this.sum(T.filter(t => t.type === 'receita' && t.status === 'recebido' && t.cat !== 'Transferências' && inM(t.date)), t => t.amount);
+    const sai = this.R(this.sum(T.filter(t => t.type === 'despesa' && t.method !== this.CARD && t.status === 'pago' && inM(t.date)), t => t.amount) + this.sum(Store.list('payments').filter(p => inM(p.date || p.month)), p => p.amount));
     const k = (v, l) => `<div><b>${brl(v)}</b><span>${l}</span></div>`;
-    const top = card('Saldo disponível', `<div class="saldo-big"><span class="big">${brl(this.saldo())}</span></div>
-      <div class="money two" style="margin-top:14px">${k(ent, 'Entradas')}${k(sai, 'Saídas')}</div>
-      <div class="acts" style="margin-left:0;margin-top:14px"><button class="btn" data-f="setsaldo">Informar saldo atual</button><button class="btn ghost" data-f="new:receita">Registrar entrada</button></div>`, 'c-blue', 'wallet');
-    const aja = card('Ajustes de saldo', adjs.length ? `<ul class="list">${adjs.map(a => `<li><div class="grow"><b>${esc(a.desc)}</b><small>${dm(a.date)}/${(a.date || '').slice(0, 4)}</small></div><span class="meta">${a.amount >= 0 ? '+' : '−'}${brl(Math.abs(a.amount))}</span>${this.acts('ajuste', a.id)}</li>`).join('')}</ul>` : empty('Nenhum ajuste.'), '', 'loop', `<button class="btn sm ghost" data-f="new:ajuste" style="margin-left:auto">+ Ajuste manual</button>`);
-    return `<div class="fin-g">${top}<div>${this.txList('receita')}</div>${aja}</div>`;
+    const top = card('Saldo disponível de ' + this.mname(ym), `<div class="saldo-big"><span class="big">${brl(this.saldo(ym))}</span></div>
+      <div class="money two" style="margin-top:14px">${k(ent, 'Entradas do mês')}${k(sai, 'Saídas do mês')}</div>
+      <p class="empty" style="margin-top:10px">Considera só o que realmente entrou e foi pago neste mês.</p>
+      <div class="acts" style="margin-left:0;margin-top:14px"><button class="btn" data-f="new:receita">Registrar entrada</button></div>`, 'c-blue', 'wallet');
+    const ant = card('Saldo anterior', `<div class="saldo-big"><span class="big">${brl(pv)}</span></div>
+      <p class="empty" style="margin-top:10px">Valor que sobrou de ${pm}, informado por você. Fica separado do saldo disponível e não conta como receita deste mês.</p>
+      <div class="acts" style="margin-left:0;margin-top:14px"><button class="btn" data-f="setprev">${pv ? 'Editar saldo anterior' : 'Informar saldo anterior'}</button>${pv ? '<button class="btn ghost" data-f="clrprev">Limpar</button>' : ''}</div>`, '', 'loop');
+    return `<div class="fin-g"><div class="fin-pair">${top}${ant}</div><div>${this.txList('receita')}</div></div>`;
   },
   despesas() { return this.txList('despesa'); },
   ART: { nubank: '#820AD1', picpay: '#21A957', 'c&a': '#16307A', riachuelo: '#C8202F' },
@@ -1131,12 +1158,12 @@ const Fin = {
     if (kind === 'conta') this.dlg(id ? 'Editar conta fixa' : 'Nova conta fixa', [['name', 'Nome da conta', 'text', 0, 1], ['amount', 'Valor (R$)', 'number', 0, 1], ['cat', 'Categoria', 'select', this.EXP], ['due', 'Próximo vencimento', 'date', 0, 1], ['freq', 'Frequência', 'select', ['mensal', 'semanal', 'anual', 'personalizada', 'única']], ['every', 'Se personalizada: a cada quantos dias?', 'number'], ['method', 'Forma de pagamento', 'select', this.PAY]], v,
       d => { d.amount = pos(d.amount); if (!d.amount) return 'Informe um valor maior que zero.'; this.put('bills', { ...d, every: parseInt(d.every) || 1, day: +d.due.slice(8), status: 'pendente' }, id); });
   },
-  setSaldo() {
-    const cur = this.saldo();
-    this.dlg('Informar saldo atual', [['amount', 'Quanto você tem disponível agora (R$)', 'number', 0, 1]], { amount: cur > 0 ? cur : '' }, d => {
-      const v = parseFloat(d.amount); if (isNaN(v) || v < 0) return 'Informe um valor igual ou maior que zero.';
-      const diff = this.R(v - this.saldo()); if (Math.abs(diff) < 0.005) return;
-      this.put('balAdj', { desc: 'Saldo informado manualmente', amount: diff, date: Store.today(), notes: 'Saldo anterior ' + brl(cur) });
+  setPrev(clear) {
+    const ym = this.S.ym, save = v => { const o = { ...(Store.get('balPrev', {}) || {}) }; if (v > 0) o[ym] = this.R(v); else delete o[ym]; Store.set('balPrev', o); };
+    if (clear) return save(0);
+    const cur = this.prev(ym);
+    this.dlg('Saldo anterior — ' + this.mname(ym), [['amount', 'Quanto sobrou do mês anterior (R$)', 'number']], { amount: cur || '' }, d => {
+      const v = d.amount === '' ? 0 : parseFloat(d.amount); if (isNaN(v) || v < 0) return 'Informe um valor igual ou maior que zero.'; save(v);
     });
   },
   pay(cid, ym) {
@@ -1171,7 +1198,8 @@ document.addEventListener('click', e => {
   else if (a === 'paybill') { Fin.payBill(x); render(); }
   else if (a === 'delpay') Fin.ask('Excluir este pagamento? A fatura voltará a ficar com saldo em aberto.', () => Fin.rm('payments', x));
   else if (a === 'cardinv') { S.tab = 'faturas'; S.card = x; render(); }
-  else if (a === 'setsaldo') Fin.setSaldo();
+  else if (a === 'setprev') Fin.setPrev();
+  else if (a === 'clrprev') { Fin.setPrev(true); render(); }
   else if (a === 'catmore') { S.catAll = !S.catAll; render_keep(); }
 });
 document.addEventListener('change', e => {
@@ -4535,7 +4563,7 @@ Cloud.init();
         const sel = document.createElement('select'), on = bs.findIndex(b => b.classList.contains('on'));
         sel.className = 'nav-g' + (on < 0 ? '' : ' on'); sel.setAttribute('aria-label', grupo);
         if (on < 0) sel.add(new Option(grupo, '', true, true));
-        bs.forEach((b, i) => sel.add(new Option(i === on ? `${grupo}: ${b.textContent.trim()}` : b.textContent.trim(), i, false, i === on)));
+        bs.forEach((b, i) => { let t = b.textContent.trim(); if (grupo === 'Liturgia' && t === 'Liturgia diária') t = 'Liturgia Diária'; sel.add(new Option(i === on && t !== 'Liturgia Diária' ? `${grupo}: ${t}` : t, i, false, i === on)); });
         if (on < 0) sel.options[0].disabled = true;
         sel.onchange = () => bs[+sel.value].click();
         bs[0].before(sel); bs.forEach(b => b.hidden = true);
